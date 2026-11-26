@@ -1,0 +1,33 @@
+{
+  "id": 15,
+  "slug": "used-to-would",
+  "titulo": "Used to / would",
+  "resumo": "Used to + verbo base fala de hábitos e estados do passado que não existem mais: I used to play outside; She used to have long hair. Would também pode falar de hábitos repetidos no passado, mas não de estados (não se diz 'I would live in Rio'). Na negativa e na pergunta use didn't/did + use to (sem d).",
+  "exemplos": [
+    { "en": "I used to play outside every day.", "pt": "Eu costumava brincar na rua todo dia." },
+    { "en": "She used to have long hair.", "pt": "Ela tinha cabelo comprido. (estado passado)" },
+    { "en": "Did you use to play video games?", "pt": "Você costumava jogar videogame?" }
+  ],
+  "questoes": [
+    { "t": "l", "q": "When I was a child, I ___ play outside every day.", "o": ["used to", "use to", "am used to"], "c": 0,
+      "x": ["Certo: used to + verbo base para hábito passado.", "Errado: 'use to' só aparece com did/didn't.", "Errado: 'am used to' significa 'estar acostumado'."] },
+    { "t": "l", "q": "She ___ have long hair, but now it's short.", "o": ["used to", "is used to", "would"], "c": 0,
+      "x": ["Certo: used to funciona para estados passados.", "Errado: 'is used to' significa 'estar acostumada a'.", "Errado: would não é usado para estados."] },
+    { "t": "m", "q": "Choose the correct negative.", "o": ["I didn't use to like coffee.", "I didn't used to like coffee.", "I not used to like coffee."], "c": 0,
+      "x": ["Certo: didn't + use to (sem d).", "Errado: depois de didn't o verbo volta ao base: use.", "Errado: a negativa precisa de didn't."] },
+    { "t": "c", "q": "Corrija: 'He use to live in Rio.'", "o": ["He used to live in Rio.", "He uses to live in Rio.", "He is used to live in Rio."], "c": 0,
+      "x": ["Certo: no afirmativo usa-se used to.", "Errado: a forma não leva -s.", "Errado: 'is used to' tem outro sentido (estar acostumado)."] },
+    { "t": "l", "q": "Every summer, we ___ visit my grandparents.", "o": ["would", "will", "are used to"], "c": 0,
+      "x": ["Certo: would pode falar de hábito repetido no passado.", "Errado: will fala de futuro.", "Errado: 'are used to' significa 'estar acostumado a'."] },
+    { "t": "l", "q": "___ you use to play video games?", "o": ["Did", "Do", "Were"], "c": 0,
+      "x": ["Certo: Did + sujeito + use to.", "Errado: 'Do' é presente.", "Errado: 'Were' não combina com use to."] },
+    { "t": "m", "q": "Which sentence is NOT possible with 'would'?", "o": ["I would live in a small town. (past state)", "We would play in the street after school.", "He would visit us every Sunday."], "c": 0,
+      "x": ["Certo: would não é usado para estados do passado (viver em uma cidade).", "Errado: hábito repetido pode usar would.", "Errado: hábito repetido pode usar would."] },
+    { "t": "c", "q": "Corrija: 'They didn't used to speak English.'", "o": ["They didn't use to speak English.", "They didn't used to spoke English.", "They not use to speak English."], "c": 0,
+      "x": ["Certo: didn't + use to.", "Errado: depois de didn't o verbo fica no base.", "Errado: a negativa precisa de didn't."] },
+    { "t": "l", "q": "I ___ be afraid of dogs, but now I love them.", "o": ["used to", "would to", "use to"], "c": 0,
+      "x": ["Certo: used to para estados passados.", "Errado: 'would to' não existe.", "Errado: 'use to' só aparece com did/didn't."] },
+    { "t": "m", "q": "Choose the correct question.", "o": ["Did she use to play the piano?", "Did she used to play the piano?", "Does she use to play the piano?"], "c": 0,
+      "x": ["Certo: Did + sujeito + use to + verbo base.", "Errado: depois de did o verbo fica sem d.", "Errado: 'does' é presente."] }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "s": 6,
+  "tema": "Ciência, tecnologia e espaço",
+  "dias": [
+    { "p": [
+      ["experiment", "experimento", "n", "We did an experiment with water and salt."],
+      ["scientist", "cientista", "n", "The scientist shared her findings."],
+      ["discover", "descobrir", "v", "Scientists discovered a new planet."],
+      ["invent", "inventar", "v", "Who invented the telephone?"],
+      ["theory", "teoria", "n", "This theory explains how plants grow."],
+      ["hypothesis", "hipótese", "n", "Our hypothesis was wrong."],
+      ["measure", "medir", "v", "We measured the temperature every hour."],
+      ["observe", "observar", "v", "The students observed the plants for a week."],
+      ["laboratory", "laboratório", "n", "The laboratory is on the third floor."]
+    ], "c": ["in contrast", "em contraste", "exp", "The north is cold. In contrast, the south is warm."] },
+    { "p": [
+      ["energy", "energia", "n", "Solar energy is clean."],
+      ["gravity", "gravidade", "n", "Gravity keeps us on the ground."],
+      ["force", "força", "n", "You need more force to open this door."],
+      ["heat", "calor; aquecer", "n", "The heat of the sun melted the ice."],
+      ["electricity", "eletricidade", "n", "We lost electricity during the storm."],
+      ["magnet", "ímã", "n", "A magnet attracts metal."],
+      ["atom", "átomo", "n", "Everything is made of atoms."],
+      ["speed", "velocidade", "n", "The speed of light is incredible."],
+      ["matter", "matéria; importar", "n", "Everything around us is made of matter."]
+    ], "c": ["for this reason", "por essa razão", "exp", "The road was closed. For this reason, we took another way."] },
+    { "p": [
+      ["climate", "clima", "n", "The climate here is warm and humid."],
+      ["pollution", "poluição", "n", "Pollution is a big problem in large cities."],
+      ["recycle", "reciclar", "v", "We recycle paper and plastic at home."],
+      ["renewable", "renovável", "adj", "Wind is a renewable source of energy."],
+      ["species", "espécie", "n", "This species of bird is very rare."],
+      ["ecosystem", "ecossistema", "n", "A forest is a complex ecosystem."],
+      ["extinct", "extinto", "adj", "Dinosaurs became extinct millions of years ago."],
+      ["temperature", "temperatura", "n", "The temperature dropped at night."],
+      ["resource", "recurso", "n", "Water is a precious resource."]
+    ], "c": ["apart from", "além de; exceto", "exp", "Apart from English, she speaks French."] },
+    { "p": [
+      ["device", "dispositivo", "n", "Turn off your devices during the test."],
+      ["software", "software", "n", "I need to update the software."],
+      ["app", "aplicativo", "n", "This app helps me learn new words."],
+      ["battery", "bateria", "n", "My phone battery is almost dead."],
+      ["screen", "tela", "n", "I look at a screen for too many hours."],
+      ["wireless", "sem fio", "adj", "I use wireless headphones."],
+      ["download", "baixar", "v", "I downloaded the file yesterday."],
+      ["upload", "enviar (arquivo)", "v", "Upload your essay before midnight."],
+      ["update", "atualizar; atualização", "v", "The app asks me to update every week."]
+    ], "c": ["in particular", "em especial", "exp", "I love science, in particular astronomy."] },
+    { "p": [
+      ["internet", "internet", "n", "I can't work without the internet."],
+      ["website", "site", "n", "This website has great articles."],
+      ["password", "senha", "n", "Never share your password."],
+      ["online", "online; na internet", "adj", "I take classes online."],
+      ["network", "rede", "n", "The school network is very fast."],
+      ["data", "dados", "n", "The app collects a lot of data."],
+      ["artificial intelligence", "inteligência artificial", "n", "Artificial intelligence can translate texts in seconds."],
+      ["robot", "robô", "n", "A robot cleans my cousin's house."],
+      ["algorithm", "algoritmo", "n", "The algorithm shows videos based on what you watch."]
+    ], "c": ["as soon as", "assim que", "exp", "Call me as soon as you arrive."] },
+    { "p": [
+      ["planet", "planeta", "n", "Mars is the fourth planet from the sun."],
+      ["galaxy", "galáxia", "n", "Our galaxy is called the Milky Way."],
+      ["orbit", "órbita; orbitar", "n", "The moon orbits the Earth."],
+      ["rocket", "foguete", "n", "The rocket launched at dawn."],
+      ["satellite", "satélite", "n", "A satellite sends photos of the Earth."],
+      ["astronaut", "astronauta", "n", "The astronaut spent six months in space."],
+      ["telescope", "telescópio", "n", "We looked at Saturn through a telescope."],
+      ["spacecraft", "nave espacial", "n", "The spacecraft landed on the moon."],
+      ["universe", "universo", "n", "The universe is huge."]
+    ], "c": ["whether", "se (ou não)", "conj", "I don't know whether the store is open."] },
+    { "p": [
+      ["develop", "desenvolver", "v", "Engineers develop new technologies."],
+      ["design", "projetar; design", "v", "She designs mobile apps."],
+      ["launch", "lançar", "v", "They will launch the new phone in March."],
+      ["explore", "explorar", "v", "Scientists explore the deep ocean."],
+      ["predict", "prever", "v", "It is hard to predict the weather."],
+      ["solve", "resolver", "v", "We solved the problem together."],
+      ["produce", "produzir", "v", "Plants produce oxygen."],
+      ["increase", "aumentar; aumento", "v", "The price of phones increased this year."],
+      ["reduce", "reduzir", "v", "We must reduce plastic waste."]
+    ], "c": ["not only… but also", "não apenas… mas também", "exp", "He is not only smart but also very kind."] }
+  ]
+}

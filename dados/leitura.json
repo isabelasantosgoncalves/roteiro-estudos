@@ -1,0 +1,108 @@
+{
+  "aviso": "Links levam à seção da fonte (verificados). O artigo específico é escolhido por você: procure o tema indicado em 'busca'.",
+  "fontes": {
+    "voaSci": { "nome": "VOA Learning English · Science in the News", "url": "https://learningenglish.voanews.com/z/1579" },
+    "voaHealth": { "nome": "VOA Learning English · Health & Lifestyle", "url": "https://learningenglish.voanews.com/z/955" },
+    "voaArts": { "nome": "VOA Learning English · Arts & Entertainment", "url": "https://learningenglish.voanews.com/z/986" },
+    "voaEdu": { "nome": "VOA Learning English · Education Tips", "url": "https://learningenglish.voanews.com/z/7468" },
+    "bne": { "nome": "Breaking News English (nível 3–4)", "url": "https://breakingnewsenglish.com/" },
+    "bbcle": { "nome": "BBC Learning English · 6 Minute English", "url": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english" },
+    "nilNews": { "nome": "News in Levels · News (nível 3)", "url": "https://www.newsinlevels.com/category/news/?level=level-3" },
+    "nilSport": { "nome": "News in Levels · Sport (nível 3)", "url": "https://www.newsinlevels.com/category/sport/?level=level-3" },
+    "nilNature": { "nome": "News in Levels · Nature (nível 3)", "url": "https://www.newsinlevels.com/category/nature/?level=level-3" },
+    "nilInfo": { "nome": "News in Levels · Information (nível 3)", "url": "https://www.newsinlevels.com/category/information/?level=level-3" },
+    "nilFun": { "nome": "News in Levels · Interesting (nível 3)", "url": "https://www.newsinlevels.com/category/interesting/?level=level-3" },
+    "nkSci": { "nome": "National Geographic Kids · Science", "url": "https://kids.nationalgeographic.com/science" },
+    "nkSpace": { "nome": "National Geographic Kids · Space", "url": "https://kids.nationalgeographic.com/space" },
+    "sneTech": { "nome": "Science News Explores · Tech", "url": "https://www.snexplores.org/topic/tech" },
+    "sneAI": { "nome": "Science News Explores · Artificial intelligence", "url": "https://www.snexplores.org/topic/artificial-intelligence" },
+    "sneComp": { "nome": "Science News Explores · Computing", "url": "https://www.snexplores.org/topic/computing" },
+    "sneBrain": { "nome": "Science News Explores · Brain", "url": "https://www.snexplores.org/topic/brain" },
+    "sneClimate": { "nome": "Science News Explores · Climate", "url": "https://www.snexplores.org/topic/climate" },
+    "sneSpace": { "nome": "Science News Explores · Space", "url": "https://www.snexplores.org/topic/space" },
+    "sneHealth": { "nome": "Science News Explores · Health & medicine", "url": "https://www.snexplores.org/topic/health-medicine" },
+    "natSci": { "nome": "National Geographic · Science", "url": "https://www.nationalgeographic.com/science" },
+    "natSpace": { "nome": "National Geographic · Space", "url": "https://www.nationalgeographic.com/space" },
+    "natHealth": { "nome": "National Geographic · Health", "url": "https://www.nationalgeographic.com/health" },
+    "natEnv": { "nome": "National Geographic · Environment", "url": "https://www.nationalgeographic.com/environment" },
+    "bbcTech": { "nome": "BBC News · Technology", "url": "https://www.bbc.com/news/technology" },
+    "bbcSport": { "nome": "BBC Sport", "url": "https://www.bbc.com/sport" },
+    "bbcHealth": { "nome": "BBC News · Health", "url": "https://www.bbc.com/news/health" },
+    "bbcEdu": { "nome": "BBC News · Education", "url": "https://www.bbc.com/news/education" },
+    "bbcArts": { "nome": "BBC News · Entertainment & Arts", "url": "https://www.bbc.com/news/entertainment_and_arts" }
+  },
+  "semanas": [
+    [
+      ["voaSci", "Como o sono ajuda a memória", "sleep and memory"],
+      ["bne", "Celulares no dia a dia", "smartphones"],
+      ["nilSport", "Vôlei ou outro esporte de quadra", "volleyball"],
+      ["voaArts", "Um cantor ou uma banda", "singer"],
+      ["voaEdu", "Dicas para estudar melhor", "study tips"],
+      ["bne", "Uma missão espacial", "space mission"],
+      ["voaHealth", "Hábitos saudáveis", "healthy habits"]
+    ],
+    [
+      ["bbcle", "O cérebro", "brain"],
+      ["nilInfo", "Robôs no dia a dia", "robots"],
+      ["bne", "Os Jogos Olímpicos", "Olympic Games"],
+      ["nilFun", "Um instrumento musical", "guitar"],
+      ["voaEdu", "Aprender um idioma", "learning English"],
+      ["voaSci", "A Lua", "the Moon"],
+      ["nilInfo", "Dormir bem", "sleep"]
+    ],
+    [
+      ["nilNature", "Animais", "animals"],
+      ["voaSci", "Redes sociais", "social media"],
+      ["nilSport", "Atletas e treino", "training"],
+      ["voaArts", "Música e emoções", "music and emotions"],
+      ["bne", "Vida na faculdade", "college life"],
+      ["nilInfo", "Estrelas e planetas", "stars and planets"],
+      ["voaHealth", "Estresse e ansiedade", "stress"]
+    ],
+    [
+      ["nkSci", "Um fenômeno da natureza", "weather"],
+      ["sneTech", "Um avanço tecnológico recente", "new technology"],
+      ["nilSport", "Um esporte popular no mundo", "soccer"],
+      ["voaArts", "Cinema ou séries", "movies"],
+      ["voaEdu", "Como aprender mais rápido", "learning"],
+      ["nkSpace", "Planetas do sistema solar", "planets"],
+      ["sneHealth", "Alimentação e saúde", "nutrition"]
+    ],
+    [
+      ["sneBrain", "Como o cérebro aprende", "brain learning"],
+      ["sneAI", "Inteligência artificial", "artificial intelligence"],
+      ["bne", "Esporte e saúde mental", "sports and mental health"],
+      ["voaArts", "Streaming e música", "music streaming"],
+      ["voaEdu", "Estudar no exterior", "studying abroad"],
+      ["sneSpace", "Exploração espacial", "space exploration"],
+      ["sneHealth", "Sono e saúde", "sleep health"]
+    ],
+    [
+      ["sneClimate", "Mudanças climáticas", "climate change"],
+      ["sneComp", "Segurança na internet", "online safety"],
+      ["nilSport", "Esporte e tecnologia", "sports technology"],
+      ["voaArts", "Festivais e shows", "music festival"],
+      ["sneBrain", "Memória e estudo", "memory"],
+      ["nkSpace", "Astronautas", "astronauts"],
+      ["sneHealth", "Exercício e bem-estar", "exercise"]
+    ],
+    [
+      ["natSci", "Uma descoberta científica", "new discovery"],
+      ["bbcTech", "Inovação e tecnologia", "technology"],
+      ["bbcSport", "Notícias de esporte", "athletes"],
+      ["bbcArts", "Música e cultura", "music"],
+      ["bbcEdu", "Educação e universidades", "universities"],
+      ["natSpace", "O céu e o universo", "night sky"],
+      ["natHealth", "Saúde e longevidade", "longevity"]
+    ],
+    [
+      ["natEnv", "Meio ambiente", "environment"],
+      ["bbcTech", "Tecnologia e sociedade", "technology and society"],
+      ["bbcSport", "Esporte e competição", "competition"],
+      ["bbcArts", "Cultura pop", "culture"],
+      ["bbcEdu", "Estudar fora do país", "international students"],
+      ["natSci", "Ciência e exploração", "exploration"],
+      ["bbcHealth", "Saúde e estilo de vida", "healthy lifestyle"]
+    ]
+  ]
+}

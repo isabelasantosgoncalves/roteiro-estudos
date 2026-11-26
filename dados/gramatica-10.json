@@ -1,0 +1,33 @@
+{
+  "id": 10,
+  "slug": "first-conditional",
+  "titulo": "First conditional",
+  "resumo": "O first conditional fala de situações reais ou possíveis no futuro: If + present simple, ... will + verbo base. Nunca use will logo depois de if (If it rains, não If it will rain). Unless significa 'a menos que' e também vem com o present simple.",
+  "exemplos": [
+    { "en": "If it rains, we will stay at home.", "pt": "Se chover, vamos ficar em casa." },
+    { "en": "If you study, you will pass the exam.", "pt": "Se você estudar, vai passar na prova." },
+    { "en": "Unless you hurry, you will be late.", "pt": "A menos que você se apresse, vai se atrasar." }
+  ],
+  "questoes": [
+    { "t": "l", "q": "If it rains, we ___ at home.", "o": ["stay", "will stay", "would stay"], "c": 1,
+      "x": ["Errado: na parte principal usa-se will + verbo base.", "Certo: If + present simple, will + verbo base.", "Errado: 'would' é do second conditional."] },
+    { "t": "l", "q": "If you ___ hard, you will pass the exam.", "o": ["study", "will study", "studied"], "c": 0,
+      "x": ["Certo: depois de if usa-se o present simple.", "Errado: não se usa will logo depois de if.", "Errado: 'studied' é passado e mudaria o tipo de condicional."] },
+    { "t": "m", "q": "Choose the correct sentence.", "o": ["If I will see him, I will tell him.", "If I see him, I will tell him.", "If I saw him, I will tell him."], "c": 1,
+      "x": ["Errado: não se usa will depois de if.", "Certo: If + present simple, will + verbo base.", "Errado: 'saw' (passado) não combina com will na outra parte."] },
+    { "t": "c", "q": "Corrija: 'If she will come, we will start.'", "o": ["If she comes, we will start.", "If she come, we will start.", "If she would come, we will start."], "c": 0,
+      "x": ["Certo: if + present simple, com -s na 3ª pessoa.", "Errado: com she o verbo precisa do -s.", "Errado: não se usa would depois de if neste tipo de frase."] },
+    { "t": "l", "q": "We will miss the bus if we ___ now.", "o": ["don't leave", "won't leave", "didn't leave"], "c": 0,
+      "x": ["Certo: depois de if, present simple (negativa: don't leave).", "Errado: não se usa will/won't depois de if.", "Errado: 'didn't leave' é passado."] },
+    { "t": "l", "q": "She ___ angry if you are late.", "o": ["will be", "would be", "is being"], "c": 0,
+      "x": ["Certo: consequência futura → will + verbo base.", "Errado: 'would be' é do second conditional.", "Errado: 'is being' não expressa a consequência futura."] },
+    { "t": "m", "q": "Which sentence is a real possibility in the future?", "o": ["If I win, I will celebrate.", "If I won, I would celebrate.", "If I had won, I would have celebrated."], "c": 0,
+      "x": ["Certo: first conditional = possibilidade real.", "Errado: second conditional fala de algo improvável ou imaginário.", "Errado: third conditional fala do passado."] },
+    { "t": "c", "q": "Corrija: 'If it will be sunny, we will go to the park.'", "o": ["If it is sunny, we will go to the park.", "If it will be sunny, we go to the park.", "If it was sunny, we will go to the park."], "c": 0,
+      "x": ["Certo: depois de if, present simple (is).", "Errado: continua com will depois de if.", "Errado: 'was' é passado."] },
+    { "t": "l", "q": "Unless you ___, you will be late. (hurry)", "o": ["hurry", "will hurry", "hurried"], "c": 0,
+      "x": ["Certo: unless também vem com o present simple.", "Errado: não se usa will depois de unless.", "Errado: 'hurried' é passado."] },
+    { "t": "m", "q": "Choose the correct question.", "o": ["What will you do if you fail?", "What would you do if you fail?", "What will you do if you will fail?"], "c": 0,
+      "x": ["Certo: What will + sujeito + verbo, if + present simple.", "Errado: would não combina com if + present simple.", "Errado: não se usa will depois de if."] }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": 12,
+  "slug": "voz-passiva",
+  "titulo": "Voz passiva (presente e passado)",
+  "resumo": "Na voz passiva, o foco está no que recebe a ação: be + particípio passado. Presente: is/are + particípio (English is spoken here). Passado: was/were + particípio (The window was broken). Use by para dizer quem fez a ação, quando isso importa.",
+  "exemplos": [
+    { "en": "English is spoken in many countries.", "pt": "Fala-se inglês em muitos países." },
+    { "en": "The Mona Lisa was painted by Leonardo da Vinci.", "pt": "A Mona Lisa foi pintada por Leonardo da Vinci." },
+    { "en": "Where was the photo taken?", "pt": "Onde a foto foi tirada?" }
+  ],
+  "questoes": [
+    { "t": "l", "q": "English ___ in many countries.", "o": ["speaks", "is spoken", "spoke"], "c": 1,
+      "x": ["Errado: 'speaks' é voz ativa e o sujeito não fala.", "Certo: is + particípio (spoken).", "Errado: 'spoke' é passado ativo."] },
+    { "t": "l", "q": "The window ___ yesterday.", "o": ["was broken", "is breaking", "has break"], "c": 0,
+      "x": ["Certo: passado + passiva → was + particípio.", "Errado: 'is breaking' é presente contínuo.", "Errado: 'has break' não tem o particípio correto (broken)."] },
+    { "t": "m", "q": "Choose the passive sentence.", "o": ["The cake was made by my aunt.", "My aunt made the cake.", "My aunt is making the cake."], "c": 0,
+      "x": ["Certo: o bolo (que recebe a ação) é o sujeito; was made by.", "Errado: é voz ativa.", "Errado: é voz ativa no present continuous."] },
+    { "t": "c", "q": "Corrija: 'The book was write by a famous author.'", "o": ["The book was written by a famous author.", "The book was wrote by a famous author.", "The book is write by a famous author."], "c": 0,
+      "x": ["Certo: o particípio de write é written.", "Errado: 'wrote' é passado simples, não particípio.", "Errado: 'write' é o verbo base, e 'is' não combina com o passado."] },
+    { "t": "l", "q": "These cars ___ in Germany. (make)", "o": ["are made", "are making", "make"], "c": 0,
+      "x": ["Certo: plural + presente + passiva → are made.", "Errado: 'are making' é voz ativa no continuous.", "Errado: 'make' é voz ativa e o sujeito não fabrica."] },
+    { "t": "l", "q": "The room ___ every day. (clean)", "o": ["is cleaned", "cleans", "is cleaning"], "c": 0,
+      "x": ["Certo: o quarto recebe a ação → is cleaned.", "Errado: 'cleans' é ativa e o quarto não limpa.", "Errado: 'is cleaning' é ativa no continuous."] },
+    { "t": "m", "q": "Which question is correct?", "o": ["Where was the photo taken?", "Where did the photo taken?", "Where was taken the photo?"], "c": 0,
+      "x": ["Certo: Where + was + sujeito + particípio.", "Errado: 'did' não se usa na passiva.", "Errado: o sujeito vem antes do particípio."] },
+    { "t": "c", "q": "Corrija: 'The letters are send every morning.'", "o": ["The letters are sent every morning.", "The letters is sent every morning.", "The letters are sending every morning."], "c": 0,
+      "x": ["Certo: o particípio de send é sent.", "Errado: letters é plural e pede are.", "Errado: 'sending' muda para voz ativa."] },
+    { "t": "l", "q": "The Mona Lisa ___ by Leonardo da Vinci.", "o": ["painted", "was painted", "is painting"], "c": 1,
+      "x": ["Errado: 'painted' sozinho dá a ideia de que a pintura pintou.", "Certo: was + particípio, com by para o autor.", "Errado: 'is painting' é ativo no presente."] },
+    { "t": "m", "q": "Choose the correct negative.", "o": ["The test wasn't finished.", "The test didn't finished.", "The test not was finished."], "c": 0,
+      "x": ["Certo: was + not + particípio.", "Errado: 'didn't' não se usa na passiva.", "Errado: 'not' vem depois de was."] }
+  ]
+}

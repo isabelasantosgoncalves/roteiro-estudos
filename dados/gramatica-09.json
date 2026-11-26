@@ -1,0 +1,33 @@
+{
+  "id": 9,
+  "slug": "modais-possibilidade",
+  "titulo": "Modais de possibilidade (might, could, may, must)",
+  "resumo": "Might, may e could expressam possibilidade (talvez). Must expressa dedução quase certa (deve ser) e can't expressa dedução negativa (não pode ser). Depois de qualquer modal o verbo fica no base, sem to e sem -s.",
+  "exemplos": [
+    { "en": "It might rain later.", "pt": "Pode ser que chova mais tarde. (possibilidade)" },
+    { "en": "He must be tired. He worked all day.", "pt": "Ele deve estar cansado. Trabalhou o dia todo. (dedução)" },
+    { "en": "That can't be true!", "pt": "Isso não pode ser verdade! (dedução negativa)" }
+  ],
+  "questoes": [
+    { "t": "l", "q": "Take an umbrella. It ___ rain later.", "o": ["might", "must", "has to"], "c": 0,
+      "x": ["Certo: might = pode ser que (possibilidade).", "Errado: must indicaria certeza sobre a chuva.", "Errado: 'has to' expressa obrigação."] },
+    { "t": "l", "q": "He has been working all day. He ___ be tired.", "o": ["might", "must", "can't"], "c": 1,
+      "x": ["Errado: 'might' é possibilidade fraca; aqui há uma boa razão para a dedução.", "Certo: must = dedução quase certa.", "Errado: 'can't' diria que é impossível ele estar cansado."] },
+    { "t": "m", "q": "Which sentence expresses a logical deduction (almost certain)?", "o": ["She must be at home. Her car is outside.", "She might be at home.", "She may be at home."], "c": 0,
+      "x": ["Certo: must + evidência = dedução forte.", "Errado: 'might' é só possibilidade.", "Errado: 'may' também é só possibilidade."] },
+    { "t": "c", "q": "Corrija: 'He might to arrive late.'", "o": ["He might arrive late.", "He might arrives late.", "He mights arrive late."], "c": 0,
+      "x": ["Certo: might + verbo base, sem to.", "Errado: depois de might o verbo não leva -s.", "Errado: might não muda de forma."] },
+    { "t": "l", "q": "That ___ be true! It is impossible.", "o": ["can't", "must", "might"], "c": 0,
+      "x": ["Certo: can't = dedução negativa (não pode ser).", "Errado: must diria que é quase certo ser verdade.", "Errado: might diria que é possível."] },
+    { "t": "l", "q": "We ___ go to the beach this weekend, but we are not sure.", "o": ["must", "could", "can't"], "c": 1,
+      "x": ["Errado: must indicaria obrigação ou certeza.", "Certo: could = possibilidade, plano incerto.", "Errado: can't diria que é impossível."] },
+    { "t": "m", "q": "Choose the correct sentence.", "o": ["She may be late.", "She may to be late.", "She mays be late."], "c": 0,
+      "x": ["Certo: may + verbo base.", "Errado: may não é seguido de to.", "Errado: may não ganha -s."] },
+    { "t": "c", "q": "Corrija: 'They must been tired.'", "o": ["They must be tired.", "They must to be tired.", "They musts be tired."], "c": 0,
+      "x": ["Certo: must + be (verbo base).", "Errado: must não é seguido de to.", "Errado: must não ganha -s."] },
+    { "t": "l", "q": "I'm not sure, but it ___ snow tomorrow.", "o": ["may", "must to", "have to"], "c": 0,
+      "x": ["Certo: may = possibilidade, combina com 'not sure'.", "Errado: 'must to' é forma incorreta.", "Errado: 'have to' é obrigação."] },
+    { "t": "m", "q": "Which sentence is the least certain?", "o": ["It must be true.", "It might be true.", "It can't be true."], "c": 1,
+      "x": ["Errado: must indica quase certeza.", "Certo: might indica só possibilidade.", "Errado: can't indica quase certeza de que é falso."] }
+  ]
+}

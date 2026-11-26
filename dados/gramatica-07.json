@@ -1,0 +1,33 @@
+{
+  "id": 7,
+  "slug": "comparativos-superlativos",
+  "titulo": "Comparativos e superlativos",
+  "resumo": "Adjetivos curtos ganham -er e -est (tall → taller → the tallest); adjetivos longos usam more e most (more interesting, the most interesting). Alguns são irregulares: good → better → the best, bad → worse → the worst. Para igualdade use as ... as. Compare com than.",
+  "exemplos": [
+    { "en": "My brother is taller than me.", "pt": "Meu irmão é mais alto que eu." },
+    { "en": "This is the most interesting book I've read.", "pt": "Este é o livro mais interessante que já li." },
+    { "en": "She is as tall as her sister.", "pt": "Ela é tão alta quanto a irmã." }
+  ],
+  "questoes": [
+    { "t": "l", "q": "My brother is ___ than me.", "o": ["taller", "more tall", "tallest"], "c": 0,
+      "x": ["Certo: adjetivo curto + -er + than.", "Errado: adjetivos curtos não usam 'more'.", "Errado: 'tallest' é superlativo e não combina com 'than'."] },
+    { "t": "l", "q": "This is the ___ book I have ever read.", "o": ["interestingest", "most interesting", "more interesting"], "c": 1,
+      "x": ["Errado: adjetivos longos não ganham -est.", "Certo: the + most + adjetivo longo.", "Errado: 'more interesting' é comparativo; com 'the' o certo é superlativo."] },
+    { "t": "m", "q": "Choose the correct sentence.", "o": ["She is more smart than him.", "She is smarter than him.", "She is smartest than him."], "c": 1,
+      "x": ["Errado: 'smart' é curto, então usa -er.", "Certo: smart + -er + than.", "Errado: 'smartest' é superlativo, e com 'than' o certo é comparativo."] },
+    { "t": "c", "q": "Corrija: 'It is the most big city in Brazil.'", "o": ["It is the biggest city in Brazil.", "It is the bigger city in Brazil.", "It is most biggest city in Brazil."], "c": 0,
+      "x": ["Certo: 'big' é curto; o superlativo é the biggest.", "Errado: 'bigger' é comparativo.", "Errado: não se juntam 'most' e -est."] },
+    { "t": "l", "q": "Today is ___ than yesterday. (hot)", "o": ["hoter", "hotter", "more hot"], "c": 1,
+      "x": ["Errado: faltou dobrar o t.", "Certo: hot dobra a consoante final → hotter.", "Errado: 'hot' é curto e usa -er."] },
+    { "t": "l", "q": "This exercise is ___ difficult than the last one.", "o": ["more", "most", "much"], "c": 0,
+      "x": ["Certo: adjetivo longo → more + adjetivo + than.", "Errado: 'most' é para o superlativo.", "Errado: 'much difficult' não forma o comparativo."] },
+    { "t": "m", "q": "Which pair is irregular?", "o": ["good → better", "big → bigger", "easy → easier"], "c": 0,
+      "x": ["Certo: good → better → the best não segue a regra do -er.", "Errado: big → bigger é regular (dobra o g).", "Errado: easy → easier é regular (y vira i)."] },
+    { "t": "c", "q": "Corrija: 'He runs more fast than me.'", "o": ["He runs faster than me.", "He runs fastest than me.", "He runs more faster than me."], "c": 0,
+      "x": ["Certo: fast é curto → faster than.", "Errado: 'fastest' é superlativo.", "Errado: não se usa 'more' junto com -er."] },
+    { "t": "l", "q": "She is as ___ as her sister. (tall)", "o": ["taller", "tall", "tallest"], "c": 1,
+      "x": ["Errado: em as ... as o adjetivo fica na forma básica.", "Certo: as + adjetivo básico + as.", "Errado: superlativo não entra em as ... as."] },
+    { "t": "m", "q": "Choose the correct sentence.", "o": ["He is the more famous singer in the country.", "He is the most famous singer in the country.", "He is the famousest singer in the country."], "c": 1,
+      "x": ["Errado: 'the more' é comparativo; para o maior de todos use 'most'.", "Certo: the most + adjetivo longo.", "Errado: 'famous' é longo e não ganha -est."] }
+  ]
+}

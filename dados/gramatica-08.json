@@ -1,0 +1,33 @@
+{
+  "id": 8,
+  "slug": "modais-obrigacao-conselho",
+  "titulo": "Modais de obrigação e conselho (must, have to, should)",
+  "resumo": "Must e have to expressam obrigação (must é mais forte e vem de quem fala; have to vem de regras externas). Don't have to significa 'não é necessário', enquanto mustn't significa 'é proibido'. Should dá conselho. Depois dos modais, o verbo fica no base, sem to (exceto have to).",
+  "exemplos": [
+    { "en": "You must wear a seat belt.", "pt": "Você deve usar o cinto de segurança. (obrigação)" },
+    { "en": "You don't have to come.", "pt": "Você não precisa vir. (não é necessário)" },
+    { "en": "You should drink more water.", "pt": "Você deveria beber mais água. (conselho)" }
+  ],
+  "questoes": [
+    { "t": "l", "q": "You ___ wear a seat belt. It's the law.", "o": ["should", "must", "might"], "c": 1,
+      "x": ["Errado: 'should' é só conselho, e aqui é obrigação legal.", "Certo: must expressa obrigação forte.", "Errado: 'might' expressa possibilidade."] },
+    { "t": "l", "q": "You look tired. You ___ go to bed early.", "o": ["must", "should", "have"], "c": 1,
+      "x": ["Errado: 'must' é obrigação forte, e aqui é só conselho.", "Certo: should dá conselho.", "Errado: 'have' precisaria de 'to' (have to)."] },
+    { "t": "m", "q": "Which sentence means 'it is not necessary'?", "o": ["You don't have to come.", "You mustn't come.", "You shouldn't come."], "c": 0,
+      "x": ["Certo: don't have to = não é necessário.", "Errado: mustn't = é proibido.", "Errado: shouldn't = não é uma boa ideia."] },
+    { "t": "c", "q": "Corrija: 'She must to study for the exam.'", "o": ["She must study for the exam.", "She musts study for the exam.", "She must studies for the exam."], "c": 0,
+      "x": ["Certo: must + verbo base, sem 'to'.", "Errado: must não muda na 3ª pessoa.", "Errado: depois de must o verbo não leva -s."] },
+    { "t": "l", "q": "I ___ get up early tomorrow. My train leaves at six.", "o": ["have to", "should to", "must to"], "c": 0,
+      "x": ["Certo: have to = obrigação por uma situação externa.", "Errado: 'should' não é seguido de to.", "Errado: 'must' não é seguido de to."] },
+    { "t": "l", "q": "You ___ smoke here. It's forbidden.", "o": ["don't have to", "mustn't", "shouldn't have"], "c": 1,
+      "x": ["Errado: 'don't have to' significa 'não é necessário', não 'é proibido'.", "Certo: mustn't = é proibido.", "Errado: a forma 'shouldn't have' fala de algo do passado."] },
+    { "t": "m", "q": "Choose the correct question.", "o": ["Do I have to bring my passport?", "Have I to bring my passport?", "Must I to bring my passport?"], "c": 0,
+      "x": ["Certo: pergunta com have to usa do/does.", "Errado: não se inverte 'have' desse jeito.", "Errado: depois de must não se usa 'to'."] },
+    { "t": "c", "q": "Corrija: 'He doesn't has to work today.'", "o": ["He doesn't have to work today.", "He don't has to work today.", "He doesn't have work today."], "c": 0,
+      "x": ["Certo: doesn't + have to (verbo base).", "Errado: 'don't' não combina com he, e 'has' é inadequado.", "Errado: sem 'to', a frase perde o sentido de obrigação."] },
+    { "t": "l", "q": "I think you ___ talk to your teacher about it.", "o": ["should", "must to", "have"], "c": 0,
+      "x": ["Certo: 'I think you should' é a forma típica de dar conselho.", "Errado: 'must' não é seguido de to.", "Errado: 'have' sozinho não forma obrigação."] },
+    { "t": "m", "q": "Which sentence gives advice?", "o": ["You should drink more water.", "You have to wear a uniform.", "You mustn't enter."], "c": 0,
+      "x": ["Certo: should = conselho.", "Errado: 'have to' é obrigação.", "Errado: 'mustn't' é proibição."] }
+  ]
+}

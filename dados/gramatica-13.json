@@ -1,0 +1,33 @@
+{
+  "id": 13,
+  "slug": "relative-clauses",
+  "titulo": "Relative clauses (who, which, that, where)",
+  "resumo": "As relative clauses dão informação extra sobre um substantivo. Use who para pessoas, which para coisas, where para lugares e that para pessoas ou coisas (muito comum no dia a dia). Não repita o sujeito ou o objeto depois do pronome: The phone that I bought is great (e não ... bought it).",
+  "exemplos": [
+    { "en": "The woman who lives next door is a doctor.", "pt": "A mulher que mora ao lado é médica." },
+    { "en": "This is the book that I told you about.", "pt": "Este é o livro de que eu falei." },
+    { "en": "That is the restaurant where we had dinner.", "pt": "Aquele é o restaurante onde jantamos." }
+  ],
+  "questoes": [
+    { "t": "l", "q": "The woman ___ lives next door is a doctor.", "o": ["who", "which", "where"], "c": 0,
+      "x": ["Certo: who é usado para pessoas.", "Errado: which é para coisas.", "Errado: where é para lugares."] },
+    { "t": "l", "q": "This is the book ___ I told you about.", "o": ["who", "which", "where"], "c": 1,
+      "x": ["Errado: who é para pessoas.", "Certo: which é para coisas (that também funcionaria).", "Errado: where é para lugares."] },
+    { "t": "m", "q": "Choose the correct sentence.", "o": ["The city where I was born is small.", "The city who I was born is small.", "The city which I was born is small."], "c": 0,
+      "x": ["Certo: where substitui 'in which', para lugares.", "Errado: who é para pessoas.", "Errado: sem 'in', which não funciona aqui."] },
+    { "t": "c", "q": "Corrija: 'The man which called you is my uncle.'", "o": ["The man who called you is my uncle.", "The man where called you is my uncle.", "The man whose called you is my uncle."], "c": 0,
+      "x": ["Certo: man é pessoa → who (ou that).", "Errado: where é para lugares.", "Errado: whose indica posse e não cabe aqui."] },
+    { "t": "l", "q": "I like people ___ are honest.", "o": ["who", "which", "where"], "c": 0,
+      "x": ["Certo: people são pessoas → who.", "Errado: which é para coisas.", "Errado: where é para lugares."] },
+    { "t": "l", "q": "That is the restaurant ___ we had dinner.", "o": ["who", "where", "which it"], "c": 1,
+      "x": ["Errado: who é para pessoas.", "Certo: where indica o lugar.", "Errado: 'which it' repete o objeto."] },
+    { "t": "m", "q": "Which word can replace 'who' or 'which' in most sentences?", "o": ["that", "where", "what"], "c": 0,
+      "x": ["Certo: that funciona para pessoas e coisas.", "Errado: where é só para lugares.", "Errado: what não introduz relative clause."] },
+    { "t": "c", "q": "Corrija: 'The phone that I bought it is great.'", "o": ["The phone that I bought is great.", "The phone which I bought it is great.", "The phone who I bought is great."], "c": 0,
+      "x": ["Certo: that já substitui o objeto, então não se repete 'it'.", "Errado: continua com 'it' repetido.", "Errado: who é para pessoas."] },
+    { "t": "l", "q": "She has a friend ___ plays the violin.", "o": ["who", "where", "whose"], "c": 0,
+      "x": ["Certo: friend é pessoa e é o sujeito do verbo plays.", "Errado: where é para lugares.", "Errado: whose indica posse (cujo)."] },
+    { "t": "m", "q": "Choose the correct sentence.", "o": ["The teacher that helped me is kind.", "The teacher where helped me is kind.", "The teacher which helped me is kind."], "c": 0,
+      "x": ["Certo: that pode ser usado para pessoas.", "Errado: where é para lugares.", "Errado: which não costuma ser usado para pessoas."] }
+  ]
+}

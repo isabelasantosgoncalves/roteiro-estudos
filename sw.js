@@ -1,5 +1,12 @@
-const CACHE = 'roteiro-v1';
-const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'dados.js', 'manifest.webmanifest', 'icons/favicon-32.png', 'icons/favicon-64.png', 'icons/apple-touch-icon.png', 'icons/app-192.png', 'icons/app-512.png'];
+const CACHE = 'roteiro-v3';
+const pad = n => String(n).padStart(2, '0');
+const SHELL = [
+  './', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest',
+  'icons/favicon-32.png', 'icons/favicon-64.png', 'icons/apple-touch-icon.png', 'icons/app-192.png', 'icons/app-512.png',
+  'dados/roteiro.json', 'dados/leitura.json', 'dados/materiais.json',
+  ...Array.from({ length: 8 }, (_, i) => `dados/vocab-${i + 1}.json`),
+  ...Array.from({ length: 16 }, (_, i) => `dados/gramatica-${pad(i + 1)}.json`)
+];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

@@ -1,0 +1,33 @@
+{
+  "id": 16,
+  "slug": "reported-speech",
+  "titulo": "Reported speech",
+  "resumo": "No reported speech você conta o que alguém disse, geralmente voltando um tempo verbal: am/is → was, will → would, can → could, present perfect → past perfect. Marcadores de tempo mudam (tomorrow → the next day). Use told + pessoa (She told me) e said sem pessoa (She said that...). Em perguntas, a ordem volta ao normal: She asked where I lived.",
+  "exemplos": [
+    { "en": "She said that she was tired.", "pt": "Ela disse que estava cansada." },
+    { "en": "He told me that he would call me.", "pt": "Ele me disse que ligaria." },
+    { "en": "She asked me where I lived.", "pt": "Ela me perguntou onde eu morava." }
+  ],
+  "questoes": [
+    { "t": "l", "q": "She said, 'I am tired.' → She said that she ___ tired.", "o": ["is", "was", "were"], "c": 1,
+      "x": ["Errado: no reported speech o tempo costuma voltar (is → was).", "Certo: am/is → was.", "Errado: 'were' é para you/we/they."] },
+    { "t": "l", "q": "He said, 'I will call you.' → He said that he ___ call me.", "o": ["will", "would", "can"], "c": 1,
+      "x": ["Errado: will costuma voltar para would.", "Certo: will → would.", "Errado: 'can' muda o sentido."] },
+    { "t": "m", "q": "Which sentence is correct?", "o": ["She told me that she was busy.", "She told that she was busy.", "She said me that she was busy."], "c": 0,
+      "x": ["Certo: told + pessoa (told me).", "Errado: told precisa de alguém logo depois.", "Errado: said não leva a pessoa direto (said to me)."] },
+    { "t": "c", "q": "Corrija: 'He said me that he was ready.'", "o": ["He told me that he was ready.", "He says me that he was ready.", "He told to me that he was ready."], "c": 0,
+      "x": ["Certo: told me (told já inclui a pessoa).", "Errado: 'says me' continua errado; said não leva pessoa direta.", "Errado: não se coloca 'to' depois de told."] },
+    { "t": "l", "q": "'Where do you live?' → She asked me where I ___.", "o": ["lived", "did live", "do I live"], "c": 0,
+      "x": ["Certo: ordem normal (sujeito + verbo) e tempo no passado.", "Errado: 'did live' é enfático e não é o padrão aqui.", "Errado: a ordem de pergunta não se mantém no reported speech."] },
+    { "t": "l", "q": "'Don't be late,' she said. → She told me ___ late.", "o": ["not to be", "don't be", "to don't be"], "c": 0,
+      "x": ["Certo: told + pessoa + not to + verbo base.", "Errado: não se mantém a forma de comando original.", "Errado: 'to don't' não existe."] },
+    { "t": "m", "q": "How does 'tomorrow' usually change in reported speech?", "o": ["the next day", "yesterday", "next week"], "c": 0,
+      "x": ["Certo: tomorrow → the next day (ou the following day).", "Errado: yesterday é o dia anterior.", "Errado: next week muda o período."] },
+    { "t": "c", "q": "Corrija: 'She asked me where was the station.'", "o": ["She asked me where the station was.", "She asked me where did the station was.", "She asked me where is the station was."], "c": 0,
+      "x": ["Certo: ordem de afirmativa (the station was).", "Errado: 'did' não é usado e há verbos duplicados.", "Errado: dois verbos (is e was) na mesma frase."] },
+    { "t": "l", "q": "'Can you help me?' → He asked if I ___ help him.", "o": ["can", "could", "will"], "c": 1,
+      "x": ["Errado: can costuma voltar para could.", "Certo: can → could.", "Errado: will mudaria para would, e muda o sentido."] },
+    { "t": "m", "q": "Choose the correct sentence.", "o": ["He said that he had seen the film.", "He said that he saw seeing the film.", "He said that he has see the film."], "c": 0,
+      "x": ["Certo: present perfect volta para past perfect (had seen).", "Errado: 'saw seeing' mistura passado e gerúndio.", "Errado: 'has see' não forma o particípio."] }
+  ]
+}

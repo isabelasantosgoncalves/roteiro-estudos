@@ -1,0 +1,83 @@
+{
+  "s": 4,
+  "tema": "Comida, corpo e saúde cotidiana",
+  "dias": [
+    { "p": [
+      ["vegetable", "legume; verdura", "n", "I try to eat a vegetable at every meal."],
+      ["fruit", "fruta", "n", "She brings fruit to school every day."],
+      ["meat", "carne", "n", "We don't eat much meat at home."],
+      ["rice", "arroz", "n", "Rice and beans are a classic meal in Brazil."],
+      ["beans", "feijão", "n", "My grandmother makes the best beans."],
+      ["bread", "pão", "n", "I buy fresh bread every morning."],
+      ["cheese", "queijo", "n", "Would you like some cheese on your pasta?"],
+      ["egg", "ovo", "n", "I had two eggs for breakfast."],
+      ["fish", "peixe", "n", "We usually eat fish on Fridays."]
+    ], "c": ["as well as", "assim como; além de", "exp", "She speaks English as well as Spanish."] },
+    { "p": [
+      ["recipe", "receita", "n", "This recipe is easy to follow."],
+      ["ingredient", "ingrediente", "n", "Sugar is the main ingredient in this cake."],
+      ["boil", "ferver", "v", "Boil the pasta for ten minutes."],
+      ["fry", "fritar", "v", "I fry the eggs in a little oil."],
+      ["bake", "assar (no forno)", "v", "We bake bread on Sundays."],
+      ["chop", "picar; cortar", "v", "Chop the onions into small pieces."],
+      ["mix", "misturar", "v", "Mix the flour and the eggs."],
+      ["taste", "provar; sabor", "v", "Taste the soup before you add salt."],
+      ["delicious", "delicioso", "adj", "The dessert was absolutely delicious."]
+    ], "c": ["as long as", "contanto que", "exp", "You can eat dessert as long as you finish your vegetables."] },
+    { "p": [
+      ["menu", "cardápio", "n", "Can we see the menu, please?"],
+      ["order", "pedir (comida); pedido", "v", "I'd like to order a salad."],
+      ["waiter", "garçom", "n", "The waiter brought us some water."],
+      ["bill", "conta (restaurante)", "n", "Could we have the bill, please?"],
+      ["tip", "gorjeta", "n", "In the United States, you usually leave a tip."],
+      ["takeaway", "comida para viagem", "n", "Let's get a takeaway tonight."],
+      ["snack", "lanche", "n", "I eat a healthy snack at four o'clock."],
+      ["dessert", "sobremesa", "n", "Do you want dessert?"],
+      ["hungry", "com fome", "adj", "I'm hungry. Let's eat."]
+    ], "c": ["otherwise", "caso contrário", "adv", "Eat something now. Otherwise, you will be hungry later."] },
+    { "p": [
+      ["neck", "pescoço", "n", "My neck hurts after studying all day."],
+      ["shoulder", "ombro", "n", "Volleyball players often have shoulder pain."],
+      ["chest", "peito", "n", "He felt a pain in his chest."],
+      ["stomach", "estômago; barriga", "n", "My stomach is growling."],
+      ["back", "costas", "n", "I have a pain in my back."],
+      ["knee", "joelho", "n", "She hurt her knee during the match."],
+      ["elbow", "cotovelo", "n", "Don't put your elbows on the table."],
+      ["ankle", "tornozelo", "n", "He twisted his ankle on the stairs."],
+      ["throat", "garganta", "n", "I have a sore throat."]
+    ], "c": ["in fact", "na verdade; de fato", "exp", "He is not lazy. In fact, he works very hard."] },
+    { "p": [
+      ["headache", "dor de cabeça", "n", "I have a terrible headache."],
+      ["fever", "febre", "n", "The child has a high fever."],
+      ["cough", "tosse; tossir", "n", "I have a bad cough since Monday."],
+      ["sore throat", "dor de garganta", "n", "A sore throat is the first sign of a cold for me."],
+      ["runny nose", "nariz escorrendo", "n", "She has a runny nose and sneezes a lot."],
+      ["stomachache", "dor de barriga", "n", "I ate too much and now I have a stomachache."],
+      ["dizzy", "tonto; com tontura", "adj", "I felt dizzy when I stood up."],
+      ["rash", "irritação na pele; alergia", "n", "He got a rash on his arm."],
+      ["sneeze", "espirrar", "v", "Cover your mouth when you sneeze."]
+    ], "c": ["instead of", "em vez de", "exp", "I drank water instead of juice."] },
+    { "p": [
+      ["cold", "resfriado", "n", "I caught a cold last week."],
+      ["flu", "gripe", "n", "My brother has the flu."],
+      ["allergy", "alergia", "n", "I have an allergy to peanuts."],
+      ["infection", "infecção", "n", "The doctor said it was an ear infection."],
+      ["injury", "lesão; machucado", "n", "A knee injury kept him out of the team."],
+      ["pain", "dor", "n", "Do you feel any pain here?"],
+      ["sick", "doente; enjoado", "adj", "I'm sick today, so I can't go to school."],
+      ["recover", "se recuperar", "v", "It takes a few days to recover from the flu."],
+      ["symptom", "sintoma", "n", "Fever is a common symptom of the flu."]
+    ], "c": ["in order to", "a fim de; para", "exp", "I drink a lot of water in order to stay healthy."] },
+    { "p": [
+      ["prescription", "receita médica", "n", "You need a prescription to buy this medicine."],
+      ["medicine", "remédio; medicina", "n", "Take this medicine twice a day."],
+      ["pill", "comprimido", "n", "I take one pill after breakfast."],
+      ["pharmacy", "farmácia", "n", "The pharmacy closes at ten."],
+      ["check-up", "consulta de rotina; exame geral", "n", "I go to the doctor for a check-up every year."],
+      ["vaccine", "vacina", "n", "The flu vaccine is free in my city."],
+      ["treatment", "tratamento", "n", "The treatment lasts two weeks."],
+      ["bandage", "curativo; atadura", "n", "The nurse put a bandage on my finger."],
+      ["dose", "dose", "n", "Do not take more than one dose per day."]
+    ], "c": ["for instance", "por exemplo", "exp", "Some foods are great for energy. For instance, bananas and oats."] }
+  ]
+}

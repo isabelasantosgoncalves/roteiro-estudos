@@ -1,0 +1,33 @@
+{
+  "id": 11,
+  "slug": "second-conditional",
+  "titulo": "Second conditional",
+  "resumo": "O second conditional fala de situações imaginárias ou improváveis no presente ou futuro: If + past simple, ... would + verbo base. Com I/he/she/it usa-se were em frases como If I were you. Serve também para dar conselho: If I were you, I would study more.",
+  "exemplos": [
+    { "en": "If I won the lottery, I would buy a house.", "pt": "Se eu ganhasse na loteria, compraria uma casa." },
+    { "en": "If I were you, I would talk to her.", "pt": "Se eu fosse você, eu falaria com ela." },
+    { "en": "What would you do if you saw a ghost?", "pt": "O que você faria se visse um fantasma?" }
+  ],
+  "questoes": [
+    { "t": "l", "q": "If I had more time, I ___ learn the guitar.", "o": ["will", "would", "am going to"], "c": 1,
+      "x": ["Errado: 'will' é do first conditional.", "Certo: If + past simple, would + verbo base.", "Errado: 'am going to' expressa plano, não situação imaginária."] },
+    { "t": "l", "q": "If she ___ rich, she would travel the world.", "o": ["is", "were", "will be"], "c": 1,
+      "x": ["Errado: depois de if, o second conditional usa o passado.", "Certo: were (passado de be em situações imaginárias).", "Errado: não se usa will depois de if."] },
+    { "t": "m", "q": "Which sentence is hypothetical (imagined)?", "o": ["If I won the lottery, I would buy a house.", "If I win the lottery, I will buy a house.", "When I win the lottery, I buy a house."], "c": 0,
+      "x": ["Certo: past simple + would = situação imaginária.", "Errado: present simple + will = possibilidade real.", "Errado: 'when' + present é um fato esperado, não imaginário."] },
+    { "t": "c", "q": "Corrija: 'If I would know the answer, I would tell you.'", "o": ["If I knew the answer, I would tell you.", "If I know the answer, I would tell you.", "If I would knew the answer, I would tell you."], "c": 0,
+      "x": ["Certo: if + past simple (knew), would + verbo base.", "Errado: 'know' no presente não combina com would.", "Errado: não se usa would depois de if, e 'knew' já é passado."] },
+    { "t": "l", "q": "What ___ you do if you saw a ghost?", "o": ["will", "would", "did"], "c": 1,
+      "x": ["Errado: 'will' é do first conditional.", "Certo: What would you do if + past simple?", "Errado: 'did' pediria a resposta no passado, mas a pergunta é hipotética."] },
+    { "t": "l", "q": "If I ___ you, I would study more.", "o": ["am", "were", "will be"], "c": 1,
+      "x": ["Errado: 'am' não é usado em If I ... you nesse tipo de conselho.", "Certo: If I were you = se eu fosse você.", "Errado: não se usa will depois de if."] },
+    { "t": "m", "q": "Choose the correct sentence.", "o": ["If he studied more, he would pass.", "If he studies more, he would pass.", "If he studied more, he will pass."], "c": 0,
+      "x": ["Certo: past simple + would.", "Errado: present simple + would não combina.", "Errado: past simple + will não combina."] },
+    { "t": "c", "q": "Corrija: 'I would travel more if I have money.'", "o": ["I would travel more if I had money.", "I would travel more if I would have money.", "I will travel more if I had money."], "c": 0,
+      "x": ["Certo: would + verbo base ... if + past simple.", "Errado: não se usa would depois de if.", "Errado: 'will' não combina com if + past simple."] },
+    { "t": "l", "q": "If they ___ closer, they would visit us more often.", "o": ["lived", "live", "would live"], "c": 0,
+      "x": ["Certo: past simple depois de if.", "Errado: present simple não forma o second conditional.", "Errado: não se usa would depois de if."] },
+    { "t": "m", "q": "Which sentence gives advice?", "o": ["If I were you, I would talk to the teacher.", "If I am you, I will talked to the teacher.", "If I was you, I will talked to the teacher."], "c": 0,
+      "x": ["Certo: If I were you, I would + verbo base.", "Errado: 'am' e 'will talked' estão incorretos.", "Errado: 'will talked' não existe; depois de will usa-se o verbo base."] }
+  ]
+}

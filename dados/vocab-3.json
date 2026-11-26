@@ -1,0 +1,83 @@
+{
+  "s": 3,
+  "tema": "Pessoas, aparência, personalidade e sentimentos",
+  "dias": [
+    { "p": [
+      ["tall", "alto", "adj", "My brother is very tall."],
+      ["slim", "magro; esbelto", "adj", "She is slim and athletic."],
+      ["blonde", "loiro", "adj", "He has blonde hair and blue eyes."],
+      ["curly", "cacheado", "adj", "I have long curly hair."],
+      ["bald", "careca", "adj", "My uncle went bald at thirty."],
+      ["beard", "barba", "n", "He grew a beard last winter."],
+      ["freckles", "sardas", "n", "She has freckles on her nose."],
+      ["handsome", "bonito (homem)", "adj", "The actor is tall and handsome."],
+      ["pretty", "bonita", "adj", "That is a pretty dress."]
+    ], "c": ["however", "no entanto", "adv", "I like the city. However, it is too expensive."] },
+    { "p": [
+      ["wear", "usar; vestir", "v", "She wears a uniform to work."],
+      ["fit", "servir; caber", "v", "These jeans don't fit me anymore."],
+      ["tight", "apertado", "adj", "The shoes are too tight."],
+      ["loose", "folgado", "adj", "I prefer loose T-shirts."],
+      ["stylish", "elegante; estiloso", "adj", "Your jacket is really stylish."],
+      ["casual", "casual", "adj", "I wear casual clothes on weekends."],
+      ["formal", "formal", "adj", "You need formal clothes for the interview."],
+      ["look like", "parecer-se com", "exp", "You look like your mother."],
+      ["outfit", "roupa; conjunto de roupas", "n", "She chose a nice outfit for the party."]
+    ], "c": ["although", "embora", "conj", "Although it was cold, we went to the beach."] },
+    { "p": [
+      ["kind", "gentil", "adj", "She is kind to everyone."],
+      ["friendly", "simpático; amigável", "adj", "The neighbors are very friendly."],
+      ["funny", "engraçado", "adj", "He tells funny stories."],
+      ["polite", "educado", "adj", "Please be polite to the guests."],
+      ["honest", "honesto", "adj", "I want an honest answer."],
+      ["brave", "corajoso", "adj", "The firefighter was very brave."],
+      ["generous", "generoso", "adj", "My aunt is generous with her time."],
+      ["patient", "paciente", "adj", "A good teacher is patient."],
+      ["hard-working", "trabalhador; esforçado", "adj", "She is a hard-working student."]
+    ], "c": ["while", "enquanto; ao passo que", "conj", "I study while my sister watches TV."] },
+    { "p": [
+      ["shy", "tímido", "adj", "I was shy when I was a child."],
+      ["lazy", "preguiçoso", "adj", "I feel lazy on rainy days."],
+      ["rude", "mal-educado", "adj", "It is rude to interrupt people."],
+      ["selfish", "egoísta", "adj", "Don't be selfish. Share your snack."],
+      ["stubborn", "teimoso", "adj", "My dad is stubborn and never changes his mind."],
+      ["jealous", "ciumento", "adj", "He felt jealous of his friend's success."],
+      ["arrogant", "arrogante", "adj", "He sounds arrogant, but he is just nervous."],
+      ["moody", "de humor instável", "adj", "She gets moody when she is hungry."],
+      ["talkative", "falante", "adj", "My cousin is very talkative."]
+    ], "c": ["therefore", "portanto", "adv", "He was tired. Therefore, he went to bed early."] },
+    { "p": [
+      ["happy", "feliz", "adj", "I am happy with my results."],
+      ["excited", "animado", "adj", "She is excited about the trip."],
+      ["proud", "orgulhoso", "adj", "My parents are proud of me."],
+      ["relieved", "aliviado", "adj", "I was relieved when the exam ended."],
+      ["grateful", "grato", "adj", "I am grateful for your help."],
+      ["calm", "calmo", "adj", "Stay calm and breathe slowly."],
+      ["confident", "confiante", "adj", "I feel confident before a match."],
+      ["cheerful", "alegre", "adj", "He is always cheerful in the morning."],
+      ["thrilled", "empolgado", "adj", "They were thrilled to win the game."]
+    ], "c": ["such as", "como (para dar exemplos)", "exp", "I like sports such as volleyball and swimming."] },
+    { "p": [
+      ["sad", "triste", "adj", "The ending of the movie made me sad."],
+      ["angry", "bravo", "adj", "He was angry about the delay."],
+      ["nervous", "nervoso", "adj", "I get nervous before speaking in public."],
+      ["worried", "preocupado", "adj", "My mom is worried about my exam."],
+      ["upset", "chateado; chateada", "adj", "She was upset because she lost her phone."],
+      ["embarrassed", "constrangido", "adj", "I was embarrassed when I forgot his name."],
+      ["disappointed", "decepcionado", "adj", "We were disappointed with the result."],
+      ["stressed", "estressado", "adj", "I feel stressed during exam week."],
+      ["lonely", "solitário", "adj", "He felt lonely in the new city."]
+    ], "c": ["instead", "em vez disso", "adv", "I didn't go out. Instead, I stayed home and read."] },
+    { "p": [
+      ["get along with", "se dar bem com", "pv", "I get along with all my classmates."],
+      ["trust", "confiar em", "v", "I trust my best friend completely."],
+      ["argue", "discutir", "v", "My brother and I argue about the remote control."],
+      ["miss", "sentir falta de", "v", "I miss my family when I travel."],
+      ["support", "apoiar", "v", "My parents support my dreams."],
+      ["hug", "abraçar; abraço", "v", "She hugged her friend at the airport."],
+      ["introduce", "apresentar (alguém)", "v", "Let me introduce you to my cousin."],
+      ["relationship", "relacionamento", "n", "They have a good relationship."],
+      ["acquaintance", "conhecido (pessoa)", "n", "He is not a friend, just an acquaintance."]
+    ], "c": ["unless", "a menos que", "conj", "I will go to the party unless I have to study."] }
+  ]
+}

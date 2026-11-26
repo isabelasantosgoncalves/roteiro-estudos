@@ -1,0 +1,83 @@
+{
+  "s": 5,
+  "tema": "Estudos e educação",
+  "dias": [
+    { "p": [
+      ["university", "universidade", "n", "She wants to study at a university in the United States."],
+      ["college", "faculdade", "n", "Many students live on campus during college."],
+      ["campus", "campus", "n", "The campus has a huge library."],
+      ["classroom", "sala de aula", "n", "Our classroom is on the second floor."],
+      ["library", "biblioteca", "n", "I study in the library after class."],
+      ["professor", "professor universitário", "n", "The professor explained the topic very clearly."],
+      ["classmate", "colega de classe", "n", "My classmate lent me her notes."],
+      ["principal", "diretor(a) de escola", "n", "The principal gave a speech at the ceremony."],
+      ["tutor", "tutor; professor particular", "n", "I have a tutor for math."]
+    ], "c": ["moreover", "além disso", "adv", "The course is cheap. Moreover, it is very useful."] },
+    { "p": [
+      ["subject", "matéria; assunto", "n", "My favorite subject is biology."],
+      ["course", "curso; disciplina", "n", "I'm taking an online course in English."],
+      ["major", "área principal do curso", "n", "Her major is computer science."],
+      ["degree", "diploma; grau acadêmico", "n", "He has a degree in engineering."],
+      ["semester", "semestre", "n", "The first semester starts in August."],
+      ["lecture", "aula expositiva", "n", "The lecture was long but interesting."],
+      ["syllabus", "plano da disciplina", "n", "Check the syllabus for the exam dates."],
+      ["grade", "nota", "n", "I got a good grade in history."],
+      ["scholarship", "bolsa de estudos", "n", "She won a scholarship to study abroad."]
+    ], "c": ["whereas", "enquanto (contraste)", "conj", "Some students prefer videos, whereas others prefer books."] },
+    { "p": [
+      ["assignment", "trabalho; tarefa", "n", "The assignment is due on Friday."],
+      ["essay", "redação", "n", "I have to write a 500-word essay."],
+      ["project", "projeto", "n", "We are working on a group project."],
+      ["presentation", "apresentação", "n", "My presentation is on Monday."],
+      ["deadline", "prazo", "n", "The deadline for the application is in January."],
+      ["exam", "prova; exame", "n", "I have an exam tomorrow morning."],
+      ["quiz", "teste rápido", "n", "We had a short quiz in class."],
+      ["report", "relatório", "n", "He wrote a report about the experiment."],
+      ["draft", "rascunho", "n", "Send me the first draft by tonight."]
+    ], "c": ["despite", "apesar de", "prep", "Despite the rain, the match started on time."] },
+    { "p": [
+      ["review", "revisar", "v", "I review my notes every weekend."],
+      ["memorize", "memorizar", "v", "It is hard to memorize so many dates."],
+      ["practice", "praticar; prática", "v", "You have to practice every day."],
+      ["concentrate", "concentrar-se", "v", "I can't concentrate with this noise."],
+      ["take notes", "fazer anotações", "exp", "I take notes during every lecture."],
+      ["highlight", "destacar; marcar", "v", "Highlight the important sentences."],
+      ["summarize", "resumir", "v", "Can you summarize the text in two lines?"],
+      ["underline", "sublinhar", "v", "Underline the new words in the article."],
+      ["revise", "revisar; reescrever", "v", "Revise your essay before you submit it."]
+    ], "c": ["as a result", "como resultado", "exp", "She studied every day. As a result, she passed the exam."] },
+    { "p": [
+      ["score", "pontuação; nota", "n", "My score improved by ten points."],
+      ["mistake", "erro", "n", "I made a few mistakes in the test."],
+      ["correct", "correto; corrigir", "adj", "Only one answer is correct."],
+      ["feedback", "retorno; comentário", "n", "The teacher gave me useful feedback."],
+      ["pass", "passar (em prova)", "v", "I need 60 points to pass."],
+      ["fail", "reprovar; falhar", "v", "He failed the test because he didn't study."],
+      ["improve", "melhorar", "v", "My writing has improved a lot."],
+      ["achieve", "alcançar", "v", "She achieved her goal."],
+      ["progress", "progresso", "n", "You are making great progress."]
+    ], "c": ["on the other hand", "por outro lado", "exp", "Online classes are flexible. On the other hand, they need discipline."] },
+    { "p": [
+      ["research", "pesquisa", "n", "Her research is about sleep and learning."],
+      ["source", "fonte", "n", "Always check the source of the information."],
+      ["method", "método", "n", "This method helps me remember words."],
+      ["result", "resultado", "n", "The results were better than expected."],
+      ["evidence", "evidência", "n", "There is strong evidence that sleep improves memory."],
+      ["topic", "tópico; tema", "n", "Choose a topic for your essay."],
+      ["analyze", "analisar", "v", "We analyzed the data in class."],
+      ["claim", "afirmar; afirmação", "v", "The author claims that homework is useful."],
+      ["conclusion", "conclusão", "n", "Write a clear conclusion at the end."]
+    ], "c": ["in addition", "além disso; adicionalmente", "exp", "The school has a library. In addition, it has a science lab."] },
+    { "p": [
+      ["apply", "se candidatar; inscrever-se", "v", "I want to apply to three universities."],
+      ["requirement", "requisito", "n", "A good TOEFL score is a requirement."],
+      ["admission", "admissão", "n", "The admission process starts in September."],
+      ["recommendation", "carta de recomendação; recomendação", "n", "My teacher wrote a strong recommendation letter."],
+      ["transcript", "histórico escolar", "n", "You must send your transcript to the university."],
+      ["tuition", "mensalidade; taxas do curso", "n", "Tuition is very expensive in some countries."],
+      ["enroll", "matricular-se", "v", "I will enroll in a language course."],
+      ["certificate", "certificado", "n", "She received a certificate after the course."],
+      ["internship", "estágio", "n", "He found an internship at a technology company."]
+    ], "c": ["even though", "mesmo que; embora", "conj", "Even though I was tired, I finished the essay."] }
+  ]
+}

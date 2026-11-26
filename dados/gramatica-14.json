@@ -1,0 +1,33 @@
+{
+  "id": 14,
+  "slug": "gerund-vs-infinitive",
+  "titulo": "Gerund vs infinitive",
+  "resumo": "Alguns verbos são seguidos de gerúndio (verbo + -ing): enjoy, avoid, suggest, finish, mind. Outros pedem infinitivo com to: want, decide, hope, need, plan. Depois de preposição use sempre o gerúndio: good at drawing, looking forward to seeing.",
+  "exemplos": [
+    { "en": "I enjoy listening to music.", "pt": "Eu gosto de ouvir música. (enjoy + -ing)" },
+    { "en": "She wants to be a doctor.", "pt": "Ela quer ser médica. (want + to)" },
+    { "en": "I'm looking forward to seeing you.", "pt": "Estou ansioso para ver você. (preposição + -ing)" }
+  ],
+  "questoes": [
+    { "t": "l", "q": "I enjoy ___ to music.", "o": ["listening", "to listen", "listen"], "c": 0,
+      "x": ["Certo: enjoy é seguido de gerúndio.", "Errado: enjoy não pede infinitivo com to.", "Errado: enjoy não pede o verbo base."] },
+    { "t": "l", "q": "She wants ___ a doctor.", "o": ["being", "to be", "be"], "c": 1,
+      "x": ["Errado: want não é seguido de gerúndio.", "Certo: want + to + verbo base.", "Errado: falta o to depois de want."] },
+    { "t": "m", "q": "Choose the correct sentence.", "o": ["He decided to study abroad.", "He decided studying abroad.", "He decided study abroad."], "c": 0,
+      "x": ["Certo: decide + to + verbo base.", "Errado: decide não pede gerúndio.", "Errado: falta o to."] },
+    { "t": "c", "q": "Corrija: 'I am looking forward to see you.'", "o": ["I am looking forward to seeing you.", "I am looking forward see you.", "I am looking forward to saw you."], "c": 0,
+      "x": ["Certo: 'to' aqui é preposição, então vem com gerúndio (seeing).", "Errado: falta a preposição to.", "Errado: depois da preposição não se usa passado."] },
+    { "t": "l", "q": "They avoid ___ late at night.", "o": ["to eat", "eating", "eat"], "c": 1,
+      "x": ["Errado: avoid não pede infinitivo.", "Certo: avoid + gerúndio.", "Errado: avoid não pede o verbo base."] },
+    { "t": "l", "q": "We hope ___ you soon.", "o": ["seeing", "to see", "see"], "c": 1,
+      "x": ["Errado: hope não é seguido de gerúndio.", "Certo: hope + to + verbo base.", "Errado: falta o to."] },
+    { "t": "m", "q": "Which verb is followed by a gerund?", "o": ["enjoy", "want", "decide"], "c": 0,
+      "x": ["Certo: enjoy + -ing.", "Errado: want + to.", "Errado: decide + to."] },
+    { "t": "c", "q": "Corrija: 'She suggested to go to the beach.'", "o": ["She suggested going to the beach.", "She suggested go to the beach.", "She suggested to went to the beach."], "c": 0,
+      "x": ["Certo: suggest + gerúndio.", "Errado: suggest não é seguido do verbo base nesse padrão.", "Errado: suggest não pede to + passado."] },
+    { "t": "l", "q": "I'm good at ___. (draw)", "o": ["draw", "drawing", "to draw"], "c": 1,
+      "x": ["Errado: depois de preposição não se usa o verbo base.", "Certo: preposição (at) + gerúndio.", "Errado: depois de preposição não se usa to + verbo."] },
+    { "t": "m", "q": "Choose the correct sentence.", "o": ["I need to finish my homework.", "I need finishing my homework.", "I need finish my homework."], "c": 0,
+      "x": ["Certo: need + to + verbo base.", "Errado: need não pede gerúndio neste sentido.", "Errado: falta o to."] }
+  ]
+}

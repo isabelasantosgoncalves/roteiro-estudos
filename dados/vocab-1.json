@@ -1,0 +1,83 @@
+{
+  "s": 1,
+  "tema": "Casa, objetos e coisas do dia a dia",
+  "dias": [
+    { "p": [
+      ["kitchen", "cozinha", "n", "We cook dinner together in the kitchen."],
+      ["bedroom", "quarto", "n", "My bedroom has a big window."],
+      ["bathroom", "banheiro", "n", "Someone is in the bathroom right now."],
+      ["living room", "sala de estar", "n", "We watch movies in the living room."],
+      ["garden", "jardim", "n", "My grandmother grows flowers in the garden."],
+      ["floor", "chão; andar", "n", "There are toys all over the floor."],
+      ["wall", "parede", "n", "She hung a picture on the wall."],
+      ["stairs", "escada", "n", "Be careful on the stairs."],
+      ["roof", "telhado", "n", "The roof of our house is red."]
+    ], "c": ["also", "também; além disso", "adv", "I like pop music, and I also like rock."] },
+    { "p": [
+      ["sofa", "sofá", "n", "The cat sleeps on the sofa all day."],
+      ["table", "mesa", "n", "Please put the plates on the table."],
+      ["chair", "cadeira", "n", "This chair is very comfortable."],
+      ["shelf", "prateleira", "n", "I keep my books on that shelf."],
+      ["mirror", "espelho", "n", "She looked at herself in the mirror."],
+      ["curtain", "cortina", "n", "Can you close the curtain? The sun is too bright."],
+      ["carpet", "tapete; carpete", "n", "The carpet in my room is soft."],
+      ["drawer", "gaveta", "n", "Your keys are in the top drawer."],
+      ["desk", "escrivaninha", "n", "I do my homework at my desk."]
+    ], "c": ["then", "depois; então", "adv", "I wash the dishes, then I clean the table."] },
+    { "p": [
+      ["fridge", "geladeira", "n", "There is no milk in the fridge."],
+      ["oven", "forno", "n", "Turn off the oven when the cake is ready."],
+      ["microwave", "micro-ondas", "n", "I heat my lunch in the microwave."],
+      ["washing machine", "máquina de lavar", "n", "The washing machine is making a strange noise."],
+      ["lamp", "luminária; lâmpada", "n", "I read in bed with a small lamp."],
+      ["fan", "ventilador", "n", "It is so hot that I need a fan."],
+      ["kettle", "chaleira elétrica", "n", "Boil the water in the kettle."],
+      ["plug", "tomada; plugue", "n", "Where is the plug for the printer?"],
+      ["remote control", "controle remoto", "n", "Who has the remote control?"]
+    ], "c": ["because", "porque", "conj", "I am happy because it is Friday."] },
+    { "p": [
+      ["key", "chave", "n", "I lost my house key yesterday."],
+      ["wallet", "carteira", "n", "He keeps his money in his wallet."],
+      ["bag", "bolsa; mochila", "n", "She carries her laptop in a black bag."],
+      ["charger", "carregador", "n", "Do you have a phone charger?"],
+      ["headphones", "fones de ouvido", "n", "I listen to podcasts with my headphones."],
+      ["umbrella", "guarda-chuva", "n", "Take an umbrella. It might rain."],
+      ["towel", "toalha", "n", "Bring a towel to the beach."],
+      ["soap", "sabonete; sabão", "n", "Wash your hands with soap."],
+      ["toothbrush", "escova de dentes", "n", "I always pack my toothbrush when I travel."]
+    ], "c": ["so", "então; por isso", "conj", "It was raining, so we stayed home."] },
+    { "p": [
+      ["plate", "prato", "n", "He put the pasta on a white plate."],
+      ["bowl", "tigela", "n", "I eat cereal from a big bowl."],
+      ["cup", "xícara", "n", "Would you like a cup of tea?"],
+      ["fork", "garfo", "n", "I need a fork and a knife."],
+      ["knife", "faca", "n", "Be careful with that sharp knife."],
+      ["spoon", "colher", "n", "Stir the soup with a spoon."],
+      ["pan", "panela; frigideira", "n", "Heat some oil in the pan."],
+      ["bottle", "garrafa", "n", "She always carries a water bottle."],
+      ["jar", "pote de vidro", "n", "There is a jar of honey in the cupboard."]
+    ], "c": ["but", "mas", "conj", "I like coffee, but I prefer tea."] },
+    { "p": [
+      ["sweep", "varrer", "v", "I sweep the kitchen floor every night."],
+      ["tidy up", "arrumar", "pv", "Please tidy up your room before dinner."],
+      ["fix", "consertar", "v", "My dad can fix almost anything."],
+      ["take out the trash", "levar o lixo para fora", "exp", "It is your turn to take out the trash."],
+      ["make the bed", "arrumar a cama", "exp", "I make the bed as soon as I wake up."],
+      ["turn on", "ligar", "pv", "Can you turn on the light, please?"],
+      ["turn off", "desligar", "pv", "Don't forget to turn off the TV."],
+      ["wash", "lavar", "v", "I wash my clothes on Sundays."],
+      ["iron", "passar roupa", "v", "She irons her shirt before work."]
+    ], "c": ["first", "primeiro; primeiramente", "adv", "First, I make a cup of coffee."] },
+    { "p": [
+      ["comfortable", "confortável", "adj", "This bed is really comfortable."],
+      ["crowded", "lotado", "adj", "The bus was crowded this morning."],
+      ["spacious", "espaçoso", "adj", "Their new apartment is bright and spacious."],
+      ["tiny", "minúsculo", "adj", "My first room was tiny, but I loved it."],
+      ["noisy", "barulhento", "adj", "The street is too noisy at night."],
+      ["quiet", "silencioso; calmo", "adj", "I need a quiet place to study."],
+      ["messy", "bagunçado", "adj", "His desk is always messy."],
+      ["cozy", "aconchegante", "adj", "The living room is small but cozy."],
+      ["broken", "quebrado", "adj", "The broken chair is in the garage."]
+    ], "c": ["after that", "depois disso", "exp", "I do the laundry. After that, I cook lunch."] }
+  ]
+}

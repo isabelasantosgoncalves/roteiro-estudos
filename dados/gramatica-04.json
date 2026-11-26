@@ -1,0 +1,33 @@
+{
+  "id": 4,
+  "slug": "present-perfect",
+  "titulo": "Present perfect (ever, never, already, yet, just)",
+  "resumo": "O present perfect (have/has + particípio) liga o passado ao presente, sem dizer quando algo aconteceu. Ever e never falam de experiências de vida, already e just indicam algo que já ou acabou de acontecer, e yet aparece em perguntas e negativas: Have you finished yet? I haven't finished yet.",
+  "exemplos": [
+    { "en": "I have never been to Canada.", "pt": "Eu nunca fui ao Canadá." },
+    { "en": "She has already finished her homework.", "pt": "Ela já terminou a lição de casa." },
+    { "en": "Have you eaten yet? Not yet.", "pt": "Você já comeu? Ainda não." }
+  ],
+  "questoes": [
+    { "t": "l", "q": "I have ___ been to Canada.", "o": ["never", "yet", "just"], "c": 0,
+      "x": ["Certo: 'never' fala de experiência de vida que não aconteceu.", "Errado: 'yet' aparece em perguntas e negativas, não em afirmativas.", "Errado: 'just' mostra algo que acabou de acontecer, não encaixa aqui."] },
+    { "t": "l", "q": "She has ___ finished her homework.", "o": ["yet", "already", "ever"], "c": 1,
+      "x": ["Errado: 'yet' não é usado em frases afirmativas como esta.", "Certo: 'already' = já, na afirmativa.", "Errado: 'ever' é usado em perguntas sobre experiências."] },
+    { "t": "m", "q": "Choose the correct question.", "o": ["Have you ever eaten sushi?", "Did you ever eaten sushi?", "Do you ever eaten sushi?"], "c": 0,
+      "x": ["Certo: Have + sujeito + ever + particípio.", "Errado: depois de did o verbo fica no base (eat), não no particípio.", "Errado: 'do' pede verbo no base, não no particípio."] },
+    { "t": "c", "q": "Corrija: 'He has went to Paris.'", "o": ["He has gone to Paris.", "He has go to Paris.", "He have gone to Paris."], "c": 0,
+      "x": ["Certo: o particípio de go é gone.", "Errado: depois de has usa-se o particípio, não o verbo base.", "Errado: com he usa-se has, não have."] },
+    { "t": "l", "q": "We haven't seen the movie ___.", "o": ["yet", "already", "just"], "c": 0,
+      "x": ["Certo: 'yet' vai no fim da negativa (ainda não).", "Errado: 'already' é para afirmativas.", "Errado: 'just' não combina com a ideia de 'ainda não'."] },
+    { "t": "l", "q": "They have just ___.", "o": ["arrived", "arrive", "arriving"], "c": 0,
+      "x": ["Certo: have just + particípio (acabaram de chegar).", "Errado: depois de have usa-se o particípio.", "Errado: 'arriving' não é particípio passado."] },
+    { "t": "m", "q": "Which sentence is correct?", "o": ["I have seen that film last year.", "I have seen that film.", "I have see that film."], "c": 1,
+      "x": ["Errado: 'last year' é um momento fechado e pede past simple.", "Certo: present perfect sem tempo definido.", "Errado: falta o particípio (seen)."] },
+    { "t": "c", "q": "Corrija: 'She has never eat snails.'", "o": ["She has never eaten snails.", "She never has eat snails.", "She has never ate snails."], "c": 0,
+      "x": ["Certo: o particípio de eat é eaten.", "Errado: 'eat' está no base e a ordem 'never has' não é a normal.", "Errado: 'ate' é passado, não particípio."] },
+    { "t": "l", "q": "___ you finished the exercise yet?", "o": ["Did", "Have", "Are"], "c": 1,
+      "x": ["Errado: com 'yet' o natural é o present perfect.", "Certo: Have you finished ... yet?", "Errado: 'Are' pediria o verbo com -ing."] },
+    { "t": "m", "q": "Which sentence means 'something happened a moment ago'?", "o": ["He has just left.", "He has never left.", "He hasn't left yet."], "c": 0,
+      "x": ["Certo: 'just' = acabou de.", "Errado: 'never' = nunca saiu.", "Errado: 'hasn't left yet' = ainda não saiu."] }
+  ]
+}

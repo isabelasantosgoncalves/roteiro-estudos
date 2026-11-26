@@ -1,0 +1,33 @@
+{
+  "id": 6,
+  "slug": "futuro",
+  "titulo": "Futuro: will, going to e present continuous",
+  "resumo": "Use going to para planos já decididos e previsões com evidência (Look at the clouds, it's going to rain). Use will para decisões na hora, promessas e previsões sem evidência (I think it will be fun). Use o present continuous para compromissos combinados, com hora e lugar: I'm meeting my tutor at five.",
+  "exemplos": [
+    { "en": "I'm going to study medicine.", "pt": "Vou estudar medicina. (plano decidido)" },
+    { "en": "I'll help you with that.", "pt": "Eu te ajudo com isso. (decisão na hora)" },
+    { "en": "We're having dinner with friends tonight.", "pt": "Vamos jantar com amigos hoje à noite. (combinado)" }
+  ],
+  "questoes": [
+    { "t": "l", "q": "Look at those clouds. It ___ rain.", "o": ["will", "is going to", "is raining"], "c": 1,
+      "x": ["Errado: 'will' serve para previsão sem evidência; aqui há evidência (as nuvens).", "Certo: previsão com evidência → going to.", "Errado: 'is raining' diz que já está chovendo agora."] },
+    { "t": "l", "q": "Oh, I forgot my wallet! I ___ go back and get it.", "o": ["will", "am going to", "am going"], "c": 0,
+      "x": ["Certo: decisão tomada no momento da fala → will.", "Errado: 'am going to' sugere plano já decidido antes.", "Errado: 'am going' sem 'to' não forma o futuro com o verbo seguinte."] },
+    { "t": "m", "q": "Which sentence is a fixed arrangement?", "o": ["I'm meeting my tutor at 5 p.m. tomorrow.", "I will probably meet my tutor.", "I meet my tutor maybe."], "c": 0,
+      "x": ["Certo: hora marcada → present continuous para combinado.", "Errado: 'will probably' expressa possibilidade, não combinado.", "Errado: 'maybe' mostra incerteza."] },
+    { "t": "c", "q": "Corrija: 'She going to study abroad next year.'", "o": ["She is going to study abroad next year.", "She going study abroad next year.", "She will to study abroad next year."], "c": 0,
+      "x": ["Certo: is + going to + verbo base.", "Errado: faltam o auxiliar 'is' e o 'to'.", "Errado: depois de will não se usa 'to'."] },
+    { "t": "l", "q": "I have already decided. I ___ study medicine.", "o": ["will", "am going to", "am going"], "c": 1,
+      "x": ["Errado: 'will' é mais natural para decisões na hora.", "Certo: plano já decidido → going to.", "Errado: falta o 'to' antes do verbo."] },
+    { "t": "l", "q": "Don't worry. I ___ help you with the homework.", "o": ["am going", "will", "going to"], "c": 1,
+      "x": ["Errado: falta 'to' e a forma não está completa.", "Certo: promessa ou oferta na hora → will.", "Errado: falta o auxiliar 'am'."] },
+    { "t": "m", "q": "Choose the correct negative.", "o": ["She won't be late.", "She don't will be late.", "She willn't be late."], "c": 0,
+      "x": ["Certo: will not = won't.", "Errado: não se usa don't com will.", "Errado: 'willn't' não existe; a forma é won't."] },
+    { "t": "c", "q": "Corrija: 'They will to win the match.'", "o": ["They will win the match.", "They will wins the match.", "They wills win the match."], "c": 0,
+      "x": ["Certo: will + verbo base, sem 'to'.", "Errado: depois de will o verbo não leva -s.", "Errado: will não muda (nunca 'wills')."] },
+    { "t": "l", "q": "We ___ dinner with friends tonight. We booked the table.", "o": ["are having", "will having", "have"], "c": 0,
+      "x": ["Certo: compromisso combinado (a mesa foi reservada) → present continuous.", "Errado: depois de will usa-se o verbo base, não -ing.", "Errado: 'have' sozinho é presente e não marca o combinado."] },
+    { "t": "m", "q": "Which sentence is a prediction without evidence?", "o": ["I think it will be a great year.", "I am going to the cinema.", "I am meeting her now."], "c": 0,
+      "x": ["Certo: 'I think' + will = previsão pessoal, sem evidência.", "Errado: é um plano.", "Errado: fala do que acontece agora."] }
+  ]
+}

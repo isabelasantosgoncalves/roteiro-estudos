@@ -1,0 +1,33 @@
+{
+  "id": 5,
+  "slug": "present-perfect-vs-past-simple",
+  "titulo": "Present perfect vs past simple",
+  "resumo": "Se há um momento passado definido (yesterday, last year, in 2019, two hours ago), use o past simple. Se o tempo não importa, ou a situação continua até agora (for, since, how long), use o present perfect. Compare: I lived in Rio in 2018 (passado fechado) e I have lived here for two years (ainda moro).",
+  "exemplos": [
+    { "en": "I lost my keys yesterday.", "pt": "Perdi minhas chaves ontem. (momento definido)" },
+    { "en": "I have lived here since 2020.", "pt": "Moro aqui desde 2020. (continua)" },
+    { "en": "How long have you known her?", "pt": "Há quanto tempo você a conhece?" }
+  ],
+  "questoes": [
+    { "t": "l", "q": "I ___ my keys yesterday.", "o": ["have lost", "lost", "has lost"], "c": 1,
+      "x": ["Errado: 'yesterday' é momento definido e pede past simple.", "Certo: past simple com 'yesterday'.", "Errado: 'has' não combina com I, e o momento é definido."] },
+    { "t": "l", "q": "She ___ in London for three years. She still lives there.", "o": ["lived", "has lived", "was living"], "c": 1,
+      "x": ["Errado: 'lived' dá a ideia de que ela não mora mais lá.", "Certo: situação que continua até agora (for + present perfect).", "Errado: 'was living' também fala de um passado que acabou."] },
+    { "t": "m", "q": "Choose the correct sentence.", "o": ["I have visited Rome in 2019.", "I visited Rome in 2019.", "I have visit Rome in 2019."], "c": 1,
+      "x": ["Errado: 'in 2019' é momento definido e pede past simple.", "Certo: past simple com ano definido.", "Errado: 'visit' não é particípio, e o tempo está errado."] },
+    { "t": "c", "q": "Corrija: 'We have met last Monday.'", "o": ["We met last Monday.", "We have meet last Monday.", "We are meeting last Monday."], "c": 0,
+      "x": ["Certo: 'last Monday' pede past simple.", "Errado: 'meet' não é o particípio (met) e o tempo continua errado.", "Errado: 'are meeting' é presente e não combina com 'last Monday'."] },
+    { "t": "l", "q": "How long ___ you known her?", "o": ["did", "have", "are"], "c": 1,
+      "x": ["Errado: 'did' pediria 'know', não 'known'.", "Certo: How long + have you known (situação que continua).", "Errado: 'are' não forma o present perfect."] },
+    { "t": "l", "q": "When ___ you start learning English?", "o": ["have", "did", "do"], "c": 1,
+      "x": ["Errado: 'when' pergunta por um momento definido, então past simple.", "Certo: When + did + sujeito + verbo base.", "Errado: 'do' é presente, mas a pergunta é sobre o passado."] },
+    { "t": "m", "q": "Which sentence connects the past to now?", "o": ["I lived here for two years.", "I have lived here for two years.", "I was living here two years ago."], "c": 1,
+      "x": ["Errado: 'lived' sugere que você não mora mais aqui.", "Certo: have lived + for = ainda moro aqui.", "Errado: fala só de um período passado."] },
+    { "t": "c", "q": "Corrija: 'He has finished the exam two hours ago.'", "o": ["He finished the exam two hours ago.", "He has finish the exam two hours ago.", "He is finishing the exam two hours ago."], "c": 0,
+      "x": ["Certo: 'two hours ago' pede past simple.", "Errado: 'finish' não é o particípio, e o tempo continua errado.", "Errado: 'is finishing' é presente e não combina com 'ago'."] },
+    { "t": "l", "q": "She has lived in Brazil ___ 2015.", "o": ["for", "since", "ago"], "c": 1,
+      "x": ["Errado: 'for' é seguido de um período (for ten years), não de uma data.", "Certo: 'since' é seguido do ponto de início (2015).", "Errado: 'ago' não se usa com o present perfect."] },
+    { "t": "m", "q": "Choose the correct sentence.", "o": ["I have been to Spain three times.", "I was to Spain three times yesterday.", "I have been to Spain yesterday."], "c": 0,
+      "x": ["Certo: experiências de vida usam o present perfect.", "Errado: 'was to' não é a forma certa e 'yesterday' não combina aqui.", "Errado: 'yesterday' não combina com o present perfect."] }
+  ]
+}

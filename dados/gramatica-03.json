@@ -1,0 +1,33 @@
+{
+  "id": 3,
+  "slug": "past-continuous-vs-simple",
+  "titulo": "Past continuous vs past simple",
+  "resumo": "O past continuous (was/were + -ing) mostra uma ação em andamento em um momento do passado. O past simple mostra a ação que aconteceu e terminou, muitas vezes interrompendo a primeira: I was watching TV when the phone rang. While acompanha a ação longa; when costuma acompanhar a que interrompe.",
+  "exemplos": [
+    { "en": "I was watching TV when the phone rang.", "pt": "Eu estava vendo TV quando o telefone tocou." },
+    { "en": "At 8 p.m. we were having dinner.", "pt": "Às 8 da noite nós estávamos jantando." },
+    { "en": "While she was studying, he was cooking.", "pt": "Enquanto ela estudava, ele cozinhava." }
+  ],
+  "questoes": [
+    { "t": "l", "q": "I ___ TV when the phone rang.", "o": ["watched", "was watching", "am watching"], "c": 1,
+      "x": ["Errado: 'watched' não mostra a ação em andamento que foi interrompida.", "Certo: ação longa em andamento (was watching) + ação curta (rang).", "Errado: 'am watching' é presente."] },
+    { "t": "l", "q": "At 8 p.m. yesterday, we ___ dinner.", "o": ["ate", "were eating", "eat"], "c": 1,
+      "x": ["Errado: 'ate' indica ação terminada, não o que estava acontecendo às 8 h.", "Certo: momento exato no passado + ação em andamento.", "Errado: 'eat' é presente."] },
+    { "t": "m", "q": "Choose the best sentence.", "o": ["While I walked home, it started to rain.", "While I was walking home, it started to rain.", "While I walk home, it started to rain."], "c": 1,
+      "x": ["Errado: com while, a ação longa costuma ficar no past continuous.", "Certo: while + was walking (longa), started (curta).", "Errado: 'walk' está no presente e a frase fala do passado."] },
+    { "t": "c", "q": "Corrija: 'She was cook when I called.'", "o": ["She was cooking when I called.", "She is cooking when I called.", "She was cooked when I called."], "c": 0,
+      "x": ["Certo: was + verbo com -ing.", "Errado: 'is cooking' é presente, mas a frase está no passado.", "Errado: 'cooked' forma voz passiva e muda o sentido."] },
+    { "t": "l", "q": "I ___ my keys while I was running.", "o": ["lost", "was losing", "am losing"], "c": 0,
+      "x": ["Certo: perder as chaves é um fato pontual (past simple); correr é a ação longa.", "Errado: 'was losing' sugere uma ação em andamento, estranha para esse fato.", "Errado: 'am losing' é presente."] },
+    { "t": "l", "q": "What ___ you doing at midnight?", "o": ["did", "were", "was"], "c": 1,
+      "x": ["Errado: 'did' pede o verbo no base (did you do).", "Certo: com you usa-se were.", "Errado: 'was' é para I/he/she/it."] },
+    { "t": "m", "q": "Which sentence describes an interrupted action?", "o": ["I was reading when she called.", "I was read when she called.", "I reading when she called."], "c": 0,
+      "x": ["Certo: was reading (em andamento) + called (interrompeu).", "Errado: 'was read' é voz passiva.", "Errado: falta o auxiliar was."] },
+    { "t": "c", "q": "Corrija: 'We was studying at nine last night.'", "o": ["We were studying at nine last night.", "We studying at nine last night.", "We was study at nine last night."], "c": 0,
+      "x": ["Certo: com we usa-se were.", "Errado: falta o auxiliar.", "Errado: 'was' não combina com we, e o verbo precisa do -ing."] },
+    { "t": "l", "q": "While she ___, her friend was cooking.", "o": ["studied", "was studying", "studying"], "c": 1,
+      "x": ["Errado: as duas ações acontecem ao mesmo tempo, então o past continuous é o natural.", "Certo: duas ações em paralelo → was studying / was cooking.", "Errado: falta o auxiliar was."] },
+    { "t": "m", "q": "Choose the correct question.", "o": ["What were you doing yesterday at 5?", "What did you doing yesterday at 5?", "What you were doing yesterday at 5?"], "c": 0,
+      "x": ["Certo: palavra interrogativa + were + sujeito + -ing.", "Errado: 'did' não se junta ao verbo com -ing.", "Errado: na pergunta, were vem antes do sujeito."] }
+  ]
+}

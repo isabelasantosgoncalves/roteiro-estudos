@@ -1,0 +1,131 @@
+{
+  "ciclo": 1,
+  "inicio": "2026-11-30",
+  "fim": "2027-01-24",
+  "metas": [
+    { "id": "videos", "nome": "Vídeos do intercâmbio", "mes": "2027-01" },
+    { "id": "b1", "nome": "B1 sólido", "mes": "2027-05" },
+    { "id": "sat", "nome": "SAT", "mes": "2027-05" },
+    { "id": "troca", "nome": "Intercâmbio", "mes": "2027-08" }
+  ],
+  "arquivos": {
+    "vocabulario": ["vocab-1.json", "vocab-2.json", "vocab-3.json", "vocab-4.json", "vocab-5.json", "vocab-6.json", "vocab-7.json", "vocab-8.json"],
+    "gramatica": ["gramatica-01.json", "gramatica-02.json", "gramatica-03.json", "gramatica-04.json", "gramatica-05.json", "gramatica-06.json", "gramatica-07.json", "gramatica-08.json", "gramatica-09.json", "gramatica-10.json", "gramatica-11.json", "gramatica-12.json", "gramatica-13.json", "gramatica-14.json", "gramatica-15.json", "gramatica-16.json"],
+    "leitura": "leitura.json",
+    "materiais": "materiais.json"
+  },
+  "blocosFixos": {
+    "leitura": { "nome": "Leitura", "min": 15, "faixa": "15" },
+    "palavras": { "nome": "Palavras", "min": 20, "faixa": "15–20" }
+  },
+  "dias": [
+    { "abv": "Seg", "nome": "Segunda", "bloco": { "tipo": "gramatica", "nome": "Gramática", "min": 25, "resumo": "Explicação do tópico + exemplos + quiz de 10 questões" } },
+    { "abv": "Ter", "nome": "Terça", "bloco": { "tipo": "fala", "nome": "Fala", "min": 25, "resumo": "Shadowing + responder a uma pergunta gravando 1–2 min" } },
+    { "abv": "Qua", "nome": "Quarta", "bloco": { "tipo": "escrita", "nome": "Escrita", "min": 25, "resumo": "Parágrafo de 80–120 palavras com os conectivos da semana" } },
+    { "abv": "Qui", "nome": "Quinta", "bloco": { "tipo": "fala-det", "nome": "Fala (DET)", "min": 25, "resumo": "Shadowing + pergunta no formato DET" } },
+    { "abv": "Sex", "nome": "Sexta", "bloco": { "tipo": "revisao", "nome": "Gramática (revisão)", "min": 20, "resumo": "Quiz de revisão + refazer as questões erradas" } },
+    { "abv": "Sáb", "nome": "Sábado", "bloco": { "tipo": "escrita-longa", "nome": "Escrita longa", "min": 30, "resumo": "Resenha de 150–200 palavras de um artigo lido na semana" } },
+    { "abv": "Dom", "nome": "Domingo", "bloco": { "tipo": "escuta", "nome": "Escuta", "min": 25, "resumo": "Transcrição no estilo Listen and Type do DET" } }
+  ],
+  "temasLeitura": ["Ciência", "Tecnologia", "Esporte", "Música", "Educação", "Espaço", "Saúde"],
+  "semanas": [
+    {
+      "n": 1,
+      "titulo": "Casa e coisas do dia a dia",
+      "tema": "Casa, objetos e coisas do dia a dia",
+      "fala": "Describe your home or your room. What is in it, and what do you like or dislike about it?",
+      "det": { "tipo": "foto", "busca": "busy kitchen", "texto": "Escolha uma foto (na galeria ou buscando 'busy kitchen') e descreva por cerca de 1 minuto: onde é, quais objetos aparecem, quem está lá e o que está acontecendo." },
+      "escrita": "Describe your ideal bedroom: what is in it, how it looks and how you feel there."
+    },
+    {
+      "n": 2,
+      "titulo": "Rotina, tempo e frequência",
+      "tema": "Rotina, tempo e frequência",
+      "fala": "Describe a normal weekday, from the moment you wake up until you go to bed.",
+      "det": { "tipo": "ler", "leia": "Some people wake up early to get more done, while others work better at night.", "texto": "Leia a frase, pense por 20 segundos e fale por 1–2 minutos: qual dos dois você é e por quê? Dê um exemplo da sua semana." },
+      "escrita": "Write about your morning routine and one habit you want to change."
+    },
+    {
+      "n": 3,
+      "titulo": "Pessoas e sentimentos",
+      "tema": "Pessoas, aparência, personalidade e sentimentos",
+      "fala": "Talk about a person you admire. What do they look like, what are they like, and how do you feel when you are with them?",
+      "det": { "tipo": "foto", "busca": "friends laughing", "texto": "Escolha uma foto de pessoas juntas (ou busque 'friends laughing'). Descreva a aparência delas, o que parecem sentir e o que você acha que aconteceu antes da foto." },
+      "escrita": "Describe a friend or family member: their looks, their personality and a moment that shows who they are."
+    },
+    {
+      "n": 4,
+      "titulo": "Comida, corpo e saúde",
+      "tema": "Comida, corpo e saúde cotidiana (sintomas, doenças comuns, médico, farmácia)",
+      "fala": "What did you eat yesterday? Do you think your diet is healthy? What would you change?",
+      "det": { "tipo": "ler", "leia": "Eating at home is healthier than eating at restaurants.", "texto": "Leia a frase e fale por 1–2 minutos: você concorda? Dê duas razões e um exemplo pessoal." },
+      "escrita": "Explain what a healthy day of meals looks like for you, and what you usually eat instead."
+    },
+    {
+      "n": 5,
+      "titulo": "Estudos e educação",
+      "tema": "Estudos e educação",
+      "fala": "What is the hardest part of studying for you? Explain how you deal with it.",
+      "det": { "tipo": "foto", "busca": "students in library", "texto": "Escolha uma foto de uma sala de aula ou biblioteca (busque 'students in library'). Descreva o lugar, as pessoas e o que elas estão fazendo, e diga se você gostaria de estudar ali." },
+      "escrita": "Compare studying at home with studying in a library. Which one works better for you?"
+    },
+    {
+      "n": 6,
+      "titulo": "Ciência, tecnologia e espaço",
+      "tema": "Ciência, tecnologia e espaço",
+      "fala": "Choose one technology you use every day. What would change in your life without it?",
+      "det": { "tipo": "ler", "leia": "Technology makes us more connected, but it can also make us feel more alone.", "texto": "Leia a frase e fale por 1–2 minutos: você concorda? Use um conectivo de contraste (however, whereas, on the other hand) e um exemplo." },
+      "escrita": "Write about a technology that changed your life, with one advantage and one risk."
+    },
+    {
+      "n": 7,
+      "titulo": "Esporte, música e lazer",
+      "tema": "Esporte, música e lazer",
+      "fala": "What sport or kind of music is important to you? Tell the story of how it became part of your life.",
+      "det": { "tipo": "foto", "busca": "concert crowd", "texto": "Escolha uma foto de um estádio ou show (busque 'concert crowd'). Descreva o lugar, a atmosfera e o que as pessoas fazem, e conte se você já esteve em um lugar assim." },
+      "escrita": "Write about a sport or a song that matters to you and explain why."
+    },
+    {
+      "n": 8,
+      "titulo": "Viagem e intercâmbio",
+      "tema": "Viagem, intercâmbio e apresentação pessoal (preparação para os vídeos)",
+      "fala": "Introduce yourself as if you were talking to a host family or an admissions team: who you are, what you like and why you want an exchange year.",
+      "det": { "tipo": "ler", "leia": "Studying abroad changes how you see your own country.", "texto": "Leia a frase e fale por 1–2 minutos: você concorda? Inclua uma experiência sua e uma expectativa para o intercâmbio." },
+      "escrita": "Write a short introduction of yourself for an exchange program: who you are, what you want to learn and what you can offer."
+    }
+  ],
+  "escritaLonga": {
+    "instrucoes": "Escolha um dos artigos que você leu nesta semana e escreva uma resenha de 150 a 200 palavras.",
+    "estrutura": [
+      "Do que o artigo trata (2 frases)",
+      "Dois pontos principais, com suas próprias palavras",
+      "Sua opinião, usando pelo menos um conectivo de contraste e um de consequência",
+      "Uma palavra ou expressão nova que você aprendeu nele"
+    ]
+  },
+  "escuta": {
+    "instrucoes": "Pegue um trecho de 1–2 minutos com transcrição oficial ou legenda confiável. Ouça uma frase por vez, digite o que entendeu, e só depois compare com a transcrição.",
+    "passos": [
+      "Ouça a frase até 3 vezes, sem olhar a legenda",
+      "Digite o que ouviu, mesmo com lacunas",
+      "Compare com a transcrição e marque cada diferença",
+      "Anote as palavras que você não reconheceu e crie cards delas no Revisa"
+    ]
+  },
+  "fimCiclo": {
+    "checklist": [
+      { "id": "det", "texto": "Fazer o teste do Duolingo English Test e registrar a nota", "campo": "nota" },
+      { "id": "comparar", "texto": "Comparar o primeiro e o último vídeo/gravação (a da semana 1 com a da semana 8)" },
+      { "id": "auto", "texto": "Preencher a autoavaliação de 1 a 5 abaixo" }
+    ],
+    "areas": [
+      { "id": "vocabulario", "nome": "Vocabulário" },
+      { "id": "conectivos", "nome": "Conectivos" },
+      { "id": "fala", "nome": "Fala" },
+      { "id": "escrita", "nome": "Escrita" },
+      { "id": "leitura", "nome": "Leitura" },
+      { "id": "escuta", "nome": "Escuta" }
+    ],
+    "regra": { "mediaMinima": 3.5, "areaMinima": 3 }
+  }
+}

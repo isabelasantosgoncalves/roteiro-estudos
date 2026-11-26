@@ -1,0 +1,83 @@
+{
+  "s": 2,
+  "tema": "Rotina, tempo e frequência",
+  "dias": [
+    { "p": [
+      ["wake up", "acordar", "pv", "I wake up at six every morning."],
+      ["get up", "levantar da cama", "pv", "He gets up late on weekends."],
+      ["take a shower", "tomar banho", "exp", "I take a shower before breakfast."],
+      ["get dressed", "se vestir", "exp", "She gets dressed in five minutes."],
+      ["have breakfast", "tomar café da manhã", "exp", "We have breakfast at seven."],
+      ["leave home", "sair de casa", "exp", "I leave home at eight o'clock."],
+      ["commute", "deslocamento diário; ir ao trabalho/escola", "v", "I commute by bus every day."],
+      ["on time", "no horário", "exp", "The train arrived on time today."],
+      ["alarm", "despertador", "n", "My alarm goes off at 6:30."]
+    ], "c": ["finally", "finalmente; por fim", "adv", "I studied all night. Finally, I understood the lesson."] },
+    { "p": [
+      ["schedule", "agenda; horário", "n", "My schedule is full this week."],
+      ["routine", "rotina", "n", "A good routine helps me stay focused."],
+      ["habit", "hábito", "n", "Drinking water is a healthy habit."],
+      ["lunch break", "intervalo de almoço", "n", "We talk during our lunch break."],
+      ["appointment", "consulta; compromisso marcado", "n", "I have a dentist appointment at three."],
+      ["errand", "tarefa rápida na rua", "n", "I have a few errands to run after class."],
+      ["be late", "estar atrasado", "exp", "Don't be late for the meeting."],
+      ["hurry", "apressar-se", "v", "Hurry up, or we will miss the bus!"],
+      ["busy", "ocupado", "adj", "I am too busy to go out tonight."]
+    ], "c": ["for example", "por exemplo", "exp", "I have many hobbies. For example, I play volleyball and sing."] },
+    { "p": [
+      ["afternoon", "tarde", "n", "I usually study in the afternoon."],
+      ["evening", "noite (início)", "n", "We eat dinner in the evening."],
+      ["midnight", "meia-noite", "n", "The party ended at midnight."],
+      ["noon", "meio-dia", "n", "Lunch is at noon."],
+      ["weekday", "dia de semana", "n", "On weekdays I wake up early."],
+      ["weekend", "fim de semana", "n", "What are you doing this weekend?"],
+      ["tonight", "hoje à noite", "adv", "I'm staying home tonight."],
+      ["nowadays", "hoje em dia", "adv", "Nowadays, many people work from home."],
+      ["daily", "diário", "adj", "Reading is part of my daily routine."]
+    ], "c": ["too", "também (no fim da frase)", "adv", "I'm hungry, and my brother is hungry too."] },
+    { "p": [
+      ["always", "sempre", "adv", "She always arrives early."],
+      ["usually", "geralmente", "adv", "I usually walk to school."],
+      ["often", "frequentemente", "adv", "We often eat out on Fridays."],
+      ["sometimes", "às vezes", "adv", "Sometimes I take the bus instead."],
+      ["rarely", "raramente", "adv", "He rarely watches TV."],
+      ["never", "nunca", "adv", "I never drink coffee at night."],
+      ["every day", "todo dia", "exp", "I practice English every day."],
+      ["once a week", "uma vez por semana", "exp", "We clean the house once a week."],
+      ["twice a month", "duas vezes por mês", "exp", "I visit my grandparents twice a month."]
+    ], "c": ["when", "quando", "conj", "When I get home, I take a shower."] },
+    { "p": [
+      ["second", "segundo (tempo)", "n", "Wait a second, please."],
+      ["minute", "minuto", "n", "The bus comes in ten minutes."],
+      ["hour", "hora", "n", "I study for two hours every night."],
+      ["week", "semana", "n", "I have a test next week."],
+      ["month", "mês", "n", "My birthday is next month."],
+      ["decade", "década", "n", "This town has changed a lot in a decade."],
+      ["century", "século", "n", "The house is more than a century old."],
+      ["moment", "momento", "n", "Just a moment, I'm coming."],
+      ["ago", "atrás (tempo)", "adv", "I started this course three weeks ago."]
+    ], "c": ["before", "antes (de)", "conj", "I always check my bag before I leave."] },
+    { "p": [
+      ["cook dinner", "preparar o jantar", "exp", "My dad cooks dinner on Sundays."],
+      ["relax", "relaxar", "v", "I relax with music after school."],
+      ["take a nap", "tirar um cochilo", "exp", "I often take a nap after lunch."],
+      ["go to bed", "ir para a cama", "exp", "I go to bed at eleven."],
+      ["fall asleep", "pegar no sono", "exp", "I fall asleep in a few minutes."],
+      ["stay up late", "ficar acordado até tarde", "exp", "Don't stay up late before an exam."],
+      ["sleep in", "dormir até mais tarde", "pv", "On Sundays I sleep in until nine."],
+      ["tired", "cansado", "adj", "I feel tired after training."],
+      ["exhausted", "exausto", "adj", "She was exhausted after the long trip."]
+    ], "c": ["after", "depois (de)", "conj", "After I finish my homework, I watch a series."] },
+    { "p": [
+      ["plan", "planejar; plano", "v", "I plan my week on Sunday night."],
+      ["calendar", "calendário", "n", "Write the date on the calendar."],
+      ["remind", "lembrar (alguém)", "v", "Please remind me to call my mom."],
+      ["forget", "esquecer", "v", "I forgot my umbrella again."],
+      ["remember", "lembrar", "v", "Do you remember my phone number?"],
+      ["postpone", "adiar", "v", "They postponed the game because of the rain."],
+      ["cancel", "cancelar", "v", "I had to cancel my appointment."],
+      ["free time", "tempo livre", "n", "What do you do in your free time?"],
+      ["available", "disponível", "adj", "Are you available on Saturday?"]
+    ], "c": ["at first", "no começo", "exp", "At first, the routine was hard, but now it is easy."] }
+  ]
+}

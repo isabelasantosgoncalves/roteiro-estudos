@@ -1,0 +1,83 @@
+{
+  "s": 8,
+  "tema": "Viagem, intercâmbio e apresentação pessoal",
+  "dias": [
+    { "p": [
+      ["passport", "passaporte", "n", "Don't forget your passport."],
+      ["visa", "visto", "n", "I need a student visa to study there."],
+      ["luggage", "bagagem", "n", "My luggage arrived late."],
+      ["boarding pass", "cartão de embarque", "n", "Show your boarding pass at the gate."],
+      ["flight", "voo", "n", "My flight leaves at six in the morning."],
+      ["customs", "alfândega", "n", "We went through customs in ten minutes."],
+      ["gate", "portão de embarque", "n", "Your gate is number twelve."],
+      ["delay", "atraso; atrasar", "n", "There is a two-hour delay."],
+      ["layover", "escala", "n", "We have a four-hour layover in Miami."]
+    ], "c": ["according to", "de acordo com", "exp", "According to the schedule, the flight leaves at noon."] },
+    { "p": [
+      ["ticket", "passagem; ingresso", "n", "I bought a train ticket online."],
+      ["subway", "metrô", "n", "I take the subway to class."],
+      ["bus stop", "ponto de ônibus", "n", "The bus stop is across the street."],
+      ["map", "mapa", "n", "Can you show me on the map?"],
+      ["directions", "direções; instruções de caminho", "n", "Could you give me directions to the library?"],
+      ["rent", "alugar; aluguel", "v", "We rented a car for the weekend."],
+      ["get lost", "se perder", "exp", "I got lost on my first day."],
+      ["nearby", "por perto", "adv", "Is there a pharmacy nearby?"],
+      ["transfer", "fazer baldeação; transferência", "v", "You have to transfer at the next station."]
+    ], "c": ["thanks to", "graças a", "exp", "Thanks to my host mother, I felt at home quickly."] },
+    { "p": [
+      ["host family", "família anfitriã", "n", "I will live with a host family for a year."],
+      ["dorm", "alojamento universitário", "n", "Most freshmen live in a dorm."],
+      ["roommate", "colega de quarto", "n", "My roommate is from Spain."],
+      ["hostel", "albergue", "n", "We stayed in a cheap hostel."],
+      ["landlord", "proprietário (de imóvel)", "n", "The landlord fixed the heater."],
+      ["deposit", "depósito; caução", "n", "You pay a deposit when you sign the lease."],
+      ["reservation", "reserva", "n", "I made a reservation for two nights."],
+      ["check in", "fazer check-in", "pv", "You can check in after two o'clock."],
+      ["neighborhood", "bairro", "n", "It is a quiet and safe neighborhood."]
+    ], "c": ["as a result of", "como resultado de", "exp", "As a result of the storm, many flights were canceled."] },
+    { "p": [
+      ["culture", "cultura", "n", "Food is an important part of culture."],
+      ["custom", "costume", "n", "It is a custom to take off your shoes here."],
+      ["tradition", "tradição", "n", "We have a family tradition on Christmas Eve."],
+      ["accent", "sotaque", "n", "She has a British accent."],
+      ["homesick", "com saudade de casa", "adj", "I felt homesick in my first month."],
+      ["adapt", "se adaptar", "v", "It takes time to adapt to a new country."],
+      ["get used to", "se acostumar com", "exp", "I'm getting used to the cold weather."],
+      ["culture shock", "choque cultural", "n", "Many students feel culture shock at first."],
+      ["foreign", "estrangeiro", "adj", "She speaks three foreign languages."]
+    ], "c": ["what is more", "além do mais", "exp", "The program is free. What is more, it includes housing."] },
+    { "p": [
+      ["exchange student", "estudante de intercâmbio", "n", "An exchange student joined our class."],
+      ["abroad", "no exterior", "adv", "I want to study abroad next year."],
+      ["experience", "experiência", "n", "Living abroad is a great experience."],
+      ["opportunity", "oportunidade", "n", "This is a unique opportunity."],
+      ["challenge", "desafio", "n", "Speaking in public is a challenge for me."],
+      ["independent", "independente", "adj", "Living alone made me more independent."],
+      ["language barrier", "barreira de idioma", "n", "The language barrier was hard at first."],
+      ["get to know", "conhecer melhor", "exp", "I want to get to know new people."],
+      ["make friends", "fazer amigos", "exp", "It is easy to make friends in a sports team."]
+    ], "c": ["in conclusion", "em conclusão", "exp", "In conclusion, studying abroad changed my life."] },
+    { "p": [
+      ["hometown", "cidade natal", "n", "My hometown is small and quiet."],
+      ["grow up", "crescer", "pv", "I grew up near the beach."],
+      ["background", "origem; formação", "n", "I come from a family with a strong sports background."],
+      ["goal", "meta; objetivo", "n", "My goal is to study in the United States."],
+      ["dream", "sonho; sonhar", "n", "Studying abroad is my biggest dream."],
+      ["strength", "ponto forte", "n", "My main strength is discipline."],
+      ["weakness", "ponto fraco", "n", "My weakness is speaking fast."],
+      ["be passionate about", "ser apaixonado por", "exp", "I am passionate about music and science."],
+      ["look forward to", "estar ansioso por", "exp", "I look forward to meeting my host family."]
+    ], "c": ["all in all", "no geral", "exp", "All in all, I think I am ready for this experience."] },
+    { "p": [
+      ["motivation", "motivação", "n", "My motivation comes from my family."],
+      ["ambition", "ambição", "n", "She has a lot of ambition."],
+      ["career", "carreira", "n", "I want a career in science."],
+      ["volunteer", "voluntário; ser voluntário", "n", "I volunteer at a local school."],
+      ["community", "comunidade", "n", "I want to help my community."],
+      ["leadership", "liderança", "n", "Leadership is important in a team."],
+      ["teamwork", "trabalho em equipe", "n", "Volleyball taught me teamwork."],
+      ["commitment", "comprometimento", "n", "Learning a language requires commitment."],
+      ["responsible", "responsável", "adj", "I am responsible and organized."]
+    ], "c": ["with regard to", "a respeito de", "exp", "With regard to my plans, I want to study engineering."] }
+  ]
+}

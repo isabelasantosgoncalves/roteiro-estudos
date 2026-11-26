@@ -1,0 +1,33 @@
+{
+  "id": 1,
+  "slug": "present-simple-vs-continuous",
+  "titulo": "Present simple vs present continuous",
+  "resumo": "Use o present simple para hábitos, rotinas e fatos (I study every day). Use o present continuous (am/is/are + -ing) para o que está acontecendo agora ou de forma temporária (I'm studying now). Verbos de estado, como know, like e want, quase nunca vão para o continuous.",
+  "exemplos": [
+    { "en": "She drinks coffee every morning.", "pt": "Ela toma café toda manhã. (hábito)" },
+    { "en": "She is drinking coffee right now.", "pt": "Ela está tomando café agora. (ação em andamento)" },
+    { "en": "I know the answer.", "pt": "Eu sei a resposta. (verbo de estado)" }
+  ],
+  "questoes": [
+    { "t": "l", "q": "She usually ___ coffee in the morning.", "o": ["drinks", "is drinking", "drink"], "c": 0,
+      "x": ["Certo: 'usually' indica hábito, e com she o verbo leva -s.", "Errado: o continuous mostra ação acontecendo agora, não hábito.", "Errado: com she, o present simple precisa do -s (drinks)."] },
+    { "t": "l", "q": "Be quiet! The baby ___.", "o": ["sleeps", "is sleeping", "sleep"], "c": 1,
+      "x": ["Errado: sleeps indica hábito; aqui a ação acontece agora.", "Certo: 'Be quiet!' mostra uma ação em andamento agora.", "Errado: 'sleep' não concorda com 'the baby' e não marca ação em andamento."] },
+    { "t": "m", "q": "Which sentence is correct?", "o": ["I am knowing the answer.", "I know the answer.", "I knowing the answer."], "c": 1,
+      "x": ["Errado: 'know' é verbo de estado e não costuma ir para o continuous.", "Certo: verbos de estado (know, like, want) ficam no present simple.", "Errado: falta o auxiliar 'am', e 'know' não se usa no continuous."] },
+    { "t": "c", "q": "Corrija: 'He go to school by bus every day.'", "o": ["He goes to school by bus every day.", "He is go to school by bus every day.", "He going to school by bus every day."], "c": 0,
+      "x": ["Certo: hábito com he pede present simple com -es (goes).", "Errado: 'is go' mistura o auxiliar do continuous com o verbo base.", "Errado: falta o auxiliar 'is'; 'going' sozinho não forma o continuous."] },
+    { "t": "l", "q": "Look! It ___ outside.", "o": ["rains", "is raining", "rain"], "c": 1,
+      "x": ["Errado: rains descreve algo habitual; 'Look!' pede o que acontece agora.", "Certo: 'Look!' indica ação em andamento, então present continuous.", "Errado: 'rain' não está conjugado para it."] },
+    { "t": "l", "q": "Right now, I ___ English with an app.", "o": ["study", "am studying", "studies"], "c": 1,
+      "x": ["Errado: 'right now' pede ação em andamento, não hábito.", "Certo: 'right now' combina com o present continuous.", "Errado: 'studies' é para he/she/it, e aqui o sujeito é I."] },
+    { "t": "m", "q": "Choose the correct question.", "o": ["Do you watching TV now?", "Are you watching TV now?", "Does you watch TV now?"], "c": 1,
+      "x": ["Errado: 'do' não se junta ao verbo com -ing.", "Certo: ação agora → Are + sujeito + -ing.", "Errado: 'does' é para he/she/it; com you usa-se 'do'."] },
+    { "t": "c", "q": "Corrija: 'She is work every Saturday.'", "o": ["She works every Saturday.", "She working every Saturday.", "She is works every Saturday."], "c": 0,
+      "x": ["Certo: 'every Saturday' indica hábito → present simple com -s.", "Errado: faltou o auxiliar 'is' para o continuous.", "Errado: depois de 'is' não vai verbo com -s; e o hábito pede present simple."] },
+    { "t": "l", "q": "We ___ TV on weekdays. We study at night.", "o": ["don't watch", "aren't watching", "doesn't watch"], "c": 0,
+      "x": ["Certo: hábito negativo → don't + verbo base.", "Errado: 'aren't watching' fala do que acontece agora, não da rotina.", "Errado: 'doesn't' é para he/she/it; com we usa-se 'don't'."] },
+    { "t": "m", "q": "Which sentence describes a habit?", "o": ["I am reading a book right now.", "I read a book every month.", "I am reading while you cook."], "c": 1,
+      "x": ["Errado: 'right now' mostra ação em andamento.", "Certo: 'every month' mostra repetição, então hábito.", "Errado: 'while you cook' mostra duas ações acontecendo ao mesmo tempo."] }
+  ]
+}

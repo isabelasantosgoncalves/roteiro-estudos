@@ -1,0 +1,33 @@
+{
+  "id": 2,
+  "slug": "past-simple",
+  "titulo": "Past simple (regulares e irregulares)",
+  "resumo": "O past simple conta fatos terminados em um momento do passado (yesterday, last week, in 2019). Verbos regulares ganham -ed (worked); os irregulares mudam de forma (go → went, buy → bought). Em perguntas e negativas usa-se did/didn't + verbo base: Did you go? I didn't go.",
+  "exemplos": [
+    { "en": "I watched a movie last night.", "pt": "Eu assisti a um filme ontem à noite. (regular)" },
+    { "en": "She went to Rio in July.", "pt": "Ela foi ao Rio em julho. (irregular)" },
+    { "en": "Did you see the match? No, I didn't.", "pt": "Você viu a partida? Não, não vi." }
+  ],
+  "questoes": [
+    { "t": "l", "q": "Yesterday I ___ to the supermarket.", "o": ["went", "goed", "go"], "c": 0,
+      "x": ["Certo: 'go' é irregular e o passado é went.", "Errado: 'goed' não existe; o passado de go é went.", "Errado: 'go' está no presente; 'yesterday' pede passado."] },
+    { "t": "l", "q": "She ___ her homework last night.", "o": ["finished", "finish", "finishing"], "c": 0,
+      "x": ["Certo: verbo regular + -ed, com 'last night' indicando passado.", "Errado: 'finish' está no presente.", "Errado: 'finishing' precisaria do auxiliar was e mudaria o sentido."] },
+    { "t": "m", "q": "Choose the correct negative: 'We ___ the film.'", "o": ["didn't liked", "didn't like", "not liked"], "c": 1,
+      "x": ["Errado: depois de didn't o verbo fica no base, sem -ed.", "Certo: didn't + verbo base.", "Errado: a negativa do past simple usa didn't, não 'not' sozinho."] },
+    { "t": "c", "q": "Corrija: 'He buyed a new phone last week.'", "o": ["He bought a new phone last week.", "He buy a new phone last week.", "He did bought a new phone last week."], "c": 0,
+      "x": ["Certo: buy é irregular, passado bought.", "Errado: 'buy' está no presente.", "Errado: 'did' não se usa em frases afirmativas simples, e 'bought' já é passado."] },
+    { "t": "l", "q": "___ you see the match on Saturday?", "o": ["Did", "Do", "Were"], "c": 0,
+      "x": ["Certo: pergunta no passado → Did + sujeito + verbo base.", "Errado: 'Do' é para o presente.", "Errado: 'Were' não combina com o verbo see nessa pergunta."] },
+    { "t": "l", "q": "I ___ a great book last month.", "o": ["readed", "read", "reads"], "c": 1,
+      "x": ["Errado: read é irregular e não ganha -ed.", "Certo: o passado de read é read (escreve igual, lê-se 'red').", "Errado: 'reads' é presente na 3ª pessoa."] },
+    { "t": "m", "q": "Which sentence is in the past simple?", "o": ["She has visited Rome.", "She visited Rome in 2019.", "She is visiting Rome."], "c": 1,
+      "x": ["Errado: 'has visited' é present perfect.", "Certo: 'visited' + data passada (2019).", "Errado: 'is visiting' é present continuous."] },
+    { "t": "c", "q": "Corrija: 'Did she went to the party?'", "o": ["Did she go to the party?", "Does she went to the party?", "Did she goes to the party?"], "c": 0,
+      "x": ["Certo: depois de did, o verbo volta ao base (go).", "Errado: 'does' é presente, e 'went' já é passado.", "Errado: depois de did não se usa -s."] },
+    { "t": "l", "q": "We ___ dinner at eight yesterday.", "o": ["have", "had", "has"], "c": 1,
+      "x": ["Errado: 'have' é presente.", "Certo: o passado de have é had.", "Errado: 'has' é presente na 3ª pessoa."] },
+    { "t": "m", "q": "Choose the correct past of 'study'.", "o": ["studyed", "studied", "studdied"], "c": 1,
+      "x": ["Errado: verbos terminados em consoante + y trocam o y por i.", "Certo: study → studied (y vira i + ed).", "Errado: não se dobra o d nesse verbo."] }
+  ]
+}

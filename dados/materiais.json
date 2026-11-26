@@ -1,0 +1,45 @@
+{
+  "aviso": "Links levam ao canal, podcast ou página de busca (verificados). Escolha um trecho de 1–2 minutos com legenda ou transcrição em inglês.",
+  "semanas": [
+    {
+      "ter": { "fonte": "TED-Ed (YouTube)", "url": "https://www.youtube.com/@TEDEd", "buscar": "um vídeo curto sobre como as coisas funcionam (how things work)", "tipo": "real", "nota": "Fala clara, ritmo moderado." },
+      "qui": { "fonte": "Kurzgesagt (YouTube)", "url": "https://www.youtube.com/@kurzgesagt", "buscar": "um vídeo sobre o corpo ou o cotidiano (ex.: sleep)", "tipo": "real", "nota": "Narração clara; ative a legenda em inglês." },
+      "dom": { "fonte": "BBC Learning English · 6 Minute English", "url": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english", "buscar": "um episódio sobre objetos ou tecnologia, com o transcript da página", "tipo": "apoio", "nota": "Material de apoio (feito para quem aprende)." }
+    },
+    {
+      "ter": { "fonte": "NASA (YouTube)", "url": "https://www.youtube.com/@NASA", "buscar": "a day in the life of an astronaut (rotina de astronautas)", "tipo": "real", "nota": "Combina com o tema rotina." },
+      "qui": { "fonte": "TED-Ed (YouTube)", "url": "https://www.youtube.com/@TEDEd", "buscar": "um vídeo sobre sono, tempo ou hábitos (sleep, time, habits)", "tipo": "real", "nota": "Fala clara, ritmo moderado." },
+      "dom": { "fonte": "NPR · Short Wave", "url": "https://www.npr.org/podcasts/510351/short-wave", "buscar": "um episódio sobre sono ou tempo; use o 'Transcript' da página do episódio", "tipo": "real", "nota": "Podcast de ciência para nativos, com transcrição." }
+    },
+    {
+      "ter": { "fonte": "TED-Ed (YouTube)", "url": "https://www.youtube.com/@TEDEd", "buscar": "um vídeo sobre emoções ou personalidade (emotions, personality)", "tipo": "real", "nota": "Fala clara, ritmo moderado." },
+      "qui": { "fonte": "Vox (YouTube)", "url": "https://www.youtube.com/@Vox", "buscar": "um vídeo explicativo sobre comportamento ou amizade", "tipo": "real", "nota": "Ritmo um pouco mais rápido; use a legenda em inglês." },
+      "dom": { "fonte": "BBC Learning English · 6 Minute English", "url": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english", "buscar": "um episódio sobre amizade ou emoções, com o transcript da página", "tipo": "apoio", "nota": "Material de apoio (feito para quem aprende)." }
+    },
+    {
+      "ter": { "fonte": "NPR · Short Wave", "url": "https://www.npr.org/podcasts/510351/short-wave", "buscar": "um episódio sobre saúde ou corpo humano", "tipo": "real", "nota": "Conversa natural, com transcrição." },
+      "qui": { "fonte": "YouTube · vlogs de comida", "url": "https://www.youtube.com/results?search_query=what+i+eat+in+a+day+vlog", "buscar": "um vlog com legenda em inglês (what I eat in a day)", "tipo": "real", "nota": "Inglês do dia a dia, sotaques variados." },
+      "dom": { "fonte": "TED · busca por 'food'", "url": "https://www.ted.com/talks?q=food", "buscar": "uma palestra curta sobre comida ou saúde; use a aba 'Transcript'", "tipo": "real", "nota": "Transcrição oficial na página da palestra." }
+    },
+    {
+      "ter": { "fonte": "YouTube · estudar na prática", "url": "https://www.youtube.com/results?search_query=how+i+study+for+exams+student", "buscar": "um vídeo de estudante falando sobre como estuda", "tipo": "real", "nota": "Inglês natural; ative a legenda em inglês." },
+      "qui": { "fonte": "YouTube · vlogs de faculdade", "url": "https://www.youtube.com/results?search_query=college+student+day+in+the+life", "buscar": "um vlog de um dia na faculdade (day in the life)", "tipo": "real", "nota": "Vocabulário de estudos em contexto real." },
+      "dom": { "fonte": "TED · busca por 'education'", "url": "https://www.ted.com/talks?q=education", "buscar": "uma palestra curta sobre aprendizagem; use a aba 'Transcript'", "tipo": "real", "nota": "Transcrição oficial na página da palestra." }
+    },
+    {
+      "ter": { "fonte": "NASA (YouTube)", "url": "https://www.youtube.com/@NASA", "buscar": "um vídeo explicando uma missão ou descoberta espacial", "tipo": "real", "nota": "Vocabulário de ciência e espaço." },
+      "qui": { "fonte": "Vox (YouTube)", "url": "https://www.youtube.com/@Vox", "buscar": "um vídeo explicativo sobre tecnologia", "tipo": "real", "nota": "Ritmo mais rápido; use a legenda em inglês." },
+      "dom": { "fonte": "NPR · Short Wave", "url": "https://www.npr.org/podcasts/510351/short-wave", "buscar": "um episódio sobre espaço ou tecnologia; use o 'Transcript' da página", "tipo": "real", "nota": "Podcast de ciência para nativos, com transcrição." }
+    },
+    {
+      "ter": { "fonte": "NPR · Tiny Desk", "url": "https://www.npr.org/series/tiny-desk-concerts/", "buscar": "um show em que o artista também fala (apresentação e conversa)", "tipo": "real", "nota": "Música ao vivo e fala natural dos artistas." },
+      "qui": { "fonte": "YouTube · entrevistas de atletas", "url": "https://www.youtube.com/results?search_query=athlete+interview+volleyball", "buscar": "uma entrevista de atleta com legenda em inglês", "tipo": "real", "nota": "Conversa natural, sotaques variados." },
+      "dom": { "fonte": "TED · busca por 'music'", "url": "https://www.ted.com/talks?q=music", "buscar": "uma palestra curta sobre música ou esporte; use a aba 'Transcript'", "tipo": "real", "nota": "Transcrição oficial na página da palestra." }
+    },
+    {
+      "ter": { "fonte": "YouTube · vlogs de intercâmbio", "url": "https://www.youtube.com/results?search_query=international+student+first+week+abroad+vlog", "buscar": "um vlog de estudante internacional na primeira semana", "tipo": "real", "nota": "Ótimo para o tema da semana e para os vídeos do intercâmbio." },
+      "qui": { "fonte": "YouTube · entrevistas", "url": "https://www.youtube.com/results?search_query=exchange+student+interview+tell+me+about+yourself", "buscar": "um vídeo de entrevista em que a pessoa se apresenta (tell me about yourself)", "tipo": "real", "nota": "Modelo de apresentação pessoal." },
+      "dom": { "fonte": "TED · busca por 'travel'", "url": "https://www.ted.com/talks?q=travel", "buscar": "uma palestra curta sobre viagem ou cultura; use a aba 'Transcript'", "tipo": "real", "nota": "Transcrição oficial na página da palestra." }
+    }
+  ]
+}
