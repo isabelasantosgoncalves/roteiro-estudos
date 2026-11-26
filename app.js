@@ -194,6 +194,14 @@ function ultimaNota(t, modo) {
   return n.length ? n[n.length - 1] : null;
 }
 
+/* "Ver mais": lembra quais ficaram abertos (a tela é redesenhada a cada marcação) */
+const abertos = new Set();
+const mais = (chave, rotulo, html) => `<details class="mais" data-k="${chave}" ${abertos.has(chave) ? 'open' : ''}><summary>${rotulo}</summary><div class="maisc">${html}</div></details>`;
+document.addEventListener('toggle', e => {
+  const k = e.target && e.target.dataset && e.target.dataset.k; if (!k) return;
+  if (e.target.open) abertos.add(k); else abertos.delete(k);
+}, true);
+
 /* ---------- blocos de cada dia ---------- */
 function bloco(w, d, b) {
   const S = R.semanas[w], dia = R.dias[d];
@@ -207,8 +215,9 @@ function bloco(w, d, b) {
     const it = itensDia(w, d);
     return { titulo: 'Palavras do dia', faixa: R.blocosFixos.palavras.faixa, html:
       `<p class="bdesc">Para cada item: estude, veja a frase de exemplo e crie o card no Revisa. Depois revise os cards do dia no Revisa.</p>
-       <div class="wl">${it.map(x => `<div class="wi${x.conn ? ' conn' : ''}"><span class="en">${x.conn ? `<em class="hl">${esc(x.en)}</em>` : esc(x.en)}</span><span class="cl">${x.conn ? 'conectivo · ' : ''}${esc(CL[x.cl] || x.cl)}</span><span class="pt">${esc(x.pt)}</span><span class="ex">${esc(x.ex)}</span></div>`).join('')}</div>
-       ${botoesRevisa('dia', w, d)}` };
+       <div class="chips pw" aria-label="Palavras do dia">${it.map(x => `<span class="chip${x.conn ? '' : ' soft'}">${esc(x.en)}</span>`).join('')}</div>
+       ${mais(`pal-${w}-${d}`, 'Ver mais: tradução, exemplos e Revisa',
+         `<div class="wl">${it.map(x => `<div class="wi${x.conn ? ' conn' : ''}"><span class="en">${x.conn ? `<em class="hl">${esc(x.en)}</em>` : esc(x.en)}</span><span class="cl">${x.conn ? 'conectivo · ' : ''}${esc(CL[x.cl] || x.cl)}</span><span class="pt">${esc(x.pt)}</span><span class="ex">${esc(x.ex)}</span></div>`).join('')}</div>${botoesRevisa('dia', w, d)}`)}` };
   }
   const t = topicoDaSemana(w), tp = G[t], tipo = dia.bloco.tipo;
   const base = { titulo: dia.bloco.nome, faixa: String(dia.bloco.min) };
@@ -241,7 +250,7 @@ function bloco(w, d, b) {
     return { ...base, titulo: 'Gramática · revisão', html:
       `<p class="bdesc">Faça o quiz de revisão (começa pelas questões que você errou) e refaça as erradas até acertar. Tópico: <b>${esc(tp.titulo)}</b>.</p>
        <div class="links"><button class="btn primary sm" data-act="quiz" data-a="rev">Quiz de revisão</button><button class="btn ghost sm" data-act="quiz" data-a="erradas" ${n ? '' : 'disabled'}>Refazer as erradas (${n})</button>${u ? `<span class="muted">Última nota: ${u.ok}/${u.n}</span>` : ''}</div>
-       ${botoesRevisa('erros', w, d)}` };
+       ${mais(`rev-${w}-${d}`, 'Ver mais: erros de gramática para o Revisa', botoesRevisa('erros', w, d))}` };
   }
   if (tipo === 'escrita-longa') {
     return { ...base, html: `<p class="bdesc">${esc(R.escritaLonga.instrucoes)}</p>${lista('ul', R.escritaLonga.estrutura)}
@@ -321,7 +330,7 @@ function renderWeek(anim) {
   h += `<div class="sec-head"><h2>Vocabulário da semana</h2><span class="sp"></span><span class="meta" id="vcount"></span></div>
     <div class="vtools"><div class="srch">${ic('search', '', 17)}<input type="search" id="q" placeholder="Buscar em inglês ou em português" aria-label="Buscar vocabulário"></div></div>
     <div class="dict" id="vl"></div>
-    ${botoesRevisa('semana', cw, cd)}
+    ${mais('vsem-' + cw, 'Ver mais: exportar a semana para o Revisa', botoesRevisa('semana', cw, cd))}
     <p class="note">Regra: 9 palavras e 1 conectivo por dia. Para cada uma: estude, veja a frase de exemplo e crie o card no Revisa. Nos baralhos de vocabulário, marque “Também perguntar ao contrário”. Os conectivos aparecem destacados.</p>
     <div class="pager">${cw > 0 ? `<button class="btn ghost" data-act="week" data-a="${cw - 1}">${ic('left', '', 16)}Semana ${cw}</button>` : '<span></span>'}${cw < N_SEM - 1 ? `<button class="btn ghost" data-act="week" data-a="${cw + 1}">Semana ${cw + 2}${ic('right', '', 16)}</button>` : ''}</div></div>`;
   $('#main').innerHTML = h;
@@ -388,7 +397,7 @@ function renderResultado() {
       const q = G[it.t].questoes[it.i], certa = q.o[q.c];
       return `<div class="miss"><p class="qtext sm">${esc(q.t === 'l' ? q.q.replace('___', certa) : q.q)}</p><p class="bdesc"><b>Resposta:</b> ${esc(certa)}</p><p class="why on">${esc(q.x[q.c])}</p>${Q.resp[p] !== undefined ? `<p class="why">Você marcou “${esc(q.o[Q.resp[p]])}”: ${esc(q.x[Q.resp[p]].replace(/^Errado:\s*/, ''))}</p>` : ''}</div>`;
     }).join('')}</section>` : ''}
-    <div class="actions pageact">${erradas.length ? '<button class="btn primary" data-act="quiz" data-a="erradas">Refazer as erradas</button>' : ''}<button class="btn ghost" data-act="sairquiz">Voltar ao dia</button></div>${botoesRevisa('erros', cw, cd)}</div>`;
+    <div class="actions pageact">${erradas.length ? '<button class="btn primary" data-act="quiz" data-a="erradas">Refazer as erradas</button>' : ''}<button class="btn ghost" data-act="sairquiz">Voltar ao dia</button></div>${mais('res-erros', 'Ver mais: erros de gramática para o Revisa', botoesRevisa('erros', cw, cd))}</div>`;
 }
 function responder(k) {
   if (!Q || Q.resp[Q.pos] !== undefined) return;
@@ -445,7 +454,7 @@ function renderOv(anim) {
   h += `<div class="sec-head"><h2>Notas dos quizzes</h2><span class="sp"></span><span class="meta">erros de gramática abaixo, para o Revisa</span></div><div class="card notas">${comNota.length ? comNota.map(({ g, n }) => {
       const u = n[n.length - 1], melhor = Math.max(...n.map(x => x.ok));
       return `<div class="nrow"><span class="nt">${esc(g.titulo)}</span>${spark(n.map(x => x.ok / x.n))}<span class="nn">${u.ok}/${u.n}</span><span class="nm">${plural(n.length, 'tentativa', 'tentativas')} · melhor ${melhor}/${u.n}</span></div>`;
-    }).join('') : '<p class="note" style="margin:0">Nenhum quiz feito ainda. A primeira nota aparece depois do quiz de segunda.</p>'}</div>${botoesRevisa('erros', cw, cd)}`;
+    }).join('') : '<p class="note" style="margin:0">Nenhum quiz feito ainda. A primeira nota aparece depois do quiz de segunda.</p>'}</div>${mais('ov-erros', 'Ver mais: erros de gramática para o Revisa', botoesRevisa('erros', cw, cd))}`;
 
   h += `<div class="sec-head"><h2>Como é cada dia</h2><span class="sp"></span><span class="meta">igual em todas as semanas · tempo é só estimativa</span></div>
     <div class="card struct">${R.dias.map((dia, d) => `<div class="srow"><b>${dia.nome}</b><span>${esc(dia.bloco.resumo)}</span><span class="parts"><i>Leitura<em>${R.blocosFixos.leitura.faixa}'</em></i><i>Palavras<em>${R.blocosFixos.palavras.faixa}'</em></i><i>${esc(dia.bloco.nome)}<em>${dia.bloco.min}'</em></i></span><span class="tot">~${estMin(0, d)} min</span></div>`).join('')}</div></div>`;
