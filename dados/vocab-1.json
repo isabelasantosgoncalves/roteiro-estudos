@@ -17,11 +17,11 @@
       ["sofa", "sofá", "n", "The cat sleeps on the sofa all day."],
       ["table", "mesa", "n", "Please put the plates on the table."],
       ["chair", "cadeira", "n", "This chair is very comfortable."],
-      ["shelf", "prateleira", "n", "I keep my books on that shelf."],
-      ["mirror", "espelho", "n", "She looked at herself in the mirror."],
-      ["curtain", "cortina", "n", "Can you close the curtain? The sun is too bright."],
+      ["bookcase", "estante", "n", "I keep my books in the bookcase."],
+      ["wardrobe", "guarda-roupa", "n", "My clothes are in the wardrobe."],
+      ["armchair", "poltrona", "n", "My grandfather reads in his armchair."],
       ["carpet", "tapete; carpete", "n", "The carpet in my room is soft."],
-      ["drawer", "gaveta", "n", "Your keys are in the top drawer."],
+      ["stool", "banquinho", "n", "She sat on a stool at the kitchen counter."],
       ["desk", "escrivaninha", "n", "I do my homework at my desk."]
     ], "c": ["then", "depois; então", "adv", "I wash the dishes, then I clean the table."] },
     { "p": [
@@ -31,10 +31,10 @@
       ["washing machine", "máquina de lavar", "n", "The washing machine is making a strange noise."],
       ["lamp", "luminária; lâmpada", "n", "I read in bed with a small lamp."],
       ["fan", "ventilador", "n", "It is so hot that I need a fan."],
-      ["kettle", "chaleira elétrica", "n", "Boil the water in the kettle."],
+      ["toaster", "torradeira", "n", "The toaster is next to the fridge."],
       ["plug", "tomada; plugue", "n", "Where is the plug for the printer?"],
       ["remote control", "controle remoto", "n", "Who has the remote control?"]
-    ], "c": ["because", "porque", "conj", "I am happy because it is Friday."] },
+    ], "c": ["or", "ou", "conj", "Do you want tea or coffee?"] },
     { "p": [
       ["key", "chave", "n", "I lost my house key yesterday."],
       ["wallet", "carteira", "n", "He keeps his money in his wallet."],
@@ -42,7 +42,7 @@
       ["charger", "carregador", "n", "Do you have a phone charger?"],
       ["headphones", "fones de ouvido", "n", "I listen to podcasts with my headphones."],
       ["umbrella", "guarda-chuva", "n", "Take an umbrella. It might rain."],
-      ["towel", "toalha", "n", "Bring a towel to the beach."],
+      ["comb", "pente", "n", "I need a comb for my hair."],
       ["soap", "sabonete; sabão", "n", "Wash your hands with soap."],
       ["toothbrush", "escova de dentes", "n", "I always pack my toothbrush when I travel."]
     ], "c": ["so", "então; por isso", "conj", "It was raining, so we stayed home."] },
@@ -56,7 +56,7 @@
       ["pan", "panela; frigideira", "n", "Heat some oil in the pan."],
       ["bottle", "garrafa", "n", "She always carries a water bottle."],
       ["jar", "pote de vidro", "n", "There is a jar of honey in the cupboard."]
-    ], "c": ["but", "mas", "conj", "I like coffee, but I prefer tea."] },
+    ], "c": ["next", "em seguida", "adv", "Next, I wash the dishes."] },
     { "p": [
       ["sweep", "varrer", "v", "I sweep the kitchen floor every night."],
       ["tidy up", "arrumar", "pv", "Please tidy up your room before dinner."],

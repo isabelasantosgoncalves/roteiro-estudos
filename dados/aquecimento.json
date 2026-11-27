@@ -1,0 +1,71 @@
+{
+  "inicio": "2026-11-27",
+  "fim": "2026-11-29",
+  "tag": "ingles-aquecimento",
+  "blocosFixos": {
+    "leitura": { "min": 15, "faixa": "15" },
+    "palavras": { "min": 15, "faixa": "15" }
+  },
+  "semana": {
+    "titulo": "Aquecimento",
+    "tema": "Casa e objetos básicos (semana 0, antes do ciclo)"
+  },
+  "quiz": [0, 1, 2, 3, 5],
+  "materiais": {
+    "dom": {
+      "fonte": "TED-Ed, Kurzgesagt ou NASA (YouTube)",
+      "url": "https://www.youtube.com/@TEDEd",
+      "extras": [
+        { "nome": "Kurzgesagt", "url": "https://www.youtube.com/@kurzgesagt" },
+        { "nome": "NASA", "url": "https://www.youtube.com/@NASA" }
+      ],
+      "buscar": "um vídeo curto sobre um tema que você goste, com legenda ou transcrição oficial em inglês",
+      "tipo": "real",
+      "nota": "Pegue um trecho de 30–60 segundos."
+    }
+  },
+  "dias": [
+    {
+      "abv": "Sex", "nome": "Sexta",
+      "bloco": { "tipo": "revisa-config", "nome": "Configurar o Revisa", "min": 25, "resumo": "Criar o baralho de inglês e colocar os cards do aquecimento" },
+      "temaLeitura": "Casa",
+      "leitura": ["nil2Info", "Casas e objetos do dia a dia", "home"],
+      "palavras": [
+        ["drawer", "gaveta", "n", "Your keys are in the top drawer."],
+        ["shelf", "prateleira", "n", "I keep my books on that shelf."],
+        ["blanket", "cobertor", "n", "It is cold, so I use a thick blanket."],
+        ["sink", "pia", "n", "Please put the dirty dishes in the sink."],
+        ["cupboard", "armário (de cozinha)", "n", "The glasses are in the cupboard."]
+      ],
+      "conectivo": ["and", "e", "conj", "I like tea, and my sister likes coffee."]
+    },
+    {
+      "abv": "Sáb", "nome": "Sábado",
+      "bloco": { "tipo": "fala-apres", "nome": "Fala", "min": 20, "resumo": "Gravar 1 minuto se apresentando (referência para a semana 8)" },
+      "temaLeitura": "Descanso",
+      "leitura": ["bne23", "Sono e descanso", "sleep"],
+      "palavras": [
+        ["towel", "toalha", "n", "Bring a towel to the beach."],
+        ["pillow", "travesseiro", "n", "I need a soft pillow."],
+        ["kettle", "chaleira elétrica", "n", "Boil the water in the kettle."],
+        ["broom", "vassoura", "n", "I sweep the floor with a broom."],
+        ["mirror", "espelho", "n", "She looked at herself in the mirror."]
+      ],
+      "conectivo": ["but", "mas", "conj", "I like coffee, but I prefer tea."]
+    },
+    {
+      "abv": "Dom", "nome": "Domingo",
+      "bloco": { "tipo": "escuta-quiz", "nome": "Escuta e quiz", "min": 30, "resumo": "Transcrição de 30–60 s + quiz rápido de Present simple vs continuous" },
+      "temaLeitura": "Dia a dia",
+      "leitura": ["voaArt", "Uma notícia curta e fácil", "daily life"],
+      "palavras": [
+        ["stove", "fogão", "n", "Do not leave the pot on the stove."],
+        ["bucket", "balde", "n", "Fill the bucket with water."],
+        ["curtain", "cortina", "n", "Can you close the curtain? The sun is too bright."],
+        ["ladder", "escada de mão", "n", "He climbed the ladder to fix the roof."],
+        ["scissors", "tesoura", "n", "I need scissors to cut this paper."]
+      ],
+      "conectivo": ["because", "porque", "conj", "I am happy because it is Friday."]
+    }
+  ]
+}
