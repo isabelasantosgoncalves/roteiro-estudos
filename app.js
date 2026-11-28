@@ -8,7 +8,7 @@ const CL = { n: 'substantivo', v: 'verbo', adj: 'adjetivo', adv: 'advérbio', pr
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 
 /* ---------- armazenamento ---------- */
-const K = { blocos: 'roteiro-c1-blocos', notas: 'roteiro-c1-notas', erros: 'roteiro-c1-erros', gram: 'roteiro-c1-gramatica', fim: 'roteiro-c1-fim', ui: 'roteiro-c1-ui', tema: 'roteiro-ingles-tema' };
+const K = { blocos: 'roteiro-c1-blocos', notas: 'roteiro-c1-notas', erros: 'roteiro-c1-erros', gram: 'roteiro-c1-gramatica', fim: 'roteiro-c1-fim', ui: 'roteiro-c1-ui', tema: 'roteiro-ingles-tema', versao: 'roteiro-c1-versao' };
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* sem armazenamento: segue sem salvar */ } }
@@ -23,6 +23,17 @@ if (!fimC.check) fimC.check = {};
 if (!fimC.auto) fimC.auto = {};
 const sv = (k, o) => store.set(k, JSON.stringify(o));
 const saveAll = () => { sv(K.blocos, blocos); sv(K.notas, notas); sv(K.erros, erros); sv(K.gram, gram); sv(K.fim, fimC); };
+
+/* Volta da versão que tinha o aquecimento (semana 0): a Semana 1 volta a ser a semana 0 e o aquecimento sai. */
+let desfez = false;
+if (store.get(K.versao) === '2') {
+  const volta = o => { const n = {}; for (const k of Object.keys(o)) { const p = k.split('-'); const w = +p[0] - 1; if (w < 0) continue; p[0] = String(w); n[p.join('-')] = o[k]; } return n; };
+  blocos = volta(blocos);
+  const g = {}; for (const k of Object.keys(gram)) if (+k >= 1) g[+k - 1] = gram[k]; gram = g;
+  for (const s of Object.keys(notas)) { notas[s] = (notas[s] || []).filter(x => x.m !== 'aq'); if (!notas[s].length) delete notas[s]; }
+  saveAll(); desfez = true;
+  try { localStorage.removeItem(K.versao); } catch (e) { /* sem armazenamento */ }
+}
 
 /* ---------- utilidades ---------- */
 const $ = s => document.querySelector(s);
@@ -171,6 +182,7 @@ async function revisaAcao(escopo, B) {
 
 /* ---------- estado de tela ---------- */
 let ui = load(K.ui);
+if (desfez) ui.cw = Number.isInteger(ui.cw) && ui.cw >= 1 ? ui.cw - 1 : undefined;
 let view = ['ov', 'w', 'fim'].includes(ui.view) ? ui.view : 'w';
 let cw = Number.isInteger(ui.cw) && ui.cw >= 0 && ui.cw < N_SEM ? ui.cw : null;
 let cd = Number.isInteger(ui.cd) && ui.cd >= 0 && ui.cd < N_DIA ? ui.cd : null;
