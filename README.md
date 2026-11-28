@@ -6,9 +6,7 @@ Roteiro de 8 semanas (30/11/2026 a 24/01/2027) para sair do A2 final e chegar ao
 2. **Palavras (~15–20 min):** 9 palavras novas e 1 conectivo. Para cada item: estudar, ver a frase de exemplo, criar o card no Revisa. Depois revisar os cards do dia.
 3. **Bloco do dia:** segunda gramática (explicação e quiz de 10 questões), terça fala, quarta escrita (80–120 palavras), quinta fala no formato DET, sexta gramática (quiz de revisão e refazer as erradas), sábado escrita longa (resenha de 150–200 palavras), domingo escuta (transcrição estilo Listen and Type).
 
-Antes do ciclo há a **Semana 0 · Aquecimento** (sexta 27/11 a domingo 29/11/2026), com 3 dias no mesmo formato: leitura fácil, 5 palavras e 1 conectivo por dia (15 palavras e 3 conectivos no total, tag `ingles-aquecimento`) e um bloco por dia: sexta configurar o Revisa, sábado gravar 1 minuto se apresentando (referência para comparar na semana 8), domingo escuta de 30–60 s e quiz rápido de Present simple vs present continuous (5 questões). Os dias do aquecimento contam no progresso (59 dias no total) e na sequência.
-
-Por semana do ciclo são 63 palavras e 7 conectivos (504 e 56 no ciclo). A gramática tem uma reserva de 16 tópicos, e o botão **Adiantar gramática** puxa o próximo.
+Por semana são 63 palavras e 7 conectivos (504 e 56 no ciclo). A gramática tem uma reserva de 16 tópicos, e o botão **Adiantar gramática** puxa o próximo.
 
 ## Instalar no computador (app com atalho)
 
@@ -49,7 +47,7 @@ A tela **Avaliação final** (menu lateral) reúne o checklist (Duolingo English
 
 ## Datas
 
-Aquecimento de 27/11 a 29/11/2026, ciclo de 8 semanas de 30/11/2026 a 24/01/2027. Metas: vídeos do intercâmbio (jan/2027), B1 sólido (mai/2027), SAT (mai/2027) e intercâmbio (ago/2027). Para as metas só se conhece o mês, então a contagem regressiva vai até o dia 1º do mês.
+Início em 30/11/2026 e fim em 24/01/2027. Metas: vídeos do intercâmbio (jan/2027), B1 sólido (mai/2027), SAT (mai/2027) e intercâmbio (ago/2027). Para as metas só se conhece o mês, então a contagem regressiva vai até o dia 1º do mês.
 
 ## Links
 
@@ -61,7 +59,6 @@ Os links levam a seções, canais, podcasts ou páginas de busca (todos conferid
 | --- | --- |
 | `index.html`, `styles.css`, `app.js` | Interface e lógica |
 | `dados/roteiro.json` | Estrutura do ciclo: datas, metas, blocos de cada dia, temas, perguntas de fala e escrita, fim do ciclo |
-| `dados/aquecimento.json` | Semana 0: datas, os 3 dias, palavras, leitura, material de escuta e as 5 questões do quiz rápido |
 | `dados/vocab-1.json` a `vocab-8.json` | Vocabulário de cada semana (9 palavras + 1 conectivo por dia, com classe e frase de exemplo) |
 | `dados/gramatica-01.json` a `gramatica-16.json` | Tópicos de gramática: resumo, exemplos e 10 questões com explicação de cada alternativa |
 | `dados/leitura.json` | Fontes e o artigo/tema de cada dia |

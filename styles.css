@@ -323,8 +323,6 @@ h1, h2, h3, p { margin: 0; }
 .steps li { margin: 3px 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .tx .chips { margin: 6px 0; }
-.strip.s3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.cell.off { visibility: hidden; border: 0; }
 .chip.soft { background: var(--sunk); color: var(--ink); }
 .chips.pw .chip { font-size: 14px; }
 .mais { margin-top: 10px; }
@@ -440,8 +438,6 @@ h1, h2, h3, p { margin: 0; }
   .d { min-height: 74px; padding: 10px 8px 9px; }
   .d b { font-size: 13.5px; }
   .d .f, .dots .m { display: none; }
-  .strip.s3 .d .f, .strip.s3 .dots .m { display: block; }
-  .strip.s3 .d { min-height: 96px; }
   .dots { justify-content: center; }
   .strip { gap: 5px; }
   .card { padding: 18px; }
