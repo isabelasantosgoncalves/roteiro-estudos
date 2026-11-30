@@ -3,7 +3,7 @@
   "short_name": "Roteiro",
   "description": "Roteiro de 8 semanas para sair do A2 e chegar ao B1 em inglês.",
   "lang": "pt-BR",
-  "id": "./",
+  "id": "/roteiro-estudos/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
