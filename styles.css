@@ -344,6 +344,7 @@ h1, h2, h3, p { margin: 0; }
 .wl { margin: 10px 0 4px; }
 .wi { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; border-top: 1px dashed var(--line); }
 .wi .en { font: 400 22px/1.15 var(--serif); }
+.wi .ipa { margin-left: 10px; font: 400 12.5px var(--mono); color: var(--ink-3); }
 .wi .cl { align-self: center; font: 400 11px var(--mono); color: var(--ink-3); }
 .wi .pt { grid-column: 1 / -1; color: var(--ink-2); font-size: 14px; }
 .wi .ex { grid-column: 1 / -1; font-style: italic; color: var(--ink-3); font-size: 13.5px; }

@@ -45,15 +45,15 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const plural = (n, s, p) => n + ' ' + (n === 1 ? s : p);
 
 /* ---------- dados (carregados de dados/*.json) ---------- */
-let R, V, G, L, M, INI, FIM;
+let R, V, G, L, M, C, INI, FIM;
 async function carregar() {
   const get = u => fetch('dados/' + u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(u + ' (' + r.status + ')'); return r.json(); });
   R = await get('roteiro.json');
-  const [voc, gr, le, ma] = await Promise.all([
+  const [voc, gr, le, ma, ca] = await Promise.all([
     Promise.all(R.arquivos.vocabulario.map(get)), Promise.all(R.arquivos.gramatica.map(get)),
-    get(R.arquivos.leitura), get(R.arquivos.materiais)
+    get(R.arquivos.leitura), get(R.arquivos.materiais), get(R.arquivos.cartoes)
   ]);
-  V = voc; G = gr; L = le; M = ma.semanas;
+  V = voc; G = gr; L = le; M = ma.semanas; C = ca;
   const [y, m, d] = R.inicio.split('-').map(Number); INI = new Date(y, m - 1, d);
   const f = R.fim.split('-').map(Number); FIM = new Date(f[0], f[1] - 1, f[2]);
 }
@@ -118,8 +118,51 @@ const conectivosSemana = w => V[w].dias.map(d => d.c[0]);
 
 /* ---------- exportar para o Revisa ---------- */
 const semNum = w => w + 1;
+
+/* Card de vocabulário: frente = a frase de exemplo com a palavra estudada em português;
+   verso = a palavra em inglês, a pronúncia e a classe. A palavra é achada na frase sozinha
+   (com flexões: wakes, won, grew...); casos especiais ficam em dados/cartoes.json. */
+const IRREG = { win: ['won'], lose: ['lost'], buy: ['bought'], sing: ['sang'], go: ['went'], grow: ['grew'], read: ['read'], have: ['had', 'has'], fall: ['fell'], take: ['took'], get: ['got'], run: ['ran'], make: ['made'], keep: ['kept'], leave: ['left'], meet: ['met'], give: ['gave'], speak: ['spoke'], write: ['wrote'], forget: ['forgot'], wake: ['woke'], sleep: ['slept'], eat: ['ate'], drink: ['drank'], bring: ['brought'], hang: ['hung'], throw: ['threw'], hold: ['held'], pay: ['paid'], send: ['sent'], sit: ['sat'], stand: ['stood'], begin: ['began'], break: ['broke'], choose: ['chose'], become: ['became'], hear: ['heard'], say: ['said'], tell: ['told'], wear: ['wore'] };
+const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const reAchar = s => new RegExp('(^|[^A-Za-z])(' + s + ')(?![A-Za-z])', 'i');
+function inflexoes(w) {
+  const o = new Set([w, w + 's', w + 'es', w + 'ed', w + 'd', w + 'ing']);
+  if (/[^aeiou]y$/.test(w)) { o.add(w.slice(0, -1) + 'ies'); o.add(w.slice(0, -1) + 'ied'); }
+  if (/e$/.test(w)) o.add(w.slice(0, -1) + 'ing');
+  if (/[^aeiou][aeiou][^aeiouwxy]$/.test(w)) { o.add(w + w.slice(-1) + 'ed'); o.add(w + w.slice(-1) + 'ing'); }
+  (IRREG[w] || []).forEach(x => o.add(x));
+  return [...o];
+}
+function acharForma(en, ex) {
+  const toks = en.toLowerCase().replace(/…/g, ' ').split(/\s+/).filter(Boolean);
+  let m = ex.match(reAchar(escRe(en.toLowerCase())));
+  if (m) return m[2];
+  const resto = toks.slice(1).map(escRe).join('\\s+');
+  for (const f of inflexoes(toks[0])) { m = ex.match(reAchar(resto ? f + '\\s+' + resto : f)); if (m) return m[2]; }
+  if (toks[0] === 'be' && toks.length > 1) for (const f of ['am', 'is', 'are', 'was', 'were', 'be']) { m = ex.match(reAchar(f + '\\s+' + toks.slice(1).map(escRe).join('\\s+'))); if (m) return m[2]; }
+  return null;
+}
+const traducaoPt = x => {
+  const o = C.traducoes && C.traducoes[x.en];
+  return o !== undefined ? [].concat(o) : [x.pt.split(';')[0].replace(/\s*\([^)]*\)/g, '').trim()];
+};
+function fraseComPt(x) {
+  const formas = C.formas && C.formas[x.en] !== undefined ? [].concat(C.formas[x.en]) : [acharForma(x.en, x.ex)];
+  const trs = traducaoPt(x);
+  let frase = x.ex;
+  formas.forEach((f, i) => {
+    if (!f) return;
+    let t = trs[i] !== undefined ? trs[i] : trs[0];
+    const maiuscula = /^[A-Z]/.test(f);
+    // palavra igual em português e inglês (casual, campus, online...): a tradução não ajudaria, então fica uma lacuna
+    if (reAchar(escRe(f)).test(' ' + t + ' ')) t = '____';
+    frase = frase.replace(reAchar(escRe(f)), (m, a) => a + (maiuscula && t !== '____' ? t.charAt(0).toUpperCase() + t.slice(1) : t));
+  });
+  return frase;
+}
+const pronuncia = en => (C.ipa && C.ipa[en] ? ' /' + C.ipa[en] + '/' : '');
 function cartaVocab(w, x) {
-  return { frente: x.en, verso: x.pt + ' (' + (CL[x.cl] || x.cl) + ')', exemplo: x.ex, tag: (x.conn ? 'ingles-conectivo-sem' : 'ingles-vocab-sem') + semNum(w) };
+  return { frente: fraseComPt(x), verso: x.en + pronuncia(x.en) + ' (' + (CL[x.cl] || x.cl) + ')', exemplo: x.ex, tag: (x.conn ? 'ingles-conectivo-sem' : 'ingles-vocab-sem') + semNum(w) };
 }
 function cartaGram(t, i) {
   const q = G[t].questoes[i], certa = q.o[q.c], regra = q.x[q.c].replace(/^Certo:\s*/, '');
@@ -162,7 +205,9 @@ function decks(escopo, w, d) {
 }
 function botoesRevisa(escopo, w, d) {
   const ds = decks(escopo, w, d);
-  return `<div class="rv"><div class="rvh">Revisa · cole em “Adicionar vários de uma vez”, no baralho com o nome indicado</div>
+  const modelo = ds.find(x => /^ingles-(vocab|conectivo)/.test(x.tag));
+  const exemplo = modelo ? `<div class="rvh">Exemplo de card · frente: <b>${esc(modelo.cartas[0].frente)}</b> · verso: <b>${esc(modelo.cartas[0].verso)}</b></div>` : '';
+  return `<div class="rv"><div class="rvh">Revisa · “Adicionar vários de uma vez”: uma linha por card, frente e verso em duas colunas (separadas por TAB, como numa planilha). Crie o baralho com o nome indicado e cole.</div>${exemplo}
     ${ds.length ? ds.map(x => `<div class="deck"><span class="dn">${esc(x.tag)}</span><span class="dc">${plural(x.cartas.length, 'card', 'cards')}</span><button class="btn ghost sm" data-act="rev" data-a="${escopo}" data-b="copiar:${esc(x.tag)}">Copiar</button><button class="btn ghost sm" data-act="rev" data-a="${escopo}" data-b="txt:${esc(x.tag)}">.txt</button></div>`).join('') : '<p class="muted" style="margin:0">Nada para exportar ainda.</p>'}
     <div class="deck">${botoesExp(escopo, 'Todos os cards em')}</div></div>`;
 }
@@ -229,7 +274,7 @@ function bloco(w, d, b) {
       `<p class="bdesc">Para cada item: estude, veja a frase de exemplo e crie o card no Revisa. Depois revise os cards do dia no Revisa.</p>
        <div class="chips pw" aria-label="Palavras do dia">${it.map(x => `<span class="chip${x.conn ? '' : ' soft'}">${esc(x.en)}</span>`).join('')}</div>
        ${mais(`pal-${w}-${d}`, 'Ver mais: tradução, exemplos e Revisa',
-         `<div class="wl">${it.map(x => `<div class="wi${x.conn ? ' conn' : ''}"><span class="en">${x.conn ? `<em class="hl">${esc(x.en)}</em>` : esc(x.en)}</span><span class="cl">${x.conn ? 'conectivo · ' : ''}${esc(CL[x.cl] || x.cl)}</span><span class="pt">${esc(x.pt)}</span><span class="ex">${esc(x.ex)}</span></div>`).join('')}</div>${botoesRevisa('dia', w, d)}`)}` };
+         `<div class="wl">${it.map(x => `<div class="wi${x.conn ? ' conn' : ''}"><span class="en">${x.conn ? `<em class="hl">${esc(x.en)}</em>` : esc(x.en)}${C.ipa && C.ipa[x.en] ? `<span class="ipa">/${esc(C.ipa[x.en])}/</span>` : ''}</span><span class="cl">${x.conn ? 'conectivo · ' : ''}${esc(CL[x.cl] || x.cl)}</span><span class="pt">${esc(x.pt)}</span><span class="ex">${esc(x.ex)}</span></div>`).join('')}</div>${botoesRevisa('dia', w, d)}`)}` };
   }
   const t = topicoDaSemana(w), tp = G[t], tipo = dia.bloco.tipo;
   const base = { titulo: dia.bloco.nome, faixa: String(dia.bloco.min) };
@@ -343,7 +388,7 @@ function renderWeek(anim) {
     <div class="vtools"><div class="srch">${ic('search', '', 17)}<input type="search" id="q" placeholder="Buscar em inglês ou em português" aria-label="Buscar vocabulário"></div></div>
     <div class="dict" id="vl"></div>
     ${mais('vsem-' + cw, 'Ver mais: exportar a semana para o Revisa', botoesRevisa('semana', cw, cd))}
-    <p class="note">Regra: 9 palavras e 1 conectivo por dia. Para cada uma: estude, veja a frase de exemplo e crie o card no Revisa. Nos baralhos de vocabulário, marque “Também perguntar ao contrário”. Os conectivos aparecem destacados.</p>
+    <p class="note">Regra: 9 palavras e 1 conectivo por dia. Para cada uma: estude, veja a frase de exemplo e crie o card no Revisa. O card tem a frase com a palavra em português na frente e a palavra em inglês com a pronúncia no verso; não marque “Também perguntar ao contrário”. Os conectivos aparecem destacados.</p>
     <div class="pager">${cw > 0 ? `<button class="btn ghost" data-act="week" data-a="${cw - 1}">${ic('left', '', 16)}Semana ${cw}</button>` : '<span></span>'}${cw < N_SEM - 1 ? `<button class="btn ghost" data-act="week" data-a="${cw + 1}">Semana ${cw + 2}${ic('right', '', 16)}</button>` : ''}</div></div>`;
   $('#main').innerHTML = h;
   vocab('');

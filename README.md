@@ -34,10 +34,11 @@ O Revisa tem, em cada baralho, o campo **Adicionar vários de uma vez**: uma lin
 
 1. No Revisa, crie um baralho com o nome da tag (por exemplo `ingles-vocab-sem1`).
 2. No Roteiro, clique em **Copiar** ao lado do baralho (bloco Palavras para o dia, Vocabulário da semana para a semana). Também dá para baixar o `.txt`.
-3. Cole em **Adicionar vários de uma vez**. Nos baralhos de vocabulário, marque **Também perguntar ao contrário**.
+3. Cole em **Adicionar vários de uma vez**. Não marque **Também perguntar ao contrário** (veja o formato abaixo).
 
 - Cada tag é um baralho: `ingles-vocab-semX` (9 palavras por dia, 63 por semana), `ingles-conectivo-semX` (1 por dia, 7 por semana) e `ingles-gramatica-<topico>` (questões erradas).
-- Vocabulário: frente é a palavra em inglês e o verso é `tradução (classe) — frase de exemplo`.
+- **Vocabulário (e conectivos):** a **frente** é a frase de exemplo toda em inglês, com só a palavra estudada em português; o **verso** é a palavra em inglês, a pronúncia (IPA, inglês americano) e a classe, seguidos da frase original. Exemplo: frente `We cook dinner together in the cozinha.` · verso `kitchen /ˈkɪtʃɪn/ (substantivo) — We cook dinner together in the kitchen.` Você tenta adivinhar a palavra pelo contexto. Quando a palavra é igual em português e em inglês (casual, campus, online...), a frente traz uma lacuna `____`.
+- A palavra é achada na frase automaticamente, inclusive flexionada (wakes, won, grew). Os poucos casos especiais, as traduções ajustadas e a pronúncia de todos os itens ficam em `dados/cartoes.json`.
 - Questões erradas: frente com a questão e verso com a resposta e a regra. Aparecem em Sexta (revisão), na tela de resultado do quiz e na visão geral.
 - Também há **CSV** (`frente;verso;exemplo;tag`, separador `;`, UTF-8) e **JSON** com todos os cards, para consulta ou para uma importação por arquivo no Revisa.
 
@@ -61,6 +62,7 @@ Os links levam a seções, canais, podcasts ou páginas de busca (todos conferid
 | `dados/roteiro.json` | Estrutura do ciclo: datas, metas, blocos de cada dia, temas, perguntas de fala e escrita, fim do ciclo |
 | `dados/vocab-1.json` a `vocab-8.json` | Vocabulário de cada semana (9 palavras + 1 conectivo por dia, com classe e frase de exemplo) |
 | `dados/gramatica-01.json` a `gramatica-16.json` | Tópicos de gramática: resumo, exemplos e 10 questões com explicação de cada alternativa |
+| `dados/cartoes.json` | Formato dos cards de vocabulário: pronúncia (IPA) de cada item e ajustes de forma e tradução |
 | `dados/leitura.json` | Fontes e o artigo/tema de cada dia |
 | `dados/materiais.json` | Material de shadowing (terça e quinta) e de escuta (domingo) de cada semana |
 | `sw.js`, `manifest.webmanifest`, `icons/` | App instalável e offline |

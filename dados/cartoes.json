@@ -1,0 +1,85 @@
+{
+  "aviso": "Formato do card de vocabulário: frente = a frase de exemplo com a palavra estudada em português; verso = a palavra em inglês, a pronúncia (IPA, inglês americano) e a classe. 'formas' e 'traducoes' só entram quando o app não resolve sozinho.",
+  "formas": {
+    "video game": "video games",
+    "not only… but also": ["not only", "but also"],
+    "hurry": "Hurry up"
+  },
+  "traducoes": {
+    "orbit": "orbitar",
+    "volunteer": "ser voluntário",
+    "commute": "ir ao trabalho",
+    "before": "antes de",
+    "after": "depois de",
+    "even though": "embora",
+    "lyrics": "letras",
+    "video game": "videogames",
+    "hurry": "Apresse-se",
+    "not only… but also": ["não apenas", "mas também"]
+  },
+  "ipa": {
+    "kitchen": "ˈkɪtʃɪn", "bedroom": "ˈbɛdruːm", "bathroom": "ˈbæθruːm", "living room": "ˈlɪvɪŋ ruːm", "garden": "ˈɡɑːrdn", "floor": "flɔːr", "wall": "wɔːl", "stairs": "sterz", "roof": "ruːf", "also": "ˈɔːlsoʊ",
+    "sofa": "ˈsoʊfə", "table": "ˈteɪbl", "chair": "tʃer", "shelf": "ʃɛlf", "mirror": "ˈmɪrər", "curtain": "ˈkɜːrtn", "carpet": "ˈkɑːrpɪt", "drawer": "drɔːr", "desk": "dɛsk", "then": "ðɛn",
+    "fridge": "frɪdʒ", "oven": "ˈʌvn", "microwave": "ˈmaɪkroʊweɪv", "washing machine": "ˈwɑːʃɪŋ məˌʃiːn", "lamp": "læmp", "fan": "fæn", "kettle": "ˈkɛtl", "plug": "plʌɡ", "remote control": "rɪˌmoʊt kənˈtroʊl", "because": "bɪˈkɔːz",
+    "key": "kiː", "wallet": "ˈwɑːlɪt", "bag": "bæɡ", "charger": "ˈtʃɑːrdʒər", "headphones": "ˈhɛdfoʊnz", "umbrella": "ʌmˈbrɛlə", "towel": "ˈtaʊəl", "soap": "soʊp", "toothbrush": "ˈtuːθbrʌʃ", "so": "soʊ",
+    "plate": "pleɪt", "bowl": "boʊl", "cup": "kʌp", "fork": "fɔːrk", "knife": "naɪf", "spoon": "spuːn", "pan": "pæn", "bottle": "ˈbɑːtl", "jar": "dʒɑːr", "but": "bʌt",
+    "sweep": "swiːp", "tidy up": "ˈtaɪdi ʌp", "fix": "fɪks", "take out the trash": "teɪk aʊt ðə træʃ", "make the bed": "meɪk ðə bɛd", "turn on": "tɜːrn ɑːn", "turn off": "tɜːrn ɔːf", "wash": "wɑːʃ", "iron": "ˈaɪərn", "first": "fɜːrst",
+    "comfortable": "ˈkʌmftərbl", "crowded": "ˈkraʊdɪd", "spacious": "ˈspeɪʃəs", "tiny": "ˈtaɪni", "noisy": "ˈnɔɪzi", "quiet": "ˈkwaɪət", "messy": "ˈmɛsi", "cozy": "ˈkoʊzi", "broken": "ˈbroʊkən", "after that": "ˈæftər ðæt",
+
+    "wake up": "weɪk ʌp", "get up": "ɡɛt ʌp", "take a shower": "teɪk ə ˈʃaʊər", "get dressed": "ɡɛt drɛst", "have breakfast": "hæv ˈbrɛkfəst", "leave home": "liːv hoʊm", "commute": "kəˈmjuːt", "on time": "ɑːn taɪm", "alarm": "əˈlɑːrm", "finally": "ˈfaɪnəli",
+    "schedule": "ˈskɛdʒuːl", "routine": "ruːˈtiːn", "habit": "ˈhæbɪt", "lunch break": "lʌntʃ breɪk", "appointment": "əˈpɔɪntmənt", "errand": "ˈɛrənd", "be late": "bi leɪt", "hurry": "ˈhɜːri", "busy": "ˈbɪzi", "for example": "fɔːr ɪɡˈzæmpl",
+    "afternoon": "ˌæftərˈnuːn", "evening": "ˈiːvnɪŋ", "midnight": "ˈmɪdnaɪt", "noon": "nuːn", "weekday": "ˈwiːkdeɪ", "weekend": "ˈwiːkɛnd", "tonight": "təˈnaɪt", "nowadays": "ˈnaʊədeɪz", "daily": "ˈdeɪli", "too": "tuː",
+    "always": "ˈɔːlweɪz", "usually": "ˈjuːʒuəli", "often": "ˈɔːfn", "sometimes": "ˈsʌmtaɪmz", "rarely": "ˈrɛrli", "never": "ˈnɛvər", "every day": "ˈɛvri deɪ", "once a week": "wʌns ə wiːk", "twice a month": "twaɪs ə mʌnθ", "when": "wɛn",
+    "second": "ˈsɛkənd", "minute": "ˈmɪnɪt", "hour": "ˈaʊər", "week": "wiːk", "month": "mʌnθ", "decade": "ˈdɛkeɪd", "century": "ˈsɛntʃəri", "moment": "ˈmoʊmənt", "ago": "əˈɡoʊ", "before": "bɪˈfɔːr",
+    "cook dinner": "kʊk ˈdɪnər", "relax": "rɪˈlæks", "take a nap": "teɪk ə næp", "go to bed": "ɡoʊ tə bɛd", "fall asleep": "fɔːl əˈsliːp", "stay up late": "steɪ ʌp leɪt", "sleep in": "sliːp ɪn", "tired": "ˈtaɪərd", "exhausted": "ɪɡˈzɔːstɪd", "after": "ˈæftər",
+    "plan": "plæn", "calendar": "ˈkælɪndər", "remind": "rɪˈmaɪnd", "forget": "fərˈɡɛt", "remember": "rɪˈmɛmbər", "postpone": "poʊstˈpoʊn", "cancel": "ˈkænsl", "free time": "friː taɪm", "available": "əˈveɪləbl", "at first": "æt fɜːrst",
+
+    "tall": "tɔːl", "slim": "slɪm", "blonde": "blɑːnd", "curly": "ˈkɜːrli", "bald": "bɔːld", "beard": "bɪrd", "freckles": "ˈfrɛklz", "handsome": "ˈhænsəm", "pretty": "ˈprɪti", "however": "haʊˈɛvər",
+    "wear": "wɛr", "fit": "fɪt", "tight": "taɪt", "loose": "luːs", "stylish": "ˈstaɪlɪʃ", "casual": "ˈkæʒuəl", "formal": "ˈfɔːrml", "look like": "lʊk laɪk", "outfit": "ˈaʊtfɪt", "although": "ɔːlˈðoʊ",
+    "kind": "kaɪnd", "friendly": "ˈfrɛndli", "funny": "ˈfʌni", "polite": "pəˈlaɪt", "honest": "ˈɑːnɪst", "brave": "breɪv", "generous": "ˈdʒɛnərəs", "patient": "ˈpeɪʃnt", "hard-working": "ˌhɑːrdˈwɜːrkɪŋ", "while": "waɪl",
+    "shy": "ʃaɪ", "lazy": "ˈleɪzi", "rude": "ruːd", "selfish": "ˈsɛlfɪʃ", "stubborn": "ˈstʌbərn", "jealous": "ˈdʒɛləs", "arrogant": "ˈærəɡənt", "moody": "ˈmuːdi", "talkative": "ˈtɔːkətɪv", "therefore": "ˈðɛrfɔːr",
+    "happy": "ˈhæpi", "excited": "ɪkˈsaɪtɪd", "proud": "praʊd", "relieved": "rɪˈliːvd", "grateful": "ˈɡreɪtfl", "calm": "kɑːm", "confident": "ˈkɑːnfɪdənt", "cheerful": "ˈtʃɪrfl", "thrilled": "θrɪld", "such as": "sʌtʃ æz",
+    "sad": "sæd", "angry": "ˈæŋɡri", "nervous": "ˈnɜːrvəs", "worried": "ˈwɜːrid", "upset": "ʌpˈsɛt", "embarrassed": "ɪmˈbɛrəst", "disappointed": "ˌdɪsəˈpɔɪntɪd", "stressed": "strɛst", "lonely": "ˈloʊnli", "instead": "ɪnˈstɛd",
+    "get along with": "ɡɛt əˈlɔːŋ wɪð", "trust": "trʌst", "argue": "ˈɑːrɡjuː", "miss": "mɪs", "support": "səˈpɔːrt", "hug": "hʌɡ", "introduce": "ˌɪntrəˈduːs", "relationship": "rɪˈleɪʃnʃɪp", "acquaintance": "əˈkweɪntəns", "unless": "ənˈlɛs",
+
+    "vegetable": "ˈvɛdʒtəbl", "fruit": "fruːt", "meat": "miːt", "rice": "raɪs", "beans": "biːnz", "bread": "brɛd", "cheese": "tʃiːz", "egg": "ɛɡ", "fish": "fɪʃ", "as well as": "æz wɛl æz",
+    "recipe": "ˈrɛsəpi", "ingredient": "ɪnˈɡriːdiənt", "boil": "bɔɪl", "fry": "fraɪ", "bake": "beɪk", "chop": "tʃɑːp", "mix": "mɪks", "taste": "teɪst", "delicious": "dɪˈlɪʃəs", "as long as": "æz lɔːŋ æz",
+    "menu": "ˈmɛnjuː", "order": "ˈɔːrdər", "waiter": "ˈweɪtər", "bill": "bɪl", "tip": "tɪp", "takeaway": "ˈteɪkəweɪ", "snack": "snæk", "dessert": "dɪˈzɜːrt", "hungry": "ˈhʌŋɡri", "otherwise": "ˈʌðərwaɪz",
+    "neck": "nɛk", "shoulder": "ˈʃoʊldər", "chest": "tʃɛst", "stomach": "ˈstʌmək", "back": "bæk", "knee": "niː", "elbow": "ˈɛlboʊ", "ankle": "ˈæŋkl", "throat": "θroʊt", "in fact": "ɪn fækt",
+    "headache": "ˈhɛdeɪk", "fever": "ˈfiːvər", "cough": "kɔːf", "sore throat": "sɔːr θroʊt", "runny nose": "ˈrʌni noʊz", "stomachache": "ˈstʌməkeɪk", "dizzy": "ˈdɪzi", "rash": "ræʃ", "sneeze": "sniːz", "instead of": "ɪnˈstɛd ʌv",
+    "cold": "koʊld", "flu": "fluː", "allergy": "ˈælərdʒi", "infection": "ɪnˈfɛkʃn", "injury": "ˈɪndʒəri", "pain": "peɪn", "sick": "sɪk", "recover": "rɪˈkʌvər", "symptom": "ˈsɪmptəm", "in order to": "ɪn ˈɔːrdər tə",
+    "prescription": "prɪˈskrɪpʃn", "medicine": "ˈmɛdɪsn", "pill": "pɪl", "pharmacy": "ˈfɑːrməsi", "check-up": "ˈtʃɛkʌp", "vaccine": "vækˈsiːn", "treatment": "ˈtriːtmənt", "bandage": "ˈbændɪdʒ", "dose": "doʊs", "for instance": "fɔːr ˈɪnstəns",
+
+    "university": "ˌjuːnɪˈvɜːrsəti", "college": "ˈkɑːlɪdʒ", "campus": "ˈkæmpəs", "classroom": "ˈklæsruːm", "library": "ˈlaɪbrɛri", "professor": "prəˈfɛsər", "classmate": "ˈklæsmeɪt", "principal": "ˈprɪnsəpl", "tutor": "ˈtuːtər", "moreover": "mɔːrˈoʊvər",
+    "subject": "ˈsʌbdʒɪkt", "course": "kɔːrs", "major": "ˈmeɪdʒər", "degree": "dɪˈɡriː", "semester": "səˈmɛstər", "lecture": "ˈlɛktʃər", "syllabus": "ˈsɪləbəs", "grade": "ɡreɪd", "scholarship": "ˈskɑːlərʃɪp", "whereas": "wɛrˈæz",
+    "assignment": "əˈsaɪnmənt", "essay": "ˈɛseɪ", "project": "ˈprɑːdʒɛkt", "presentation": "ˌprɛzənˈteɪʃn", "deadline": "ˈdɛdlaɪn", "exam": "ɪɡˈzæm", "quiz": "kwɪz", "report": "rɪˈpɔːrt", "draft": "dræft", "despite": "dɪˈspaɪt",
+    "review": "rɪˈvjuː", "memorize": "ˈmɛməraɪz", "practice": "ˈpræktɪs", "concentrate": "ˈkɑːnsntreɪt", "take notes": "teɪk noʊts", "highlight": "ˈhaɪlaɪt", "summarize": "ˈsʌməraɪz", "underline": "ˈʌndərlaɪn", "revise": "rɪˈvaɪz", "as a result": "æz ə rɪˈzʌlt",
+    "score": "skɔːr", "mistake": "mɪˈsteɪk", "correct": "kəˈrɛkt", "feedback": "ˈfiːdbæk", "pass": "pæs", "fail": "feɪl", "improve": "ɪmˈpruːv", "achieve": "əˈtʃiːv", "progress": "ˈprɑːɡrɛs", "on the other hand": "ɑːn ði ˈʌðər hænd",
+    "research": "ˈriːsɜːrtʃ", "source": "sɔːrs", "method": "ˈmɛθəd", "result": "rɪˈzʌlt", "evidence": "ˈɛvɪdəns", "topic": "ˈtɑːpɪk", "analyze": "ˈænəlaɪz", "claim": "kleɪm", "conclusion": "kənˈkluːʒn", "in addition": "ɪn əˈdɪʃn",
+    "apply": "əˈplaɪ", "requirement": "rɪˈkwaɪərmənt", "admission": "ədˈmɪʃn", "recommendation": "ˌrɛkəmɛnˈdeɪʃn", "transcript": "ˈtrænskrɪpt", "tuition": "tuˈɪʃn", "enroll": "ɪnˈroʊl", "certificate": "sərˈtɪfɪkət", "internship": "ˈɪntɜːrnʃɪp", "even though": "ˈiːvn ðoʊ",
+
+    "experiment": "ɪkˈspɛrɪmənt", "scientist": "ˈsaɪəntɪst", "discover": "dɪˈskʌvər", "invent": "ɪnˈvɛnt", "theory": "ˈθiːəri", "hypothesis": "haɪˈpɑːθəsɪs", "measure": "ˈmɛʒər", "observe": "əbˈzɜːrv", "laboratory": "ˈlæbrətɔːri", "in contrast": "ɪn ˈkɑːntræst",
+    "energy": "ˈɛnərdʒi", "gravity": "ˈɡrævəti", "force": "fɔːrs", "heat": "hiːt", "electricity": "ɪˌlɛkˈtrɪsəti", "magnet": "ˈmæɡnət", "atom": "ˈætəm", "speed": "spiːd", "matter": "ˈmætər", "for this reason": "fɔːr ðɪs ˈriːzn",
+    "climate": "ˈklaɪmət", "pollution": "pəˈluːʃn", "recycle": "riːˈsaɪkl", "renewable": "rɪˈnuːəbl", "species": "ˈspiːʃiːz", "ecosystem": "ˈiːkoʊsɪstəm", "extinct": "ɪkˈstɪŋkt", "temperature": "ˈtɛmprətʃər", "resource": "ˈriːsɔːrs", "apart from": "əˈpɑːrt frʌm",
+    "device": "dɪˈvaɪs", "software": "ˈsɔːftwɛr", "app": "æp", "battery": "ˈbætəri", "screen": "skriːn", "wireless": "ˈwaɪərləs", "download": "ˈdaʊnloʊd", "upload": "ˈʌploʊd", "update": "ʌpˈdeɪt", "in particular": "ɪn pərˈtɪkjələr",
+    "internet": "ˈɪntərnɛt", "website": "ˈwɛbsaɪt", "password": "ˈpæswɜːrd", "online": "ˌɑːnˈlaɪn", "network": "ˈnɛtwɜːrk", "data": "ˈdeɪtə", "artificial intelligence": "ˌɑːrtɪˈfɪʃl ɪnˈtɛlɪdʒəns", "robot": "ˈroʊbɑːt", "algorithm": "ˈælɡərɪðəm", "as soon as": "æz suːn æz",
+    "planet": "ˈplænɪt", "galaxy": "ˈɡæləksi", "orbit": "ˈɔːrbɪt", "rocket": "ˈrɑːkɪt", "satellite": "ˈsætəlaɪt", "astronaut": "ˈæstrənɔːt", "telescope": "ˈtɛləskoʊp", "spacecraft": "ˈspeɪskræft", "universe": "ˈjuːnɪvɜːrs", "whether": "ˈwɛðər",
+    "develop": "dɪˈvɛləp", "design": "dɪˈzaɪn", "launch": "lɔːntʃ", "explore": "ɪkˈsplɔːr", "predict": "prɪˈdɪkt", "solve": "sɑːlv", "produce": "prəˈduːs", "increase": "ɪnˈkriːs", "reduce": "rɪˈduːs", "not only… but also": "nɑːt ˈoʊnli bʌt ˈɔːlsoʊ",
+
+    "team": "tiːm", "coach": "koʊtʃ", "referee": "ˌrɛfəˈriː", "match": "mætʃ", "tournament": "ˈtʊrnəmənt", "champion": "ˈtʃæmpiən", "supporter": "səˈpɔːrtər", "stadium": "ˈsteɪdiəm", "league": "liːɡ", "it is worth noting that": "ɪt ɪz wɜːrθ ˈnoʊtɪŋ ðæt",
+    "point": "pɔɪnt", "win": "wɪn", "lose": "luːz", "defend": "dɪˈfɛnd", "attack": "əˈtæk", "serve": "sɜːrv", "train": "treɪn", "compete": "kəmˈpiːt", "throw": "θroʊ", "plays a key role in": "pleɪz ə kiː roʊl ɪn",
+    "exercise": "ˈɛksərsaɪz", "muscle": "ˈmʌsl", "stretch": "strɛtʃ", "warm up": "wɔːrm ʌp", "endurance": "ɪnˈdʊrəns", "coordination": "koʊˌɔːrdnˈeɪʃn", "workout": "ˈwɜːrkaʊt", "fitness": "ˈfɪtnəs", "athlete": "ˈæθliːt", "due to": "duː tuː",
+    "song": "sɔːŋ", "lyrics": "ˈlɪrɪks", "melody": "ˈmɛlədi", "rhythm": "ˈrɪðəm", "beat": "biːt", "singer": "ˈsɪŋər", "band": "bænd", "album": "ˈælbəm", "concert": "ˈkɑːnsərt", "in terms of": "ɪn tɜːrmz ʌv",
+    "voice": "vɔɪs", "perform": "pərˈfɔːrm", "audience": "ˈɔːdiəns", "stage": "steɪdʒ", "rehearse": "rɪˈhɜːrs", "sing along": "sɪŋ əˈlɔːŋ", "tune": "tuːn", "instrument": "ˈɪnstrəmənt", "microphone": "ˈmaɪkrəfoʊn", "nevertheless": "ˌnɛvərðəˈlɛs",
+    "hobby": "ˈhɑːbi", "hang out": "hæŋ aʊt", "series": "ˈsɪriːz", "video game": "ˈvɪdioʊ ɡeɪm", "hike": "haɪk", "paint": "peɪnt", "photography": "fəˈtɑːɡrəfi", "collect": "kəˈlɛkt", "gardening": "ˈɡɑːrdnɪŋ", "consequently": "ˈkɑːnsɪkwɛntli",
+    "enjoy": "ɪnˈdʒɔɪ", "prefer": "prɪˈfɜːr", "fascinating": "ˈfæsɪneɪtɪŋ", "boring": "ˈbɔːrɪŋ", "entertaining": "ˌɛntərˈteɪnɪŋ", "thrilling": "ˈθrɪlɪŋ", "relaxing": "rɪˈlæksɪŋ", "popular": "ˈpɑːpjələr", "addicted": "əˈdɪktɪd", "to sum up": "tə sʌm ʌp",
+
+    "passport": "ˈpæspɔːrt", "visa": "ˈviːzə", "luggage": "ˈlʌɡɪdʒ", "boarding pass": "ˈbɔːrdɪŋ pæs", "flight": "flaɪt", "customs": "ˈkʌstəmz", "gate": "ɡeɪt", "delay": "dɪˈleɪ", "layover": "ˈleɪoʊvər", "according to": "əˈkɔːrdɪŋ tuː",
+    "ticket": "ˈtɪkɪt", "subway": "ˈsʌbweɪ", "bus stop": "bʌs stɑːp", "map": "mæp", "directions": "dəˈrɛkʃnz", "rent": "rɛnt", "get lost": "ɡɛt lɔːst", "nearby": "ˌnɪrˈbaɪ", "transfer": "trænsˈfɜːr", "thanks to": "θæŋks tuː",
+    "host family": "hoʊst ˈfæməli", "dorm": "dɔːrm", "roommate": "ˈruːmmeɪt", "hostel": "ˈhɑːstl", "landlord": "ˈlændlɔːrd", "deposit": "dɪˈpɑːzɪt", "reservation": "ˌrɛzərˈveɪʃn", "check in": "tʃɛk ɪn", "neighborhood": "ˈneɪbərhʊd", "as a result of": "æz ə rɪˈzʌlt ʌv",
+    "culture": "ˈkʌltʃər", "custom": "ˈkʌstəm", "tradition": "trəˈdɪʃn", "accent": "ˈæksɛnt", "homesick": "ˈhoʊmsɪk", "adapt": "əˈdæpt", "get used to": "ɡɛt juːst tuː", "culture shock": "ˈkʌltʃər ʃɑːk", "foreign": "ˈfɔːrən", "what is more": "wʌt ɪz mɔːr",
+    "exchange student": "ɪksˈtʃeɪndʒ ˈstuːdnt", "abroad": "əˈbrɔːd", "experience": "ɪkˈspɪriəns", "opportunity": "ˌɑːpərˈtuːnəti", "challenge": "ˈtʃælɪndʒ", "independent": "ˌɪndɪˈpɛndənt", "language barrier": "ˈlæŋɡwɪdʒ ˈbæriər", "get to know": "ɡɛt tə noʊ", "make friends": "meɪk frɛndz", "in conclusion": "ɪn kənˈkluːʒn",
+    "hometown": "ˈhoʊmtaʊn", "grow up": "ɡroʊ ʌp", "background": "ˈbækɡraʊnd", "goal": "ɡoʊl", "dream": "driːm", "strength": "strɛŋkθ", "weakness": "ˈwiːknəs", "be passionate about": "bi ˈpæʃənət əˈbaʊt", "look forward to": "lʊk ˈfɔːrwərd tuː", "all in all": "ɔːl ɪn ɔːl",
+    "motivation": "ˌmoʊtɪˈveɪʃn", "ambition": "æmˈbɪʃn", "career": "kəˈrɪr", "volunteer": "ˌvɑːlənˈtɪr", "community": "kəˈmjuːnəti", "leadership": "ˈliːdərʃɪp", "teamwork": "ˈtiːmwɜːrk", "commitment": "kəˈmɪtmənt", "responsible": "rɪˈspɑːnsəbl", "with regard to": "wɪð rɪˈɡɑːrd tuː"
+  }
+}
