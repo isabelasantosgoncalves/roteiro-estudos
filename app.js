@@ -8,7 +8,7 @@ const CL = { n: 'substantivo', v: 'verbo', adj: 'adjetivo', adv: 'advérbio', pr
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 
 /* ---------- armazenamento ---------- */
-const K = { blocos: 'roteiro-c1-blocos', notas: 'roteiro-c1-notas', erros: 'roteiro-c1-erros', gram: 'roteiro-c1-gramatica', fim: 'roteiro-c1-fim', ui: 'roteiro-c1-ui', tema: 'roteiro-ingles-tema', versao: 'roteiro-c1-versao' };
+const K = { anot: 'roteiro-c1-anotacoes', blocos: 'roteiro-c1-blocos', notas: 'roteiro-c1-notas', erros: 'roteiro-c1-erros', gram: 'roteiro-c1-gramatica', fim: 'roteiro-c1-fim', ui: 'roteiro-c1-ui', tema: 'roteiro-ingles-tema', versao: 'roteiro-c1-versao' };
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* sem armazenamento: segue sem salvar */ } }
@@ -19,6 +19,7 @@ let notas = load(K.notas);     // slug: [{t, m, ok, n}]
 let erros = load(K.erros);     // "slug:indice": true
 let gram = load(K.gram);       // semana: indice do tópico
 let fimC = load(K.fim);        // fim do ciclo
+let anot = load(K.anot);       // suas anotações: id -> {id, w, d, b, tipo, titulo, texto, videos[], criado, atualizado}
 if (!fimC.check) fimC.check = {};
 if (!fimC.auto) fimC.auto = {};
 const sv = (k, o) => store.set(k, JSON.stringify(o));
@@ -228,11 +229,12 @@ async function revisaAcao(escopo, B) {
 /* ---------- estado de tela ---------- */
 let ui = load(K.ui);
 if (desfez) ui.cw = Number.isInteger(ui.cw) && ui.cw >= 1 ? ui.cw - 1 : undefined;
-let view = ['ov', 'w', 'fim'].includes(ui.view) ? ui.view : 'w';
+let view = ['ov', 'w', 'fim', 'notas', 'nota'].includes(ui.view) ? ui.view : 'w';
+let nid = typeof ui.nid === 'string' ? ui.nid : null;   // nota aberta
 let cw = Number.isInteger(ui.cw) && ui.cw >= 0 && ui.cw < N_SEM ? ui.cw : null;
 let cd = Number.isInteger(ui.cd) && ui.cd >= 0 && ui.cd < N_DIA ? ui.cd : null;
 let Q = null;
-const saveUI = () => sv(K.ui, { view: view === 'quiz' ? 'w' : view, cw, cd });
+const saveUI = () => sv(K.ui, { view: view === 'quiz' ? 'w' : view, cw, cd, nid });
 
 /* ---------- peças de HTML ---------- */
 const link = (url, txt) => `<a class="lk" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(txt)}${ic('ext', '', 14)}</a>`;
@@ -320,7 +322,7 @@ function taskHtml(w, d, b) {
   return `<div class="task ${on ? 'on' : ''}">
     <input class="cb" id="${id}" type="checkbox" data-act="bloco" data-a="${b}" ${on ? 'checked' : ''} aria-label="Concluir: ${esc(B.titulo)}">
     <span class="mins${B.faixa.length > 2 ? ' rng' : ''}">${B.faixa}<small>min</small></span>
-    <div class="tx"><label class="btitle" for="${id}">${esc(B.titulo)}</label>${B.html}</div></div>`;
+    <div class="tx"><label class="btitle" for="${id}">${esc(B.titulo)}</label>${B.html}${atalhoNota(w, d, b)}</div></div>`;
 }
 
 /* ---------- menu lateral ---------- */
@@ -334,6 +336,7 @@ function renderSide() {
       const c = wDone(i);
       return `<button class="nv ${c === N_DIA ? 'full' : ''}" data-act="week" data-a="${i}" ${(view === 'w' || view === 'quiz') && cw === i ? 'aria-current="page"' : ''}><span class="num">${i + 1}</span><span class="tt">${esc(w.titulo)}</span><span class="count">${c}/${N_DIA}</span></button>`;
     }).join('') +
+    `<div class="nav-label">Caderno</div><button class="nv" data-act="notas" ${view === 'notas' || view === 'nota' ? 'aria-current="page"' : ''}>${ic('note', '', 16)}<span class="tt">Notas e vídeos</span><span class="count">${Object.keys(anot).length}</span></button>` +
     `<div class="nav-label">Fim do ciclo</div><button class="nv" data-act="fim" ${view === 'fim' ? 'aria-current="page"' : ''}>${ic('check', '', 16)}<span class="tt">Avaliação final</span></button>`;
   $('#sideCard').innerHTML = `<div class="side-card"><div class="eyebrow">Progresso</div>
     <div class="big">${s.dias}<small>de ${TOTAL} dias</small></div>
@@ -545,12 +548,217 @@ function renderFim() {
   $('#main').innerHTML = h;
 }
 
+/* ---------- notas e vídeos ---------- */
+const palavrasDe = t => (String(t || '').match(/[A-Za-zÀ-ÿ0-9'’-]+/g) || []).length;
+const TIPOS_NOTA = ['escrita', 'escrita-longa', 'escuta', 'fala', 'fala-det'];
+const tipoDoBloco = (w, d, b) => (b === 0 ? 'leitura' : b === 1 ? null : (TIPOS_NOTA.includes(R.dias[d].bloco.tipo) ? R.dias[d].bloco.tipo : null));
+const idNota = (w, d, b) => w + '-' + d + '-' + b;
+const agoraISO = () => new Date().toISOString();
+const salvarAnot = () => sv(K.anot, anot);
+const dataCurta = iso => { const x = new Date(iso); return dm(x) + ' ' + pad(x.getHours()) + ':' + pad(x.getMinutes()); };
+const tamanho = b => (b >= 1048576 ? (b / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB');
+const usou = (txt, c) => c.split('…').map(s => s.trim()).filter(Boolean).every(p => new RegExp('(^|[^A-Za-z])' + escRe(p) + '(?![A-Za-z])', 'i').test(txt));
+const ytId = u => {
+  try {
+    const x = new URL(u); let id = null;
+    if (x.hostname === 'youtu.be') id = x.pathname.slice(1).split('/')[0];
+    else if (/(^|\.)youtube\.com$/.test(x.hostname)) { if (x.pathname === '/watch') id = x.searchParams.get('v'); else { const m = x.pathname.match(/^\/(embed|shorts|live)\/([\w-]+)/); id = m ? m[2] : null; } }
+    return id && /^[\w-]{6,15}$/.test(id) ? id : null;
+  } catch (e) { return null; }
+};
+
+/* vídeos de arquivo e gravações ficam no IndexedDB do navegador (links ficam só na nota) */
+const idb = (() => {
+  let p = null;
+  const abrir = () => p || (p = new Promise((res, rej) => {
+    if (!window.indexedDB) return rej(new Error('Este navegador não guarda arquivos de vídeo.'));
+    const r = indexedDB.open('roteiro-ingles', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('videos', { keyPath: 'id' });
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  }));
+  const req = (modo, fn) => abrir().then(db => new Promise((res, rej) => { const t = db.transaction('videos', modo); const r = fn(t.objectStore('videos')); t.oncomplete = () => res(r.result); t.onerror = t.onabort = () => rej(t.error); }));
+  return { put: o => req('readwrite', s => s.put(o)), get: id => req('readonly', s => s.get(id)), del: id => req('readwrite', s => s.delete(id)) };
+})();
+
+function modeloNota(w, d, b) {
+  const tipo = tipoDoBloco(w, d, b), S = R.semanas[w], dia = R.dias[d];
+  const ctx = `Semana ${w + 1} · ${dia.nome}, ${dm(dataDia(w, d))}`;
+  if (tipo === 'leitura') {
+    const [fk, tit] = L.semanas[w][d];
+    return { tipo, ctx, titulo: 'Leitura · ' + R.temasLeitura[d], inicial: '1. \n\n2. \n\n3. \n',
+      cab: `<p class="bdesc">Escreva <b>3 frases completas</b> do artigo de hoje que tenham algo novo para você (uma palavra, uma expressão ou uma estrutura). Depois crie os cards no Revisa.</p><p class="bdesc">Tema: <b>${esc(tit)}</b> · fonte: ${esc(L.fontes[fk].nome)}</p>` };
+  }
+  if (tipo === 'escrita') return { tipo, ctx, titulo: 'Escrita · ' + S.titulo, min: 80, max: 120, chips: conectivosSemana(w), inicial: '', cab: `<p class="prompt">${esc(S.escrita)}</p><p class="bdesc">Escreva de <b>80 a 120 palavras</b> usando pelo menos 4 conectivos da semana.</p>` };
+  if (tipo === 'escrita-longa') return { tipo, ctx, titulo: 'Resenha · ' + S.titulo, min: 150, max: 200, chips: conectivosSemana(w), inicial: '', cab: `<p class="bdesc">${esc(R.escritaLonga.instrucoes)}</p>${lista('ul', R.escritaLonga.estrutura)}<p class="bdesc">Artigos da semana para escolher:</p><div class="chips">${L.semanas[w].slice(0, 6).map(x => chip(x[1])).join('')}</div>` };
+  if (tipo === 'escuta') return { tipo, ctx, titulo: 'Escuta · ' + S.titulo, inicial: 'O que eu ouvi:\n\n\nTranscrição oficial (cole aqui):\n\n\nDiferenças e palavras novas:\n', cab: `<p class="bdesc">${esc(R.escuta.instrucoes)}</p>${lista('ol', R.escuta.passos)}<div class="links">${link(M[w].dom.url, M[w].dom.fonte)}</div>` };
+  if (tipo === 'fala') return { tipo, ctx, titulo: 'Fala · ' + S.titulo, inicial: 'Pontos que vou falar:\n- \n- \n- \n', cab: `<p class="prompt">${esc(S.fala)}</p><p class="bdesc">Grave de 1 a 2 minutos respondendo e guarde o vídeo ao lado.</p>` };
+  const det = S.det;
+  return { tipo: 'fala-det', ctx, titulo: 'Fala (DET) · ' + S.titulo, inicial: 'Pontos que vou falar:\n- \n- \n',
+    cab: det.tipo === 'foto' ? `<p class="bdesc"><span class="tagx">DET</span> <b>Speak about the photo</b></p><p class="bdesc">${esc(det.texto)}</p>`
+      : `<p class="bdesc"><span class="tagx">DET</span> <b>Read, then speak</b></p><p class="prompt">“${esc(det.leia)}”</p><p class="bdesc">${esc(det.texto)}</p>` };
+}
+function atalhoNota(w, d, b) {
+  const tipo = tipoDoBloco(w, d, b); if (!tipo) return '';
+  const n = anot[idNota(w, d, b)], video = tipo === 'fala' || tipo === 'fala-det';
+  const rotulo = n ? 'Abrir a nota' : (video ? 'Escrever e guardar o vídeo no app' : 'Escrever no app');
+  const info = n ? `<span class="muted">${plural(palavrasDe(n.texto), 'palavra', 'palavras')}${n.videos.length ? ' · ' + plural(n.videos.length, 'vídeo', 'vídeos') : ''}</span>` : '';
+  return `<div class="links"><button class="btn ${n ? 'ghost' : 'primary'} sm" data-act="nota" data-a="${b}">${ic('edit', '', 15)}${rotulo}</button>${info}</div>`;
+}
+function abrirNotaDoBloco(w, d, b) {
+  const id = idNota(w, d, b);
+  if (!anot[id]) { const m = modeloNota(w, d, b); anot[id] = { id, w, d, b, tipo: m.tipo, titulo: m.titulo, texto: m.inicial || '', videos: [], criado: agoraISO(), atualizado: agoraISO() }; salvarAnot(); }
+  nid = id; view = 'nota'; draw(true);
+}
+function novaNotaLivre() {
+  const id = 'livre-' + Date.now();
+  anot[id] = { id, tipo: 'livre', titulo: 'Nota livre', texto: '', videos: [], criado: agoraISO(), atualizado: agoraISO() };
+  salvarAnot(); nid = id; view = 'nota'; draw(true);
+}
+const ctxNota = n => (n.tipo === 'livre' ? 'Nota livre · ' + dm(new Date(n.criado)) : `Semana ${n.w + 1} · ${R.dias[n.d].abv} ${dm(dataDia(n.w, n.d))}`);
+
+/* salvar o texto com um pequeno atraso, sem redesenhar a tela enquanto você escreve */
+let salvarT = null;
+function agendarSalvar() { clearTimeout(salvarT); salvarT = setTimeout(flushNota, 400); const s = $('#nsalvo'); if (s) s.textContent = 'Salvando…'; }
+function flushNota() {
+  if (salvarT === null) return;
+  clearTimeout(salvarT); salvarT = null;
+  const n = anot[nid], t = $('#nt'); if (!n || !t) return;
+  n.texto = t.value; const ti = $('#ntit'); if (ti) n.titulo = ti.value.trim() || 'Nota livre';
+  n.atualizado = agoraISO(); salvarAnot();
+  const s = $('#nsalvo'); if (s) s.textContent = 'Salvo';
+}
+function atualizarContagem() {
+  const n = anot[nid], t = $('#nt'); if (!n || !t) return;
+  const m = n.tipo === 'livre' ? {} : modeloNota(n.w, n.d, n.b), q = palavrasDe(t.value);
+  const c = $('#nwc');
+  if (c) { const car = t.value.length, sem = t.value.replace(/\s/g, '').length; c.textContent = plural(q, 'palavra', 'palavras') + ' · ' + plural(car, 'caractere', 'caracteres'); c.title = `${sem} caracteres sem contar os espaços`; }
+  const meta = $('#nmeta');
+  if (meta && m.min) { meta.textContent = `meta ${m.min}–${m.max}`; meta.className = 'nmeta ' + (q < m.min ? 'curto' : q > m.max ? 'longo' : 'ok'); }
+  if (m.chips) {
+    const us = m.chips.filter(c2 => usou(t.value, c2));
+    document.querySelectorAll('#nchips .chip').forEach(el => el.classList.toggle('soft', !us.includes(el.dataset.c)));
+    const u = $('#nusados'); if (u) u.textContent = `${us.length} de ${m.chips.length} usados`;
+  }
+}
+
+function renderNotas() {
+  const todas = Object.values(anot);
+  $('#main').innerHTML = `<div class="page"><header class="page-head"><div>
+      <div class="eyebrow">Caderno</div><h1 class="display">Notas e <em class="hl">vídeos</em></h1>
+      <p class="lede">O que você escreve e grava nas tarefas fica aqui. Nas tarefas de leitura, escrita, escuta e fala há um atalho que cria a nota do dia já com as instruções.</p></div>
+      <div class="head-meta"><button class="btn primary sm" data-act="novanota">${ic('edit', '', 15)}Nova nota livre</button></div></header>
+    ${todas.length ? `<div class="vtools"><div class="srch">${ic('search', '', 17)}<input type="search" id="nq" placeholder="Buscar nas suas notas" aria-label="Buscar nas notas"></div></div><div class="nlist" id="nl"></div>`
+      : `<div class="card"><p class="bdesc" style="margin:0">Ainda não há notas. Abra um dia e use “Escrever no app” em uma tarefa, ou crie uma nota livre.</p></div>`}</div>`;
+  if (todas.length) listaNotas('');
+}
+function listaNotas(q) {
+  const qq = q.toLowerCase();
+  const itens = Object.values(anot).filter(n => (n.titulo + ' ' + n.texto).toLowerCase().includes(qq)).sort((a, b) => b.atualizado.localeCompare(a.atualizado));
+  $('#nl').innerHTML = itens.length ? itens.map(n => {
+    const trecho = n.texto.replace(/\s+/g, ' ').trim().slice(0, 140);
+    return `<button class="nrowb" data-act="abrirnota" data-a="${esc(n.id)}"><span class="nctx">${esc(ctxNota(n))}</span><span class="nti">${esc(n.titulo)}</span><span class="nsn">${trecho ? esc(trecho) : '<i>sem texto ainda</i>'}</span><span class="nm2">${plural(palavrasDe(n.texto), 'palavra', 'palavras')}${n.videos.length ? ' · ' + plural(n.videos.length, 'vídeo', 'vídeos') : ''} · ${esc(dataCurta(n.atualizado))}</span></button>`;
+  }).join('') : '<p class="note">Nenhuma nota encontrada.</p>';
+}
+
+let confVid = null, confNota = false;
+function videosHtml(n) {
+  const itens = n.videos.map(v => {
+    const y = v.tipo === 'link' ? ytId(v.url) : null, aberto = abertos.has('emb-' + v.id);
+    const corpo = v.tipo === 'link'
+      ? `<div class="links">${link(v.url, 'Abrir link')}${y ? `<button class="btn ghost sm" data-act="vidembed" data-a="${v.id}">${aberto ? 'Fechar o player' : 'Assistir aqui'}</button>` : ''}</div>${y && aberto ? `<iframe class="yt" src="https://www.youtube-nocookie.com/embed/${y}" title="${esc(v.nome)}" allowfullscreen loading="lazy"></iframe>` : ''}`
+      : `<video class="vp" data-vid="${v.id}" controls preload="metadata" playsinline></video>`;
+    return `<div class="vid"><div class="vh"><b>${esc(v.nome)}</b><span class="muted">${v.tam ? tamanho(v.tam) + ' · ' : ''}${esc(dataCurta(v.criado))}</span></div>${corpo}<div class="links"><button class="btn ghost sm" data-act="videxcluir" data-a="${v.id}">${ic('trash', '', 15)}${confVid === v.id ? 'Confirmar exclusão' : 'Excluir'}</button></div></div>`;
+  }).join('');
+  return `<section class="card"><div class="eyebrow">Vídeos</div>
+    ${itens || '<p class="bdesc">Nenhum vídeo ainda.</p>'}
+    <div class="links addv"><button class="btn primary sm" data-act="vidgravar">${ic('video', '', 15)}Gravar agora</button><button class="btn ghost sm" data-act="vidarquivo">Escolher arquivo</button></div>
+    <div id="rec" class="rec" hidden></div>
+    <div class="vlinkf"><input type="url" id="vurl" placeholder="Colar link do YouTube (ou de outro site)" aria-label="Link do vídeo"><input type="text" id="vnome" placeholder="Nome (opcional)" aria-label="Nome do vídeo" maxlength="80"><button class="btn ghost sm" data-act="vidlinkadd">Adicionar link</button></div>
+    <p class="note" id="vuso">Gravações e arquivos ficam só neste navegador (ou neste app instalado) e não entram no Backup. Guarde também o arquivo original. Links ficam na nota e entram no Backup.</p></section>`;
+}
+function renderNota() {
+  const n = anot[nid]; if (!n) { view = 'notas'; return renderNotas(); }
+  const livre = n.tipo === 'livre', m = livre ? {} : modeloNota(n.w, n.d, n.b);
+  $('#main').innerHTML = `<div class="page nota"><header class="page-head"><div>
+      <div class="eyebrow">${esc(ctxNota(n))}${livre ? '' : ' · ' + esc(R.dias[n.d].bloco.nome)}</div>
+      ${livre ? `<input class="ntit" id="ntit" value="${esc(n.titulo)}" aria-label="Título da nota">` : `<h1 class="display sm">${titleHl(n.titulo)}</h1>`}</div>
+      <div class="head-meta">${livre ? '' : `<button class="btn ghost sm" data-act="notadia">${ic('left', '', 15)}Voltar ao dia</button>`}<button class="btn ghost sm" data-act="notas">Todas as notas</button></div></header>
+    <div class="cols"><section class="card">${m.cab ? `<div class="ncab">${m.cab}</div>` : ''}
+      <textarea id="nt" class="nt" spellcheck="true" lang="en" placeholder="Escreva aqui…" aria-label="Texto da nota">${esc(n.texto)}</textarea>
+      <div class="nbar"><span id="nwc"></span><span id="nmeta" class="nmeta"></span><span id="nsalvo" class="muted">Salvo</span></div>
+      <div class="actions"><button class="btn ghost sm" data-act="notacopiar">${ic('copy', '', 15)}Copiar texto</button><button class="btn ghost sm" data-act="notatxt">${ic('down', '', 15)}.txt</button><button class="btn ghost sm" data-act="notaexcluir">${ic('trash', '', 15)}${confNota ? 'Confirmar: apagar nota e vídeos' : 'Excluir nota'}</button></div></section>
+    <div class="stack">${m.chips ? `<section class="card"><div class="eyebrow">Conectivos da semana · <span id="nusados"></span></div><div class="chips" id="nchips" style="margin-top:10px">${m.chips.map(c => `<span class="chip soft" data-c="${esc(c)}">${esc(c)}</span>`).join('')}</div></section>` : ''}${videosHtml(n)}</div></div></div>`;
+}
+function liberarUrls() { (liberarUrls.l || []).forEach(u => URL.revokeObjectURL(u)); liberarUrls.l = []; }
+async function montarVideos() {
+  for (const el of document.querySelectorAll('video[data-vid]')) {
+    try { const r = await idb.get(el.dataset.vid); if (r && r.blob) { const u = URL.createObjectURL(r.blob); (liberarUrls.l = liberarUrls.l || []).push(u); el.src = u; } else { el.replaceWith(Object.assign(document.createElement('p'), { className: 'note', textContent: 'O arquivo deste vídeo não está neste navegador (por exemplo, veio de um Backup).' })); } }
+    catch (e) { el.replaceWith(Object.assign(document.createElement('p'), { className: 'note', textContent: 'Não foi possível abrir este vídeo.' })); }
+  }
+  try { if (navigator.storage && navigator.storage.estimate) { const e = await navigator.storage.estimate(); const u = $('#vuso'); if (u && e.usage != null) u.textContent += ` Espaço usado por este app: ${tamanho(e.usage)}.`; } } catch (e) { /* sem estimativa */ }
+}
+async function guardarVideo(n, blob, nome) {
+  const id = 'v' + Date.now() + Math.floor(Math.random() * 1000);
+  try { await idb.put({ id, blob, tipo: blob.type, nome }); } catch (e) { toast('Não consegui guardar o vídeo: ' + (e && e.message ? e.message : 'sem espaço')); return false; }
+  n.videos.push({ id, tipo: 'arquivo', nome, mime: blob.type, tam: blob.size, criado: agoraISO() });
+  n.atualizado = agoraISO(); salvarAnot();
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { /* ok */ }
+  return true;
+}
+
+/* gravação pela câmera do computador (precisa de permissão do navegador) */
+let rec = null;
+function pararCamera() { if (rec) { clearInterval(rec.timer); rec.stream.getTracks().forEach(t => t.stop()); } }
+function cancelarGravacao(aviso) { if (!rec) return; rec.descartar = true; try { if (rec.mr.state !== 'inactive') rec.mr.stop(); } catch (e) { /* já parou */ } pararCamera(); rec = null; const b = $('#rec'); if (b) { b.hidden = true; b.innerHTML = ''; } if (aviso) toast('Gravação cancelada'); }
+async function abrirCamera() {
+  if (rec) return;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { toast('Este navegador não grava vídeo. Use “Escolher arquivo”.'); return; }
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true }); }
+  catch (e) { toast('Sem acesso à câmera e ao microfone. Libere a permissão no navegador ou use “Escolher arquivo”.'); return; }
+  const tipos = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4'];
+  const mime = tipos.find(t => MediaRecorder.isTypeSupported(t)) || '';
+  const mr = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+  rec = { stream, mr, chunks: [], nid, t0: 0, timer: null, descartar: false };
+  const r = rec;
+  mr.ondataavailable = e => { if (e.data && e.data.size) r.chunks.push(e.data); };
+  mr.onstop = async () => {
+    clearInterval(r.timer); r.stream.getTracks().forEach(t => t.stop());
+    if (r.descartar) return;
+    const blob = new Blob(r.chunks, { type: mr.mimeType || 'video/webm' }), n = anot[r.nid];
+    if (rec === r) rec = null;
+    if (!n || !blob.size) { toast('A gravação ficou vazia.'); return; }
+    const ext = /mp4/.test(blob.type) ? 'mp4' : 'webm';
+    if (await guardarVideo(n, blob, `Gravação ${dataCurta(agoraISO())}.${ext}`)) { toast('Vídeo guardado'); if (view === 'nota' && nid === r.nid) draw(); }
+  };
+  const box = $('#rec'); box.hidden = false;
+  box.innerHTML = `<video id="recv" muted autoplay playsinline></video><div class="recbar"><span id="rect" class="mono">0:00</span><button class="btn primary sm" data-act="gravcomecar">Começar a gravar</button><button class="btn ghost sm" data-act="gravcancelar">Cancelar</button></div>`;
+  $('#recv').srcObject = stream;
+}
+function comecarGravacao() {
+  if (!rec || rec.mr.state !== 'inactive') return;
+  rec.mr.start(1000); rec.t0 = Date.now();
+  rec.timer = setInterval(() => { const s = Math.floor((Date.now() - rec.t0) / 1000), t = $('#rect'); if (t) t.textContent = Math.floor(s / 60) + ':' + pad(s % 60); }, 500);
+  const bar = document.querySelector('#rec .recbar');
+  if (bar) bar.innerHTML = `<span class="recdot" aria-hidden="true"></span><span id="rect" class="mono">0:00</span><button class="btn primary sm" data-act="gravparar">Parar e guardar</button><button class="btn ghost sm" data-act="gravcancelar">Descartar</button>`;
+}
+function pararGravacao() { if (rec && rec.mr.state === 'recording') rec.mr.stop(); }
+
+function copiarTexto(t) { return navigator.clipboard ? navigator.clipboard.writeText(t).catch(() => copiaAntiga(t)) : Promise.resolve(copiaAntiga(t)); }
+function textoNota(n) { return `${n.titulo}\n${ctxNota(n)}\n\n${n.texto}\n`; }
+
 /* ---------- desenho geral ---------- */
 function draw(moved) {
+  flushNota();
+  if (rec && !(view === 'nota' && rec.nid === nid)) cancelarGravacao(true);
+  liberarUrls();
+  if (view === 'nota' && !anot[nid]) view = 'notas';
+  if (view !== 'nota') { confNota = false; confVid = null; }
   const a = document.activeElement;
   const key = a && a.dataset && a.dataset.act ? [a.dataset.act, a.dataset.a, a.dataset.b] : null;
   renderSide();
-  if (view === 'ov') renderOv(moved); else if (view === 'quiz') renderQuiz(); else if (view === 'fim') renderFim(); else renderWeek(moved);
+  if (view === 'ov') renderOv(moved); else if (view === 'quiz') renderQuiz(); else if (view === 'fim') renderFim(); else if (view === 'notas') renderNotas(); else if (view === 'nota') renderNota(); else renderWeek(moved);
+  if (view === 'nota') { montarVideos(); atualizarContagem(); }
   saveUI();
   if (moved) {
     scrollTo({ top: 0, behavior: noMotion ? 'auto' : 'smooth' });
@@ -574,7 +782,7 @@ function paintTheme() { const d = curDark(); $('#themeBtn').innerHTML = `${ic(d 
 
 /* ---------- backup e restauração do progresso ---------- */
 function backup() {
-  baixar('backup-roteiro-ingles.json', 'application/json', JSON.stringify({ app: 'roteiro-ingles', ciclo: R.ciclo, versao: 3, exportado: new Date().toISOString(), blocos, notas, erros, gramatica: gram, fim: fimC }, null, 2));
+  baixar('backup-roteiro-ingles.json', 'application/json', JSON.stringify({ app: 'roteiro-ingles', ciclo: R.ciclo, versao: 5, exportado: new Date().toISOString(), blocos, notas, erros, gramatica: gram, fim: fimC, anotacoes: anot }, null, 2));
   toast('Backup salvo');
 }
 $('#file').addEventListener('change', e => {
@@ -594,7 +802,24 @@ $('#file').addEventListener('change', e => {
       for (const k of Object.keys(j.erros || {})) if (j.erros[k] === true) erros[k] = true;
       for (const w of Object.keys(j.gramatica || {})) if (Number.isInteger(j.gramatica[w])) gram[w] = Math.max(gram[w] || 0, Math.min(G.length - 1, j.gramatica[w]));
       if (j.fim && typeof j.fim === 'object') { Object.assign(fimC.check, j.fim.check || {}); Object.assign(fimC.auto, j.fim.auto || {}); if (j.fim.nota) fimC.nota = j.fim.nota; }
-      saveAll(); draw(); toast(n ? plural(n, 'bloco restaurado', 'blocos restaurados') : 'Nada novo para restaurar');
+      // anotações: vêm o texto e os links; arquivos de vídeo não entram no backup
+      let nn = 0, semArq = 0;
+      for (const id of Object.keys(j.anotacoes || {})) {
+        const x = j.anotacoes[id];
+        if (!x || typeof x !== 'object' || typeof x.texto !== 'string') continue;
+        const livre = x.tipo === 'livre';
+        if (!livre && !(Number.isInteger(x.w) && x.w >= 0 && x.w < N_SEM && Number.isInteger(x.d) && x.d >= 0 && x.d < N_DIA && Number.isInteger(x.b) && x.b >= 0 && x.b <= 2)) continue;
+        const atual = anot[id];
+        if (atual && String(atual.atualizado) >= String(x.atualizado)) continue;
+        const todos = Array.isArray(x.videos) ? x.videos.filter(v => v && typeof v.id === 'string') : [];
+        const vids = todos.filter(v => (v.tipo === 'link' && /^https?:\/\//.test(String(v.url))) || (v.tipo === 'arquivo' && atual && atual.videos.some(z => z.id === v.id))).slice(0, 50);
+        semArq += todos.filter(v => v.tipo === 'arquivo').length - vids.filter(v => v.tipo === 'arquivo').length;
+        anot[id] = { id, w: livre ? undefined : x.w, d: livre ? undefined : x.d, b: livre ? undefined : x.b, tipo: String(x.tipo || 'livre'), titulo: String(x.titulo || 'Nota'), texto: x.texto, videos: vids, criado: x.criado || agoraISO(), atualizado: x.atualizado || agoraISO() };
+        nn++;
+      }
+      salvarAnot();
+      saveAll(); draw();
+      toast([n ? plural(n, 'bloco restaurado', 'blocos restaurados') : '', nn ? plural(nn, 'nota restaurada', 'notas restauradas') : '', semArq ? plural(semArq, 'vídeo de arquivo não vem no backup', 'vídeos de arquivo não vêm no backup') : ''].filter(Boolean).join(' · ') || 'Nada novo para restaurar');
     } catch (err) { toast('Arquivo inválido'); }
     e.target.value = '';
   };
@@ -646,6 +871,45 @@ document.addEventListener('click', e => {
     case 'rev': revisaAcao(A, B); break;
     case 'fimchk': fimC.check[A] = !fimC.check[A]; sv(K.fim, fimC); draw(); break;
     case 'auto': fimC.auto[A] = y; sv(K.fim, fimC); draw(); break;
+    case 'notas': view = 'notas'; draw(true); break;
+    case 'novanota': novaNotaLivre(); break;
+    case 'abrirnota': nid = A; confNota = false; confVid = null; view = 'nota'; draw(true); break;
+    case 'nota': abrirNotaDoBloco(cw, cd, x); break;
+    case 'notadia': { const n = anot[nid]; if (n && n.tipo !== 'livre') goWeek(n.w, n.d); else { view = 'notas'; draw(true); } break; }
+    case 'notacopiar': { flushNota(); const n = anot[nid]; if (n) copiarTexto(n.texto).then(() => toast('Texto copiado')); break; }
+    case 'notatxt': { flushNota(); const n = anot[nid]; if (n) { baixar('nota-' + n.id + '.txt', 'text/plain;charset=utf-8', textoNota(n)); toast('Nota salva em .txt'); } break; }
+    case 'notaexcluir': {
+      if (rec) { toast('Termine ou cancele a gravação primeiro.'); break; }
+      if (!confNota) { confNota = true; draw(); break; }
+      const n = anot[nid];
+      if (n) { n.videos.filter(v => v.tipo === 'arquivo').forEach(v => idb.del(v.id).catch(() => {})); delete anot[nid]; salvarAnot(); }
+      confNota = false; nid = null; view = 'notas'; draw(true); toast('Nota excluída');
+      break;
+    }
+    case 'vidgravar': abrirCamera(); break;
+    case 'gravcomecar': comecarGravacao(); break;
+    case 'gravparar': pararGravacao(); break;
+    case 'gravcancelar': cancelarGravacao(true); break;
+    case 'vidarquivo': if (rec) toast('Termine ou cancele a gravação primeiro.'); else $('#vfile').click(); break;
+    case 'vidlinkadd': {
+      if (rec) { toast('Termine ou cancele a gravação primeiro.'); break; }
+      const n = anot[nid], inp = $('#vurl'); if (!n || !inp) break;
+      let u; try { u = new URL(inp.value.trim()); if (!/^https?:$/.test(u.protocol)) throw new Error('protocolo'); } catch (err) { toast('Cole um link que comece com http:// ou https://'); break; }
+      const dado = ($('#vnome') ? $('#vnome').value.trim() : ''), yid = ytId(u.href);
+      const nome = dado || (yid ? 'YouTube · ' + yid : u.hostname.replace(/^www\./, '') + (u.pathname.length > 1 ? u.pathname.slice(0, 28) : ''));
+      n.videos.push({ id: 'l' + Date.now(), tipo: 'link', nome, url: u.href, criado: agoraISO() }); n.atualizado = agoraISO(); salvarAnot();
+      draw(); toast('Link adicionado');
+      break;
+    }
+    case 'vidembed': if (rec) break; if (abertos.has('emb-' + A)) abertos.delete('emb-' + A); else abertos.add('emb-' + A); draw(); break;
+    case 'videxcluir': {
+      if (rec) { toast('Termine ou cancele a gravação primeiro.'); break; }
+      if (confVid !== A) { confVid = A; draw(); break; }
+      const n = anot[nid];
+      if (n) { const v = n.videos.find(z => z.id === A); if (v && v.tipo === 'arquivo') idb.del(v.id).catch(() => {}); n.videos = n.videos.filter(z => z.id !== A); n.atualizado = agoraISO(); salvarAnot(); }
+      confVid = null; draw(); toast('Vídeo excluído');
+      break;
+    }
     case 'theme': { const d = curDark(); document.documentElement.dataset.theme = d ? 'light' : 'dark'; store.set(K.tema, d ? 'light' : 'dark'); paintTheme(); break; }
     case 'export': backup(); break;
     case 'import': $('#file').click(); break;
@@ -655,7 +919,19 @@ document.addEventListener('click', e => {
     case 'install': if (deferred) { deferred.prompt(); deferred = null; $('#installBtn').hidden = true; } break;
   }
 });
+document.addEventListener('change', async e => {
+  if (e.target.id !== 'vfile') return;
+  const n = anot[nid], arqs = [...e.target.files]; e.target.value = '';
+  if (!n || !arqs.length) return;
+  let ok = 0;
+  for (const f of arqs) { if (await guardarVideo(n, f, f.name)) ok++; }
+  if (ok) { toast(plural(ok, 'arquivo guardado', 'arquivos guardados')); draw(); }
+});
+addEventListener('pagehide', flushNota);
+document.addEventListener('visibilitychange', () => { if (document.hidden) flushNota(); });
 document.addEventListener('input', e => {
+  if (e.target.id === 'nt' || e.target.id === 'ntit') { agendarSalvar(); atualizarContagem(); }
+  if (e.target.id === 'nq') listaNotas(e.target.value);
   if (e.target.id === 'q') vocab(e.target.value);
   if (e.target.id === 'detNota') { fimC.nota = e.target.value; sv(K.fim, fimC); }
 });

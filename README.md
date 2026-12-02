@@ -23,10 +23,20 @@ Ao mudar qualquer arquivo, troque o nome em `CACHE` no `sw.js` (por exemplo `rot
 
 ## Progresso e backup
 
-O progresso (blocos feitos, notas dos quizzes, questões erradas, tópico de gramática e avaliação final) fica salvo no navegador em que você usa o app. O app instalado e a página aberta numa aba guardam cada um o seu. Use **Backup** (baixa um `.json`) e **Restaurar** para guardar uma cópia ou levar para outro computador. Limpar os dados do navegador apaga o progresso.
+O progresso (blocos feitos, notas dos quizzes, questões erradas, tópico de gramática e avaliação final) fica salvo no navegador (perfil) em que você usa o app. No Chrome, o app instalado e as abas do mesmo perfil compartilham os dados; em outro navegador ou outro computador o progresso começa do zero. Use **Backup** (baixa um `.json`) e **Restaurar** para guardar uma cópia ou levar para outro computador. Limpar os dados do navegador apaga o progresso.
 
 - Um dia fica **concluído** quando os três blocos estão marcados. Dia com bloco não feito fica **pendente**, sem bloquear os seguintes.
 - A visão geral mostra dias feitos, semanas completas, palavras estudadas, sequência, pendentes, contagem regressiva das metas e as notas dos quizzes ao longo do tempo.
+
+## Notas e vídeos
+
+As tarefas de **Leitura** (3 frases), **Escrita**, **Escrita longa**, **Escuta** e **Fala** têm o botão **Escrever no app**. Ele cria a nota daquele dia, já com a semana, o dia e as instruções da tarefa. O menu **Notas e vídeos** lista todas as notas (com busca) e também cria **notas livres**.
+
+- A nota salva sozinha enquanto você escreve e mostra **palavras e caracteres** (passando o mouse, os caracteres sem espaços). Nas escritas aparece a meta de palavras (80–120 e 150–200) e quais conectivos da semana você já usou.
+- Cada nota aceita vídeos de três jeitos: **Gravar agora** (câmera e microfone, com permissão do navegador), **Escolher arquivo** (vídeo ou áudio do computador) e **colar um link** do YouTube ou de outro site (com a opção "Assistir aqui" para links do YouTube).
+- Gravações e arquivos ficam guardados **só neste navegador** (IndexedDB) e **não entram no Backup**. Guarde o arquivo original em outro lugar se for importante, como o vídeo de apresentação para comparar na semana 8. O texto das notas e os links entram no Backup.
+- **Zerar** apaga só o progresso. As notas e os vídeos são mantidos. Excluir uma nota pede confirmação e apaga também os vídeos dela.
+- Copiar o texto da nota e baixar em `.txt` estão nos botões abaixo do texto.
 
 ## Exportar para o Revisa
 
