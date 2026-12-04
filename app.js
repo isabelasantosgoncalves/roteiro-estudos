@@ -208,8 +208,12 @@ function botoesRevisa(escopo, w, d) {
   const ds = decks(escopo, w, d);
   const modelo = ds.find(x => /^ingles-(vocab|conectivo)/.test(x.tag));
   const exemplo = modelo ? `<div class="rvh">Exemplo de card · frente: <b>${esc(modelo.cartas[0].frente)}</b> · verso: <b>${esc(modelo.cartas[0].verso)}</b></div>` : '';
+  // palavras e conectivos juntos, para colar de uma vez em um só baralho
+  const vocabDecks = ds.filter(x => /^ingles-(vocab|conectivo)/.test(x.tag));
+  const juntos = vocabDecks.length > 1
+    ? `<div class="deck juntos"><span class="dn">Todos juntos</span><span class="dc">${plural(vocabDecks.reduce((s, x) => s + x.cartas.length, 0), 'card', 'cards')} · palavras e conectivos</span><button class="btn primary sm" data-act="rev" data-a="${escopo}" data-b="copiar:__juntos">Copiar todos</button><button class="btn ghost sm" data-act="rev" data-a="${escopo}" data-b="txt:__juntos">.txt</button></div>` : '';
   return `<div class="rv"><div class="rvh">Revisa · “Adicionar vários de uma vez”: uma linha por card, frente e verso em duas colunas (separadas por TAB, como numa planilha). Crie o baralho com o nome indicado e cole.</div>${exemplo}
-    ${ds.length ? ds.map(x => `<div class="deck"><span class="dn">${esc(x.tag)}</span><span class="dc">${plural(x.cartas.length, 'card', 'cards')}</span><button class="btn ghost sm" data-act="rev" data-a="${escopo}" data-b="copiar:${esc(x.tag)}">Copiar</button><button class="btn ghost sm" data-act="rev" data-a="${escopo}" data-b="txt:${esc(x.tag)}">.txt</button></div>`).join('') : '<p class="muted" style="margin:0">Nada para exportar ainda.</p>'}
+    ${juntos}${ds.length ? ds.map(x => `<div class="deck"><span class="dn">${esc(x.tag)}</span><span class="dc">${plural(x.cartas.length, 'card', 'cards')}</span><button class="btn ghost sm" data-act="rev" data-a="${escopo}" data-b="copiar:${esc(x.tag)}">Copiar</button><button class="btn ghost sm" data-act="rev" data-a="${escopo}" data-b="txt:${esc(x.tag)}">.txt</button></div>`).join('') : '<p class="muted" style="margin:0">Nada para exportar ainda.</p>'}
     <div class="deck">${botoesExp(escopo, 'Todos os cards em')}</div></div>`;
 }
 function copiaAntiga(texto) {
@@ -218,12 +222,18 @@ function copiaAntiga(texto) {
 }
 async function revisaAcao(escopo, B) {
   const i = B.indexOf(':'), modo = B.slice(0, i), tag = B.slice(i + 1);
-  const dk = decks(escopo, cw, cd).find(x => x.tag === tag);
+  const ds = decks(escopo, cw, cd);
+  let dk, nome = tag;
+  if (tag === '__juntos') {
+    const js = ds.filter(x => /^ingles-(vocab|conectivo)/.test(x.tag));
+    if (!js.length) return;
+    dk = { tag: js[0].tag, cartas: js.flatMap(x => x.cartas) }; nome = js[0].tag + '-todos';
+  } else dk = ds.find(x => x.tag === tag);
   if (!dk) return;
   const texto = dk.cartas.map(linhaRevisa).join('\n');
-  if (modo === 'txt') { baixar(tag + '.txt', 'text/plain;charset=utf-8', texto + '\n'); toast(tag + '.txt salvo'); return; }
+  if (modo === 'txt') { baixar(nome + '.txt', 'text/plain;charset=utf-8', texto + '\n'); toast(nome + '.txt salvo'); return; }
   try { await navigator.clipboard.writeText(texto); } catch (e) { copiaAntiga(texto); }
-  toast(plural(dk.cartas.length, 'linha copiada', 'linhas copiadas') + '. Cole no baralho ' + tag);
+  toast(plural(dk.cartas.length, 'linha copiada', 'linhas copiadas') + (tag === '__juntos' ? ' (palavras e conectivos). Cole em um só baralho' : '. Cole no baralho ' + tag));
 }
 
 /* ---------- estado de tela ---------- */
@@ -231,10 +241,11 @@ let ui = load(K.ui);
 if (desfez) ui.cw = Number.isInteger(ui.cw) && ui.cw >= 1 ? ui.cw - 1 : undefined;
 let view = ['ov', 'w', 'fim', 'notas', 'nota'].includes(ui.view) ? ui.view : 'w';
 let nid = typeof ui.nid === 'string' ? ui.nid : null;   // nota aberta
+let soFaltam = !!ui.soFaltam;                           // vocabulário da semana: só as ainda não estudadas
 let cw = Number.isInteger(ui.cw) && ui.cw >= 0 && ui.cw < N_SEM ? ui.cw : null;
 let cd = Number.isInteger(ui.cd) && ui.cd >= 0 && ui.cd < N_DIA ? ui.cd : null;
 let Q = null;
-const saveUI = () => sv(K.ui, { view: view === 'quiz' ? 'w' : view, cw, cd, nid });
+const saveUI = () => sv(K.ui, { view: view === 'quiz' ? 'w' : view, cw, cd, nid, soFaltam });
 
 /* ---------- peças de HTML ---------- */
 const link = (url, txt) => `<a class="lk" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(txt)}${ic('ext', '', 14)}</a>`;
@@ -388,21 +399,24 @@ function renderWeek(anim) {
     </div></div>`;
 
   h += `<div class="sec-head"><h2>Vocabulário da semana</h2><span class="sp"></span><span class="meta" id="vcount"></span></div>
-    <div class="vtools"><div class="srch">${ic('search', '', 17)}<input type="search" id="q" placeholder="Buscar em inglês ou em português" aria-label="Buscar vocabulário"></div></div>
+    <div class="vtools"><div class="srch">${ic('search', '', 17)}<input type="search" id="q" placeholder="Buscar em inglês ou em português" aria-label="Buscar vocabulário"></div><button class="btn ghost sm" data-act="faltam" aria-pressed="${soFaltam}">Só as que faltam</button></div>
     <div class="dict" id="vl"></div>
     ${mais('vsem-' + cw, 'Ver mais: exportar a semana para o Revisa', botoesRevisa('semana', cw, cd))}
-    <p class="note">Regra: 9 palavras e 1 conectivo por dia. Para cada uma: estude, veja a frase de exemplo e crie o card no Revisa. O card tem a frase com a palavra em português na frente e a palavra em inglês com a pronúncia no verso; não marque “Também perguntar ao contrário”. Os conectivos aparecem destacados.</p>
+    <p class="note">Regra: 9 palavras e 1 conectivo por dia. Para cada uma: estude, veja a frase de exemplo e crie o card no Revisa. O card tem a frase com a palavra em português na frente e a palavra em inglês com a pronúncia no verso; não marque “Também perguntar ao contrário”. Os conectivos aparecem destacados. A estrela marca as palavras de dias em que você já concluiu o bloco “Palavras do dia”.</p>
     <div class="pager">${cw > 0 ? `<button class="btn ghost" data-act="week" data-a="${cw - 1}">${ic('left', '', 16)}Semana ${cw}</button>` : '<span></span>'}${cw < N_SEM - 1 ? `<button class="btn ghost" data-act="week" data-a="${cw + 1}">Semana ${cw + 2}${ic('right', '', 16)}</button>` : ''}</div></div>`;
   $('#main').innerHTML = h;
   vocab('');
 }
 function vocab(q) {
   const all = itensSemana(cw), qq = q.toLowerCase();
-  const f = all.filter(x => (x.en + ' ' + x.pt).toLowerCase().includes(qq));
+  const est = x => isB(cw, x.d, 1);   // estudada = bloco "Palavras do dia" marcado
+  const nEst = all.filter(est).length;
+  const f = all.filter(x => (!soFaltam || !est(x)) && (x.en + ' ' + x.pt).toLowerCase().includes(qq));
   $('#vl').innerHTML = f.length
-    ? f.map(x => `<div><span class="en${x.conn ? ' isconn' : ''}">${x.conn ? `<em class="hl">${esc(x.en)}</em>` : esc(x.en)}</span><span class="lead"></span><span class="pt">${esc(x.pt)}</span></div>`).join('')
-    : '<div><span class="pt">Nenhum item encontrado.</span></div>';
-  $('#vcount').textContent = q ? `${f.length} de ${all.length} itens` : `${all.length} itens · 63 palavras + 7 conectivos`;
+    ? f.map(x => `<div><span class="stw"${est(x) ? ' role="img" aria-label="já estudada" title="Já estudada"' : ''}>${est(x) ? ic('star', 'star', 15) : ''}</span><span class="en${x.conn ? ' isconn' : ''}">${x.conn ? `<em class="hl">${esc(x.en)}</em>` : esc(x.en)}</span><span class="lead"></span><span class="pt">${esc(x.pt)}</span></div>`).join('')
+    : `<div><span class="pt">${soFaltam && !q ? 'Você já estudou todas as palavras desta semana.' : 'Nenhum item encontrado.'}</span></div>`;
+  const nPal = all.filter(x => !x.conn).length;
+  $('#vcount').textContent = (q || soFaltam ? `${f.length} de ${all.length} itens` : `${all.length} itens · ${nPal} palavras + ${all.length - nPal} conectivos`) + ` · ${nEst} estudados`;
 }
 
 /* ---------- quiz ---------- */
@@ -871,6 +885,7 @@ document.addEventListener('click', e => {
     case 'rev': revisaAcao(A, B); break;
     case 'fimchk': fimC.check[A] = !fimC.check[A]; sv(K.fim, fimC); draw(); break;
     case 'auto': fimC.auto[A] = y; sv(K.fim, fimC); draw(); break;
+    case 'faltam': soFaltam = !soFaltam; draw(); break;
     case 'notas': view = 'notas'; draw(true); break;
     case 'novanota': novaNotaLivre(); break;
     case 'abrirnota': nid = A; confNota = false; confVid = null; view = 'nota'; draw(true); break;

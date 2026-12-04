@@ -50,7 +50,12 @@ O Revisa tem, em cada baralho, o campo **Adicionar vários de uma vez**: uma lin
 - **Vocabulário (e conectivos):** a **frente** é a frase de exemplo toda em inglês, com só a palavra estudada em português; o **verso** é a palavra em inglês, a pronúncia (IPA, inglês americano) e a classe, seguidos da frase original. Exemplo: frente `We cook dinner together in the cozinha.` · verso `kitchen /ˈkɪtʃɪn/ (substantivo) — We cook dinner together in the kitchen.` Você tenta adivinhar a palavra pelo contexto. Quando a palavra é igual em português e em inglês (casual, campus, online...), a frente traz uma lacuna `____`.
 - A palavra é achada na frase automaticamente, inclusive flexionada (wakes, won, grew). Os poucos casos especiais, as traduções ajustadas e a pronúncia de todos os itens ficam em `dados/cartoes.json`.
 - Questões erradas: frente com a questão e verso com a resposta e a regra. Aparecem em Sexta (revisão), na tela de resultado do quiz e na visão geral.
+- **Todos juntos:** acima dos baralhos, o botão **Copiar todos** (e `.txt`) junta as palavras e o conectivo em uma única colagem (10 cards no dia, 70 na semana), para colar em um só baralho.
 - Também há **CSV** (`frente;verso;exemplo;tag`, separador `;`, UTF-8) e **JSON** com todos os cards, para consulta ou para uma importação por arquivo no Revisa.
+
+## Vocabulário da semana
+
+Uma **estrela** aparece na frente das palavras e conectivos dos dias em que você já concluiu o bloco **Palavras do dia**. O botão **Só as que faltam** esconde as estudadas, e o contador mostra quantas já foram estudadas.
 
 ## Fim do ciclo
 

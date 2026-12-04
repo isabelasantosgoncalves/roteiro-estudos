@@ -1,4 +1,4 @@
-const CACHE = 'roteiro-v9';
+const CACHE = 'roteiro-v10';
 const pad = n => String(n).padStart(2, '0');
 const SHELL = [
   './', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest',

@@ -455,6 +455,13 @@ h1, h2, h3, p { margin: 0; }
 .nrowb i { color: var(--ink-3); }
 #nchips .chip { cursor: default; }
 
+/* estrela nas palavras estudadas, "Todos juntos" e filtro do vocabulário */
+.dict .stw { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 18px; align-self: center; margin-right: -2px; }
+.ic.star { fill: var(--hl); stroke: var(--hl-edge); stroke-width: 1.6; }
+.btn.ghost[aria-pressed="true"] { background: var(--hl); border-color: var(--hl-edge); color: var(--hl-ink); }
+.deck.juntos { padding-bottom: 8px; margin-bottom: 2px; border-bottom: 1px dashed var(--line-2); }
+.deck.juntos .dn { font-family: var(--f); font-weight: 650; font-size: 13.5px; }
+
 /* ============ Responsivo ============ */
 @media (max-width: 1000px) {
   .app { display: block; }
