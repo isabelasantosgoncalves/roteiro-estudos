@@ -1,9 +1,9 @@
-const CACHE = 'roteiro-v10';
+const CACHE = 'roteiro-v11';
 const pad = n => String(n).padStart(2, '0');
 const SHELL = [
   './', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest',
   'icons/favicon-32.png', 'icons/favicon-64.png', 'icons/apple-touch-icon.png', 'icons/app-192.png', 'icons/app-512.png',
-  'dados/roteiro.json', 'dados/cartoes.json', 'dados/leitura.json', 'dados/materiais.json',
+  'dados/roteiro.json', 'dados/cartoes.json', 'dados/revisao.json', 'dados/leitura.json', 'dados/materiais.json',
   ...Array.from({ length: 8 }, (_, i) => `dados/vocab-${i + 1}.json`),
   ...Array.from({ length: 16 }, (_, i) => `dados/gramatica-${pad(i + 1)}.json`)
 ];

@@ -57,6 +57,15 @@ O Revisa tem, em cada baralho, o campo **Adicionar vários de uma vez**: uma lin
 
 Uma **estrela** aparece na frente das palavras e conectivos dos dias em que você já concluiu o bloco **Palavras do dia**. O botão **Só as que faltam** esconde as estudadas, e o contador mostra quantas já foram estudadas.
 
+## Revisão de gramática (quarta e domingo)
+
+A partir de **domingo, 06/12/2026**, a quarta e o domingo de todas as semanas ganham um 4º bloco, **Revisão de gramática** (~10 min), com checkbox próprio. Nesses dois dias o dia só fica completo com os 4 blocos. Os dias anteriores a 06/12 continuam com 3 blocos (a data fica em `revisaoGramatica.aPartirDe`, em `dados/roteiro.json`).
+
+- **Mini-revisão:** 5 a 6 questões que misturam o tópico da semana com os tópicos anteriores (na Semana 1 há só o tópico 1, então são 5 do próprio tópico). Foco em concordância e escolha de estrutura (is/are, do/does, was/were, present simple × continuous...). Depois de responder, aparece por que a resposta certa está certa e por que as outras estão erradas. A quarta usa as questões de índice par de cada tópico e o domingo as de índice ímpar, então os dois dias não repetem questões.
+- **Drill de fala:** o app mostra uma frase em português (ou sujeito + verbo, como `The babies / sleep (agora)`), com uma contagem de **5 segundos** para você falar a frase em inglês em voz alta. Ao fim do tempo (ou ao clicar em Revelar), mostra a resposta e a regra, e você marca **Acertei** ou **Errei**. Não há reconhecimento de voz; a conferência é sua.
+- **Notas:** a última nota do quiz e a do drill aparecem no bloco. Questões e frases que você errar entram na exportação de erros de gramática para o Revisa (as frases do drill saem no estilo `frase [assunto]`).
+- **Conteúdo:** `dados/revisao.json` traz, para os tópicos 1 a 8, 10 questões e 6 frases de drill. Os tópicos de 9 a 16 (se você adiantar a gramática) usam as questões do quiz normal e ficam sem drill.
+
 ## Fim do ciclo
 
 A tela **Avaliação final** (menu lateral) reúne o checklist (Duolingo English Test com a nota, comparar o primeiro e o último vídeo, autoavaliação de 1 a 5 em seis áreas) e mostra a decisão. Regra usada: **evoluiu bem** quando a média é de 3,5 ou mais e nenhuma área fica abaixo de 3 (próximo ciclo); caso contrário, **ficaram lacunas** e o app lista as áreas para reforço (estender o ciclo).
@@ -77,6 +86,7 @@ Os links levam a seções, canais, podcasts ou páginas de busca (todos conferid
 | `dados/roteiro.json` | Estrutura do ciclo: datas, metas, blocos de cada dia, temas, perguntas de fala e escrita, fim do ciclo |
 | `dados/vocab-1.json` a `vocab-8.json` | Vocabulário de cada semana (9 palavras + 1 conectivo por dia, com classe e frase de exemplo) |
 | `dados/gramatica-01.json` a `gramatica-16.json` | Tópicos de gramática: resumo, exemplos e 10 questões com explicação de cada alternativa |
+| `dados/revisao.json` | Banco da revisão de quarta e domingo: questões e frases de drill (tópicos 1 a 8) |
 | `dados/cartoes.json` | Formato dos cards de vocabulário: pronúncia (IPA) de cada item e ajustes de forma e tradução |
 | `dados/leitura.json` | Fontes e o artigo/tema de cada dia |
 | `dados/materiais.json` | Material de shadowing (terça e quinta) e de escuta (domingo) de cada semana |

@@ -1,0 +1,261 @@
+{
+  "aviso": "Banco da mini-revisão de gramática (quarta e domingo). Foco em concordância e escolha de estrutura. Cada tópico tem 10 questões (as de índice par entram na quarta, as de índice ímpar no domingo) e 6 frases de drill de fala. Chaves = slug do tópico em gramatica-XX.json. Tópicos sem entrada aqui usam as questões de gramatica-XX.json.",
+  "topicos": {
+    "present-simple-vs-continuous": {
+      "questoes": [
+        { "t": "l", "q": "The babies ___ now. Shh!", "o": ["sleep", "are sleeping", "sleeps"], "c": 1,
+          "x": ["Errado: 'sleep' é present simple (hábito) e 'now' pede uma ação em andamento.", "Certo: now → ação em andamento; the babies é plural → are + -ing.", "Errado: 'sleeps' é singular e não concorda com 'the babies'."] },
+        { "t": "l", "q": "___ your brother like pizza?", "o": ["Do", "Does", "Is"], "c": 1,
+          "x": ["Errado: 'Do' é para I/you/we/they.", "Certo: your brother = he → Does + verbo base.", "Errado: 'Is' pediria um verbo com -ing ou um adjetivo."] },
+        { "t": "l", "q": "My parents ___ in Rio. It is their hometown.", "o": ["lives", "live", "are living"], "c": 1,
+          "x": ["Errado: 'lives' é singular e não concorda com 'my parents'.", "Certo: situação permanente → present simple; parents é plural → live.", "Errado: 'are living' sugere algo temporário, e aqui é a cidade natal deles."] },
+        { "t": "l", "q": "Julie ___ coffee every morning.", "o": ["drink", "drinks", "is drinking"], "c": 1,
+          "x": ["Errado: com Julie (she) o present simple leva -s.", "Certo: 'every morning' = hábito → present simple + -s.", "Errado: 'is drinking' fala do que acontece agora, não da rotina."] },
+        { "t": "l", "q": "We ___ TV right now. We are cooking.", "o": ["don't watch", "aren't watching", "doesn't watch"], "c": 1,
+          "x": ["Errado: 'don't watch' é hábito negativo, e 'right now' pede ação em andamento.", "Certo: right now → present continuous negativo; we → aren't + -ing.", "Errado: 'doesn't' é para he/she/it."] },
+        { "t": "l", "q": "___ you listening to music at the moment?", "o": ["Do", "Are", "Does"], "c": 1,
+          "x": ["Errado: 'Do' pediria o verbo base, e 'listening' tem -ing.", "Certo: at the moment + listening → Are you + -ing.", "Errado: 'Does' é para he/she/it e também pediria o verbo base."] },
+        { "t": "m", "q": "Which sentence is correct?", "o": ["He go to school by bus.", "He goes to school by bus.", "He is go to school by bus."], "c": 1,
+          "x": ["Errado: com he, o present simple precisa de -es (goes).", "Certo: hábito + he → goes.", "Errado: 'is go' mistura o auxiliar do continuous com o verbo base."] },
+        { "t": "c", "q": "Corrija: 'The children is playing in the garden.'", "o": ["The children are playing in the garden.", "The children playing in the garden.", "The children plays in the garden."], "c": 0,
+          "x": ["Certo: the children é plural → are + -ing.", "Errado: falta o auxiliar are.", "Errado: 'plays' é singular e não concorda com 'the children'."] },
+        { "t": "l", "q": "Water ___ at 100 degrees.", "o": ["boil", "boils", "is boiling"], "c": 1,
+          "x": ["Errado: water é singular (it), então o present simple leva -s.", "Certo: fato científico → present simple; it → boils.", "Errado: 'is boiling' fala de algo acontecendo agora, mas aqui é uma regra geral."] },
+        { "t": "m", "q": "Which sentence is correct?", "o": ["She doesn't likes tea.", "She doesn't like tea.", "She not like tea."], "c": 1,
+          "x": ["Errado: depois de doesn't o verbo fica no base, sem -s.", "Certo: doesn't + verbo base.", "Errado: a negativa do present simple usa doesn't, não 'not' sozinho."] }
+      ],
+      "drill": [
+        { "p": "The babies / sleep (agora)", "r": "The babies are sleeping now.", "x": "agora → present continuous; babies é plural → are + -ing" },
+        { "p": "Ela trabalha todo sábado.", "r": "She works every Saturday.", "x": "hábito → present simple; she leva -s" },
+        { "p": "Eles / não gostar de café", "r": "They don't like coffee.", "x": "gostar é verbo de estado → present simple; they → don't" },
+        { "p": "Você está estudando agora? (pergunta)", "r": "Are you studying now?", "x": "agora → present continuous; pergunta com Are + sujeito + -ing" },
+        { "p": "My brother / play football (todo domingo)", "r": "My brother plays football every Sunday.", "x": "hábito → present simple; brother (he) leva -s" },
+        { "p": "Eu não estou assistindo TV agora.", "r": "I'm not watching TV now.", "x": "agora → present continuous negativo: I'm not + -ing" }
+      ]
+    },
+    "past-simple": {
+      "questoes": [
+        { "t": "l", "q": "They ___ to the beach last weekend.", "o": ["go", "went", "goed"], "c": 1,
+          "x": ["Errado: 'go' está no presente.", "Certo: go é irregular; o passado é went.", "Errado: 'goed' não existe; o passado de go é went."] },
+        { "t": "l", "q": "___ she call you yesterday?", "o": ["Did", "Does", "Was"], "c": 0,
+          "x": ["Certo: pergunta no passado → Did + sujeito + verbo base.", "Errado: 'Does' é presente.", "Errado: 'Was' não forma a pergunta com o verbo call."] },
+        { "t": "l", "q": "We ___ the movie. It was boring.", "o": ["didn't like", "don't like", "didn't liked"], "c": 0,
+          "x": ["Certo: negativa no passado → didn't + verbo base.", "Errado: 'don't like' está no presente.", "Errado: depois de didn't o verbo fica no base, sem -ed."] },
+        { "t": "l", "q": "He ___ his keys this morning.", "o": ["lose", "lost", "losed"], "c": 1,
+          "x": ["Errado: 'lose' está no presente.", "Certo: lose é irregular; o passado é lost.", "Errado: 'losed' não existe."] },
+        { "t": "l", "q": "She ___ breakfast at seven yesterday.", "o": ["have", "had", "has"], "c": 1,
+          "x": ["Errado: 'have' é presente.", "Certo: o passado de have é had.", "Errado: 'has' é presente na 3ª pessoa."] },
+        { "t": "m", "q": "Choose the correct question.", "o": ["Did you went there?", "Did you go there?", "Do you went there?"], "c": 1,
+          "x": ["Errado: depois de did o verbo volta ao base (go).", "Certo: Did + sujeito + verbo base.", "Errado: 'Do' é presente, e 'went' já é passado."] },
+        { "t": "c", "q": "Corrija: 'She buyed a dress last week.'", "o": ["She bought a dress last week.", "She buy a dress last week.", "She did bought a dress last week."], "c": 0,
+          "x": ["Certo: buy é irregular; o passado é bought.", "Errado: 'buy' está no presente.", "Errado: 'did' não se usa em afirmativas simples, e bought já é passado."] },
+        { "t": "l", "q": "The film ___ at nine last night.", "o": ["start", "started", "starts"], "c": 1,
+          "x": ["Errado: 'start' está no presente.", "Certo: verbo regular + -ed.", "Errado: 'starts' é presente na 3ª pessoa."] },
+        { "t": "m", "q": "Which sentence is correct?", "o": ["I didn't saw him.", "I didn't see him.", "I not saw him."], "c": 1,
+          "x": ["Errado: depois de didn't o verbo fica no base (see).", "Certo: didn't + verbo base.", "Errado: a negativa precisa de didn't."] },
+        { "t": "l", "q": "Where ___ you go on vacation last year?", "o": ["did", "do", "were"], "c": 0,
+          "x": ["Certo: pergunta no passado → did + sujeito + verbo base.", "Errado: 'do' é presente.", "Errado: 'were' não combina com o verbo go aqui."] }
+      ],
+      "drill": [
+        { "p": "Ontem eu fui ao mercado.", "r": "I went to the market yesterday.", "x": "ontem → past simple; go é irregular: went" },
+        { "p": "She / buy a phone (semana passada)", "r": "She bought a phone last week.", "x": "semana passada → past simple; buy → bought" },
+        { "p": "Você viu o jogo? (pergunta)", "r": "Did you see the game?", "x": "passado → Did + sujeito + verbo base" },
+        { "p": "They / não gostar do filme (passado)", "r": "They didn't like the film.", "x": "negativa no passado → didn't + verbo base" },
+        { "p": "Nós jantamos às oito ontem.", "r": "We had dinner at eight yesterday.", "x": "have → had no passado" },
+        { "p": "He / study for the exam (ontem à noite)", "r": "He studied for the exam last night.", "x": "verbo regular no passado: study → studied (y vira i)" }
+      ]
+    },
+    "past-continuous-vs-simple": {
+      "questoes": [
+        { "t": "l", "q": "I ___ when you called. (sleep)", "o": ["slept", "was sleeping", "am sleeping"], "c": 1,
+          "x": ["Errado: 'slept' não mostra a ação em andamento que foi interrompida.", "Certo: ação em andamento no passado (was sleeping) interrompida por called.", "Errado: 'am sleeping' é presente."] },
+        { "t": "l", "q": "We ___ studying when the teacher came in.", "o": ["was", "were", "are"], "c": 1,
+          "x": ["Errado: 'was' é para I/he/she/it.", "Certo: com we → were + -ing.", "Errado: 'are' é presente."] },
+        { "t": "l", "q": "He ___ cooking when I arrived.", "o": ["was", "were", "did"], "c": 0,
+          "x": ["Certo: he → was + -ing.", "Errado: 'were' é para you/we/they.", "Errado: 'did' não forma o past continuous."] },
+        { "t": "l", "q": "While I ___ the dishes, my sister watched TV.", "o": ["washed", "was washing", "am washing"], "c": 1,
+          "x": ["Errado: com while, a ação longa costuma ficar no past continuous.", "Certo: while + was washing (ação em andamento).", "Errado: 'am washing' é presente."] },
+        { "t": "l", "q": "I ___ my phone while I was running.", "o": ["dropped", "was dropping", "am dropping"], "c": 0,
+          "x": ["Certo: derrubar o celular é um fato pontual → past simple.", "Errado: 'was dropping' sugere uma ação em andamento, estranha para esse fato.", "Errado: 'am dropping' é presente."] },
+        { "t": "m", "q": "Choose the correct sentence.", "o": ["They was playing football.", "They were playing football.", "They were play football."], "c": 1,
+          "x": ["Errado: com they usa-se were.", "Certo: they → were + -ing.", "Errado: falta o -ing no verbo."] },
+        { "t": "c", "q": "Corrija: 'The baby was cry when I came in.'", "o": ["The baby was crying when I came in.", "The baby were crying when I came in.", "The baby was cried when I came in."], "c": 0,
+          "x": ["Certo: was + verbo com -ing.", "Errado: baby é singular, então was.", "Errado: 'cried' forma voz passiva e muda o sentido."] },
+        { "t": "l", "q": "___ they playing when it started to rain?", "o": ["Was", "Were", "Did"], "c": 1,
+          "x": ["Errado: 'Was' é para I/he/she/it.", "Certo: they → Were + sujeito + -ing.", "Errado: 'Did' pediria o verbo base."] },
+        { "t": "l", "q": "At that moment, the children ___ in the garden.", "o": ["played", "were playing", "are playing"], "c": 1,
+          "x": ["Errado: 'played' indica ação terminada, não o que estava acontecendo naquele momento.", "Certo: 'at that moment' + children (plural) → were playing.", "Errado: 'are playing' é presente."] },
+        { "t": "m", "q": "Choose the correct negative.", "o": ["We wasn't listening.", "We weren't listening.", "We didn't listening."], "c": 1,
+          "x": ["Errado: com we usa-se were.", "Certo: weren't + -ing.", "Errado: 'didn't' não se junta ao verbo com -ing."] }
+      ],
+      "drill": [
+        { "p": "Eu estava vendo TV quando o telefone tocou.", "r": "I was watching TV when the phone rang.", "x": "ação em andamento (was watching) + ação curta (rang)" },
+        { "p": "They / have dinner (às 8h ontem)", "r": "They were having dinner at 8 p.m. yesterday.", "x": "momento exato no passado → were + -ing" },
+        { "p": "Enquanto ela estudava, ele cozinhava.", "r": "While she was studying, he was cooking.", "x": "duas ações ao mesmo tempo → was + -ing nas duas" },
+        { "p": "What / you / do (à meia-noite)?", "r": "What were you doing at midnight?", "x": "pergunta: What + were + you + -ing" },
+        { "p": "Eu perdi minhas chaves enquanto corria.", "r": "I lost my keys while I was running.", "x": "fato curto (lost) + ação longa (was running)" },
+        { "p": "We / not / study (às nove ontem)", "r": "We weren't studying at nine yesterday.", "x": "negativa: weren't + -ing" }
+      ]
+    },
+    "present-perfect": {
+      "questoes": [
+        { "t": "l", "q": "She ___ never been to Japan.", "o": ["have", "has", "did"], "c": 1,
+          "x": ["Errado: com she usa-se has.", "Certo: she → has + particípio.", "Errado: 'did' não forma o present perfect."] },
+        { "t": "l", "q": "I ___ already seen that film.", "o": ["has", "have", "did"], "c": 1,
+          "x": ["Errado: 'has' é para he/she/it.", "Certo: I → have + particípio.", "Errado: 'did' pediria o verbo base."] },
+        { "t": "l", "q": "___ you ever tried sushi?", "o": ["Did", "Have", "Do"], "c": 1,
+          "x": ["Errado: com o particípio tried, o auxiliar é have.", "Certo: Have + sujeito + ever + particípio.", "Errado: 'Do' pediria o verbo base."] },
+        { "t": "l", "q": "They haven't finished the project ___.", "o": ["yet", "already", "ever"], "c": 0,
+          "x": ["Certo: 'yet' vai no fim da negativa (ainda não).", "Errado: 'already' é para afirmativas.", "Errado: 'ever' é usado em perguntas sobre experiências."] },
+        { "t": "l", "q": "He has just ___ the room.", "o": ["leave", "left", "leaving"], "c": 1,
+          "x": ["Errado: depois de has usa-se o particípio, não o verbo base.", "Certo: o particípio de leave é left.", "Errado: 'leaving' não é particípio passado."] },
+        { "t": "m", "q": "Which sentence is correct?", "o": ["We have saw that movie.", "We have seen that movie.", "We has seen that movie."], "c": 1,
+          "x": ["Errado: 'saw' é passado, não particípio (seen).", "Certo: have + particípio (seen).", "Errado: com we usa-se have."] },
+        { "t": "c", "q": "Corrija: 'She have lived here for years.'", "o": ["She has lived here for years.", "She have live here for years.", "She is lived here for years."], "c": 0,
+          "x": ["Certo: she → has + particípio.", "Errado: com she usa-se has, e o particípio é lived.", "Errado: 'is lived' forma voz passiva."] },
+        { "t": "l", "q": "My brother ___ not called me today.", "o": ["have", "has", "is"], "c": 1,
+          "x": ["Errado: com my brother (he) usa-se has.", "Certo: he → has + not + particípio.", "Errado: 'is' não forma o present perfect."] },
+        { "t": "l", "q": "I haven't eaten breakfast ___. I'm hungry.", "o": ["yet", "already", "just"], "c": 0,
+          "x": ["Certo: 'yet' = ainda não, no fim da negativa.", "Errado: 'already' é para afirmativas.", "Errado: 'just' = acabou de, e não combina com 'não comi'."] },
+        { "t": "m", "q": "Which question is correct?", "o": ["Have you finished yet?", "Did you finished yet?", "Has you finished yet?"], "c": 0,
+          "x": ["Certo: Have + you + particípio + yet.", "Errado: depois de did o verbo fica no base.", "Errado: com you usa-se have."] }
+      ],
+      "drill": [
+        { "p": "Eu nunca fui ao Canadá.", "r": "I have never been to Canada.", "x": "experiência de vida → present perfect; never" },
+        { "p": "She / finish her homework (já)", "r": "She has already finished her homework.", "x": "already + present perfect; she → has" },
+        { "p": "Você já comeu sushi? (pergunta)", "r": "Have you ever eaten sushi?", "x": "experiência → Have + you + ever + particípio (eaten)" },
+        { "p": "We / not / see the film (ainda)", "r": "We haven't seen the film yet.", "x": "negativa com yet; particípio de see: seen" },
+        { "p": "They / just / arrive", "r": "They have just arrived.", "x": "just = acabou de; have + particípio" },
+        { "p": "Ele acabou de sair.", "r": "He has just left.", "x": "he → has; particípio de leave: left" }
+      ]
+    },
+    "present-perfect-vs-past-simple": {
+      "questoes": [
+        { "t": "l", "q": "I ___ Rome in 2019.", "o": ["have visited", "visited", "has visited"], "c": 1,
+          "x": ["Errado: 'in 2019' é momento definido e pede past simple.", "Certo: past simple com ano definido.", "Errado: 'has' não combina com I, e o momento é definido."] },
+        { "t": "l", "q": "She ___ here since 2015.", "o": ["lived", "has lived", "is living"], "c": 1,
+          "x": ["Errado: 'lived' sugere que ela não mora mais aqui.", "Certo: since + present perfect = ainda mora aqui.", "Errado: 'is living' não combina com since."] },
+        { "t": "l", "q": "When ___ you arrive?", "o": ["have", "did", "do"], "c": 1,
+          "x": ["Errado: when pergunta por um momento definido, então past simple.", "Certo: When + did + sujeito + verbo base.", "Errado: 'do' é presente."] },
+        { "t": "l", "q": "We ___ married for ten years. We still love each other.", "o": ["were", "have been", "did be"], "c": 1,
+          "x": ["Errado: 'were' sugere que já acabou.", "Certo: situação que continua → have been + for.", "Errado: 'did be' não existe."] },
+        { "t": "l", "q": "He ___ his phone yesterday.", "o": ["has lost", "lost", "loses"], "c": 1,
+          "x": ["Errado: 'yesterday' é momento definido e pede past simple.", "Certo: past simple com 'yesterday'.", "Errado: 'loses' é presente."] },
+        { "t": "m", "q": "Choose the correct sentence.", "o": ["I have been to Italy last year.", "I went to Italy last year.", "I have went to Italy last year."], "c": 1,
+          "x": ["Errado: 'last year' é momento fechado.", "Certo: past simple com last year.", "Errado: 'went' é passado, não particípio (gone/been)."] },
+        { "t": "c", "q": "Corrija: 'How long you have known her?'", "o": ["How long have you known her?", "How long has you known her?", "How long are you known her?"], "c": 0,
+          "x": ["Certo: pergunta → How long + have + you + particípio.", "Errado: com you usa-se have, não has.", "Errado: 'are known' forma voz passiva."] },
+        { "t": "l", "q": "I ___ him two hours ago.", "o": ["have seen", "saw", "have see"], "c": 1,
+          "x": ["Errado: 'two hours ago' é momento definido e pede past simple.", "Certo: past simple com 'ago'.", "Errado: 'see' não é o particípio (seen)."] },
+        { "t": "l", "q": "They ___ in London since June.", "o": ["live", "have lived", "lived"], "c": 1,
+          "x": ["Errado: 'live' é presente e não combina com since.", "Certo: since + present perfect.", "Errado: 'lived' sugere que já acabou."] },
+        { "t": "m", "q": "Choose the correct sentence.", "o": ["She has finished the exam yesterday.", "She finished the exam yesterday.", "She has finish the exam yesterday."], "c": 1,
+          "x": ["Errado: 'yesterday' não combina com o present perfect.", "Certo: past simple com yesterday.", "Errado: 'finish' não é o particípio, e o tempo continua errado."] }
+      ],
+      "drill": [
+        { "p": "Eu perdi minhas chaves ontem.", "r": "I lost my keys yesterday.", "x": "ontem → past simple" },
+        { "p": "Ela mora em Londres há três anos. (ainda mora)", "r": "She has lived in London for three years.", "x": "ainda mora → present perfect + for" },
+        { "p": "Quando você começou a estudar inglês?", "r": "When did you start learning English?", "x": "when → past simple: When + did + verbo base" },
+        { "p": "Há quanto tempo você a conhece?", "r": "How long have you known her?", "x": "How long + have + particípio" },
+        { "p": "I / visit Rome (em 2019)", "r": "I visited Rome in 2019.", "x": "ano definido → past simple" },
+        { "p": "She / live here (desde 2015)", "r": "She has lived here since 2015.", "x": "since + present perfect" }
+      ]
+    },
+    "futuro": {
+      "questoes": [
+        { "t": "l", "q": "Look at the sky! It ___ rain.", "o": ["will", "is going to", "rains"], "c": 1,
+          "x": ["Errado: 'will' serve para previsão sem evidência; aqui há evidência (o céu).", "Certo: previsão com evidência → is going to.", "Errado: 'rains' é present simple."] },
+        { "t": "l", "q": "We ___ dinner with friends tonight. It's all arranged.", "o": ["have", "are having", "will having"], "c": 1,
+          "x": ["Errado: 'have' é presente e não marca o combinado.", "Certo: compromisso combinado → present continuous.", "Errado: depois de will usa-se o verbo base, não -ing."] },
+        { "t": "l", "q": "I think she ___ pass the exam.", "o": ["is going", "will", "goes"], "c": 1,
+          "x": ["Errado: 'is going' sem 'to' está incompleto.", "Certo: 'I think' + will = previsão pessoal.", "Errado: 'goes' é present simple."] },
+        { "t": "l", "q": "Oh no, I forgot the milk! I ___ go to the shop.", "o": ["am going to", "will", "going"], "c": 1,
+          "x": ["Errado: 'am going to' sugere plano já decidido antes.", "Certo: decisão na hora → will.", "Errado: falta o auxiliar 'am' e o 'to'."] },
+        { "t": "l", "q": "They ___ travel to Spain next month. They bought the tickets.", "o": ["will", "are going to", "travel"], "c": 1,
+          "x": ["Errado: 'will' é mais natural para decisões na hora.", "Certo: plano já decidido → are going to.", "Errado: 'travel' sozinho não marca futuro."] },
+        { "t": "m", "q": "Choose the correct sentence.", "o": ["She won't to come.", "She won't come.", "She not will come."], "c": 1,
+          "x": ["Errado: depois de will/won't não se usa 'to'.", "Certo: won't + verbo base.", "Errado: a negativa de will é won't."] },
+        { "t": "c", "q": "Corrija: 'He is going to plays football tomorrow.'", "o": ["He is going to play football tomorrow.", "He is going to playing football tomorrow.", "He going to play football tomorrow."], "c": 0,
+          "x": ["Certo: is going to + verbo base.", "Errado: depois de going to o verbo fica no base.", "Errado: falta o auxiliar is."] },
+        { "t": "l", "q": "___ you going to buy that bike?", "o": ["Do", "Are", "Will"], "c": 1,
+          "x": ["Errado: 'Do' não forma o futuro com going to.", "Certo: Are + you + going to + verbo base.", "Errado: 'Will' não se combina com going to."] },
+        { "t": "l", "q": "I ___ my teacher at 5 p.m. tomorrow. We arranged it.", "o": ["meet", "am meeting", "will meeting"], "c": 1,
+          "x": ["Errado: 'meet' é present simple.", "Certo: compromisso combinado → present continuous.", "Errado: depois de will usa-se o verbo base."] },
+        { "t": "m", "q": "Choose the correct sentence.", "o": ["I will helping you.", "I will help you.", "I will to help you."], "c": 1,
+          "x": ["Errado: depois de will usa-se o verbo base, sem -ing.", "Certo: will + verbo base.", "Errado: depois de will não se usa to."] }
+      ],
+      "drill": [
+        { "p": "Olhe as nuvens. Vai chover.", "r": "Look at the clouds. It's going to rain.", "x": "previsão com evidência → going to" },
+        { "p": "Esqueci minha carteira! Eu volto para pegar.", "r": "I forgot my wallet! I'll go back and get it.", "x": "decisão na hora → will" },
+        { "p": "We / have dinner with friends (hoje à noite, combinado)", "r": "We're having dinner with friends tonight.", "x": "combinado → present continuous" },
+        { "p": "Ela vai estudar no exterior no ano que vem. (plano)", "r": "She's going to study abroad next year.", "x": "plano decidido → going to" },
+        { "p": "Não se preocupe. Eu te ajudo. (promessa)", "r": "Don't worry. I'll help you.", "x": "promessa ou oferta → will" },
+        { "p": "They / not / be late", "r": "They won't be late.", "x": "negativa de will: won't + verbo base" }
+      ]
+    },
+    "comparativos-superlativos": {
+      "questoes": [
+        { "t": "l", "q": "She is ___ than her brother.", "o": ["taller", "more tall", "tallest"], "c": 0,
+          "x": ["Certo: adjetivo curto + -er + than.", "Errado: adjetivos curtos não usam more.", "Errado: 'tallest' é superlativo."] },
+        { "t": "l", "q": "This is the ___ movie I've ever seen.", "o": ["more funny", "funniest", "funnier"], "c": 1,
+          "x": ["Errado: com 'the' e 'ever' o certo é o superlativo, não 'more'.", "Certo: the + adjetivo + -est (funny → funniest).", "Errado: 'funnier' é comparativo."] },
+        { "t": "l", "q": "Today is ___ than yesterday. (cold)", "o": ["more cold", "colder", "coldest"], "c": 1,
+          "x": ["Errado: cold é curto, então usa -er.", "Certo: cold + -er + than.", "Errado: 'coldest' é superlativo."] },
+        { "t": "l", "q": "He is as ___ as his father.", "o": ["taller", "tall", "tallest"], "c": 1,
+          "x": ["Errado: em as ... as o adjetivo fica na forma básica.", "Certo: as + adjetivo básico + as.", "Errado: superlativo não entra em as ... as."] },
+        { "t": "l", "q": "My phone is ___ expensive than yours.", "o": ["more", "most", "much"], "c": 0,
+          "x": ["Certo: adjetivo longo → more + adjetivo + than.", "Errado: 'most' é para o superlativo.", "Errado: 'much expensive' não forma o comparativo."] },
+        { "t": "m", "q": "Which sentence is correct?", "o": ["She is more smart than me.", "She is smarter than me.", "She is smartest than me."], "c": 1,
+          "x": ["Errado: smart é curto e usa -er.", "Certo: smart + -er + than.", "Errado: 'smartest' é superlativo, e com than é comparativo."] },
+        { "t": "c", "q": "Corrija: 'It's the most big city in the country.'", "o": ["It's the biggest city in the country.", "It's the bigger city in the country.", "It's most biggest city in the country."], "c": 0,
+          "x": ["Certo: big é curto; o superlativo é the biggest.", "Errado: 'bigger' é comparativo.", "Errado: não se juntam most e -est."] },
+        { "t": "l", "q": "This exercise is the ___ of all. (easy)", "o": ["easiest", "most easy", "easier"], "c": 0,
+          "x": ["Certo: easy → the easiest (y vira i + est).", "Errado: easy é curto e usa -est.", "Errado: 'easier' é comparativo."] },
+        { "t": "l", "q": "Of the three, Mia is the ___ student.", "o": ["best", "better", "goodest"], "c": 0,
+          "x": ["Certo: good → the best (irregular).", "Errado: 'better' é comparativo.", "Errado: 'goodest' não existe."] },
+        { "t": "m", "q": "Choose the correct sentence.", "o": ["I am more tall than you.", "I am taller than you.", "I am tallest than you."], "c": 1,
+          "x": ["Errado: tall é curto e usa -er.", "Certo: tall + -er + than.", "Errado: 'tallest' é superlativo."] }
+      ],
+      "drill": [
+        { "p": "Meu irmão é mais alto que eu.", "r": "My brother is taller than me.", "x": "adjetivo curto + -er + than" },
+        { "p": "Este é o livro mais interessante que já li.", "r": "This is the most interesting book I've ever read.", "x": "adjetivo longo → the most + adjetivo" },
+        { "p": "Hoje está mais quente que ontem.", "r": "Today is hotter than yesterday.", "x": "hot dobra o t: hotter" },
+        { "p": "She / as tall as / her sister", "r": "She is as tall as her sister.", "x": "as + adjetivo básico + as" },
+        { "p": "Este exercício é mais difícil que o anterior.", "r": "This exercise is more difficult than the last one.", "x": "adjetivo longo → more + adjetivo + than" },
+        { "p": "He / run / fast / than me", "r": "He runs faster than me.", "x": "fast é curto: faster; he leva -s" }
+      ]
+    },
+    "modais-obrigacao-conselho": {
+      "questoes": [
+        { "t": "l", "q": "You ___ wear a helmet. It's the law.", "o": ["should", "must", "might"], "c": 1,
+          "x": ["Errado: 'should' é só conselho; aqui é obrigação legal.", "Certo: must expressa obrigação forte.", "Errado: 'might' expressa possibilidade."] },
+        { "t": "l", "q": "He ___ to work today. It's a holiday.", "o": ["doesn't have", "don't have", "mustn't"], "c": 0,
+          "x": ["Certo: he → doesn't have to = não precisa.", "Errado: com he usa-se doesn't.", "Errado: mustn't significa 'é proibido' e não é seguido de to."] },
+        { "t": "l", "q": "You look tired. You ___ rest.", "o": ["must to", "should", "have"], "c": 1,
+          "x": ["Errado: must não é seguido de to.", "Certo: should dá conselho.", "Errado: 'have' sozinho não forma obrigação (precisa de to)."] },
+        { "t": "l", "q": "___ I have to bring my ID?", "o": ["Do", "Does", "Must to"], "c": 0,
+          "x": ["Certo: I → Do + sujeito + have to.", "Errado: 'Does' é para he/she/it.", "Errado: 'Must to' não existe."] },
+        { "t": "l", "q": "Students ___ use phones during the exam.", "o": ["mustn't", "don't have to", "doesn't have to"], "c": 0,
+          "x": ["Certo: mustn't = é proibido.", "Errado: 'don't have to' = não é necessário, que é outra coisa.", "Errado: com students usa-se don't, e o sentido também não serve."] },
+        { "t": "m", "q": "Choose the correct sentence.", "o": ["She must to study.", "She must study.", "She musts study."], "c": 1,
+          "x": ["Errado: must não é seguido de to.", "Certo: must + verbo base.", "Errado: must não muda na 3ª pessoa."] },
+        { "t": "c", "q": "Corrija: 'He don't have to wake up early.'", "o": ["He doesn't have to wake up early.", "He don't has to wake up early.", "He doesn't has to wake up early."], "c": 0,
+          "x": ["Certo: he → doesn't + have to.", "Errado: com he usa-se doesn't, e o verbo fica have.", "Errado: depois de doesn't o verbo fica no base (have)."] },
+        { "t": "l", "q": "I think you ___ talk to her.", "o": ["should", "must to", "have"], "c": 0,
+          "x": ["Certo: 'I think you should' dá conselho.", "Errado: must não é seguido de to.", "Errado: 'have' sozinho não forma conselho."] },
+        { "t": "l", "q": "We ___ hurry. We have plenty of time.", "o": ["mustn't", "don't have to", "shouldn't to"], "c": 1,
+          "x": ["Errado: 'mustn't' = proibido, e não combina com 'temos tempo'.", "Certo: don't have to = não é necessário.", "Errado: 'shouldn't' não é seguido de to."] },
+        { "t": "m", "q": "Choose the correct question.", "o": ["Does she has to go?", "Does she have to go?", "Do she have to go?"], "c": 1,
+          "x": ["Errado: depois de does o verbo fica no base (have).", "Certo: Does + she + have to + verbo base.", "Errado: com she usa-se does."] }
+      ],
+      "drill": [
+        { "p": "Você deve usar o cinto de segurança. (lei)", "r": "You must wear a seat belt.", "x": "obrigação forte → must" },
+        { "p": "Você deveria dormir cedo. (conselho)", "r": "You should go to bed early.", "x": "conselho → should" },
+        { "p": "Você não precisa vir.", "r": "You don't have to come.", "x": "não é necessário → don't have to" },
+        { "p": "Você não pode fumar aqui. (proibido)", "r": "You mustn't smoke here.", "x": "proibição → mustn't" },
+        { "p": "I / have to / get up early (amanhã)", "r": "I have to get up early tomorrow.", "x": "obrigação externa → have to" },
+        { "p": "Eu preciso trazer meu passaporte? (pergunta)", "r": "Do I have to bring my passport?", "x": "pergunta: Do + I + have to + verbo base" }
+      ]
+    }
+  }
+}

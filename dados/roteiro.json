@@ -12,8 +12,18 @@
     "vocabulario": ["vocab-1.json", "vocab-2.json", "vocab-3.json", "vocab-4.json", "vocab-5.json", "vocab-6.json", "vocab-7.json", "vocab-8.json"],
     "gramatica": ["gramatica-01.json", "gramatica-02.json", "gramatica-03.json", "gramatica-04.json", "gramatica-05.json", "gramatica-06.json", "gramatica-07.json", "gramatica-08.json", "gramatica-09.json", "gramatica-10.json", "gramatica-11.json", "gramatica-12.json", "gramatica-13.json", "gramatica-14.json", "gramatica-15.json", "gramatica-16.json"],
     "cartoes": "cartoes.json",
+    "revisao": "revisao.json",
     "leitura": "leitura.json",
     "materiais": "materiais.json"
+  },
+  "revisaoGramatica": {
+    "nome": "Revisão de gramática",
+    "min": 10,
+    "dias": [2, 6],
+    "aPartirDe": "2026-12-06",
+    "questoes": { "atual": 3, "anteriores": 3, "primeiraSemana": 5 },
+    "drill": 6,
+    "segundos": 5
   },
   "blocosFixos": {
     "leitura": { "nome": "Leitura", "min": 15, "faixa": "15" },

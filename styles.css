@@ -455,6 +455,14 @@ h1, h2, h3, p { margin: 0; }
 .nrowb i { color: var(--ink-3); }
 #nchips .chip { cursor: default; }
 
+/* drill de fala */
+.dprompt { margin: 14px 0 22px; font: 400 clamp(30px, 4vw, 48px)/1.15 var(--serif); letter-spacing: -.01em; max-width: 24ch; }
+.dtimer { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.dbar { flex: 1; max-width: 420px; height: 10px; border-radius: 999px; background: var(--sunk); overflow: hidden; }
+.dbar i { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
+#dseg { font-size: 22px; font-weight: 500; min-width: 1.4em; }
+.dans { margin: 4px 0 8px; font: 400 clamp(26px, 3.4vw, 38px)/1.2 var(--serif); color: var(--ok); }
+
 /* estrela nas palavras estudadas, "Todos juntos" e filtro do vocabulário */
 .dict .stw { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 18px; align-self: center; margin-right: -2px; }
 .ic.star { fill: var(--hl); stroke: var(--hl-edge); stroke-width: 1.6; }

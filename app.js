@@ -8,7 +8,7 @@ const CL = { n: 'substantivo', v: 'verbo', adj: 'adjetivo', adv: 'advérbio', pr
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 
 /* ---------- armazenamento ---------- */
-const K = { anot: 'roteiro-c1-anotacoes', blocos: 'roteiro-c1-blocos', notas: 'roteiro-c1-notas', erros: 'roteiro-c1-erros', gram: 'roteiro-c1-gramatica', fim: 'roteiro-c1-fim', ui: 'roteiro-c1-ui', tema: 'roteiro-ingles-tema', versao: 'roteiro-c1-versao' };
+const K = { revs: 'roteiro-c1-revisoes', errosRev: 'roteiro-c1-erros-revisao', anot: 'roteiro-c1-anotacoes', blocos: 'roteiro-c1-blocos', notas: 'roteiro-c1-notas', erros: 'roteiro-c1-erros', gram: 'roteiro-c1-gramatica', fim: 'roteiro-c1-fim', ui: 'roteiro-c1-ui', tema: 'roteiro-ingles-tema', versao: 'roteiro-c1-versao' };
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* sem armazenamento: segue sem salvar */ } }
@@ -20,10 +20,12 @@ let erros = load(K.erros);     // "slug:indice": true
 let gram = load(K.gram);       // semana: indice do tópico
 let fimC = load(K.fim);        // fim do ciclo
 let anot = load(K.anot);       // suas anotações: id -> {id, w, d, b, tipo, titulo, texto, videos[], criado, atualizado}
+let revs = load(K.revs);       // revisão de gramática: "semana-dia" -> {quiz:{ok,n,t}, drill:{ok,n,t}}
+let errosRev = load(K.errosRev); // erros da revisão: "rev:slug:i" e "drill:slug:i"
 if (!fimC.check) fimC.check = {};
 if (!fimC.auto) fimC.auto = {};
 const sv = (k, o) => store.set(k, JSON.stringify(o));
-const saveAll = () => { sv(K.blocos, blocos); sv(K.notas, notas); sv(K.erros, erros); sv(K.gram, gram); sv(K.fim, fimC); };
+const saveAll = () => { sv(K.blocos, blocos); sv(K.notas, notas); sv(K.erros, erros); sv(K.gram, gram); sv(K.fim, fimC); sv(K.revs, revs); sv(K.errosRev, errosRev); };
 
 /* Volta da versão que tinha o aquecimento (semana 0): a Semana 1 volta a ser a semana 0 e o aquecimento sai. */
 let desfez = false;
@@ -46,15 +48,16 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const plural = (n, s, p) => n + ' ' + (n === 1 ? s : p);
 
 /* ---------- dados (carregados de dados/*.json) ---------- */
-let R, V, G, L, M, C, INI, FIM;
+let R, V, G, L, M, C, REV, REV_INI, INI, FIM;
 async function carregar() {
   const get = u => fetch('dados/' + u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(u + ' (' + r.status + ')'); return r.json(); });
   R = await get('roteiro.json');
-  const [voc, gr, le, ma, ca] = await Promise.all([
+  const [voc, gr, le, ma, ca, rv] = await Promise.all([
     Promise.all(R.arquivos.vocabulario.map(get)), Promise.all(R.arquivos.gramatica.map(get)),
-    get(R.arquivos.leitura), get(R.arquivos.materiais), get(R.arquivos.cartoes)
+    get(R.arquivos.leitura), get(R.arquivos.materiais), get(R.arquivos.cartoes), get(R.arquivos.revisao)
   ]);
-  V = voc; G = gr; L = le; M = ma.semanas; C = ca;
+  V = voc; G = gr; L = le; M = ma.semanas; C = ca; REV = rv;
+  const ri = R.revisaoGramatica.aPartirDe.split('-').map(Number); REV_INI = new Date(ri[0], ri[1] - 1, ri[2]);
   const [y, m, d] = R.inicio.split('-').map(Number); INI = new Date(y, m - 1, d);
   const f = R.fim.split('-').map(Number); FIM = new Date(f[0], f[1] - 1, f[2]);
 }
@@ -71,12 +74,15 @@ const idxHoje = () => diasEntre(INI, hojeD());
 /* ---------- progresso ---------- */
 const bk = (w, d, b) => w + '-' + d + '-' + b;
 const isB = (w, d, b) => !!blocos[bk(w, d, b)];
-const nB = (w, d) => [0, 1, 2].filter(b => isB(w, d, b)).length;
-const completo = (w, d) => nB(w, d) === 3;
+/* quarta e domingo ganham um 4º bloco (revisão de gramática), só a partir da data configurada em roteiro.json */
+const temRevisao = (w, d) => R.revisaoGramatica.dias.includes(d) && dataDia(w, d) >= REV_INI;
+const NB = (w, d) => (temRevisao(w, d) ? 4 : 3);
+const nB = (w, d) => { let n = 0; for (let b = 0; b < NB(w, d); b++) if (isB(w, d, b)) n++; return n; };
+const completo = (w, d) => nB(w, d) === NB(w, d);
 const completoIdx = i => completo(Math.floor(i / N_DIA), i % N_DIA);
 const pendente = (w, d) => idxDia(w, d) < idxHoje() && !completo(w, d);
 const wDone = w => R.dias.filter((_, d) => completo(w, d)).length;
-const estMin = (w, d) => R.blocosFixos.leitura.min + R.blocosFixos.palavras.min + R.dias[d].bloco.min;
+const estMin = (w, d) => R.blocosFixos.leitura.min + R.blocosFixos.palavras.min + R.dias[d].bloco.min + (temRevisao(w, d) ? R.revisaoGramatica.min : 0);
 function firstUndone(w) { const d = R.dias.findIndex((_, d) => !completo(w, d)); return d < 0 ? 0 : d; }
 function nextUp() { for (let w = 0; w < N_SEM; w++) for (let d = 0; d < N_DIA; d++) if (!completo(w, d)) return { w, d }; return null; }
 function sequencia() {
@@ -165,13 +171,21 @@ const pronuncia = en => (C.ipa && C.ipa[en] ? ' /' + C.ipa[en] + '/' : '');
 function cartaVocab(w, x) {
   return { frente: fraseComPt(x), verso: x.en + pronuncia(x.en) + ' (' + (CL[x.cl] || x.cl) + ')', exemplo: x.ex, tag: (x.conn ? 'ingles-conectivo-sem' : 'ingles-vocab-sem') + semNum(w) };
 }
-function cartaGram(t, i) {
-  const q = G[t].questoes[i], certa = q.o[q.c], regra = q.x[q.c].replace(/^Certo:\s*/, '');
-  if (q.t === 'l') { const cheia = q.q.replace('___', certa); return { frente: q.q, verso: certa + ' — ' + regra, exemplo: cheia, tag: 'ingles-gramatica-' + G[t].slug }; }
-  if (q.t === 'c') return { frente: q.q, verso: certa + ' — ' + regra, exemplo: certa, tag: 'ingles-gramatica-' + G[t].slug };
-  return { frente: q.q, verso: certa + ' — ' + regra, exemplo: certa, tag: 'ingles-gramatica-' + G[t].slug };
+function cartaDeQ(q, tag) {
+  const certa = q.o[q.c], regra = q.x[q.c].replace(/^Certo:\s*/, '');
+  return { frente: q.q, verso: certa + ' — ' + regra, exemplo: q.t === 'l' ? q.q.replace('___', certa) : certa, tag };
 }
-const cartasErros = (ts) => ts.flatMap(t => G[t].questoes.map((_, i) => i).filter(i => erros[gid(t, i)]).map(i => cartaGram(t, i)));
+const cartaGram = (t, i) => cartaDeQ(G[t].questoes[i], 'ingles-gramatica-' + G[t].slug);
+/* erros da revisão (quarta e domingo): questões do banco novo e frases do drill, no estilo "frase [assunto]" */
+function cartasRevErros(t) {
+  const r = REV.topicos[G[t].slug]; if (!r) return [];
+  const tag = 'ingles-gramatica-' + G[t].slug, ti = G[t].titulo;
+  return [
+    ...r.questoes.map((q, i) => ({ q, i })).filter(({ i }) => errosRev['rev:' + G[t].slug + ':' + i]).map(({ q }) => cartaDeQ(q, tag)),
+    ...r.drill.map((x, i) => ({ x, i })).filter(({ i }) => errosRev['drill:' + G[t].slug + ':' + i]).map(({ x }) => ({ frente: x.p + ' [' + ti + ']', verso: x.r + ' — ' + x.x, exemplo: x.r, tag }))
+  ];
+}
+const cartasErros = (ts) => ts.flatMap(t => [...G[t].questoes.map((_, i) => i).filter(i => erros[gid(t, i)]).map(i => cartaGram(t, i)), ...cartasRevErros(t)]);
 function cartas(escopo, w, d) {
   if (escopo === 'dia') return itensDia(w, d).map(x => cartaVocab(w, x));
   if (escopo === 'semana') return [...itensSemana(w).map(x => cartaVocab(w, x)), ...cartasErros([topicoDaSemana(w)])];
@@ -245,7 +259,7 @@ let soFaltam = !!ui.soFaltam;                           // vocabulário da seman
 let cw = Number.isInteger(ui.cw) && ui.cw >= 0 && ui.cw < N_SEM ? ui.cw : null;
 let cd = Number.isInteger(ui.cd) && ui.cd >= 0 && ui.cd < N_DIA ? ui.cd : null;
 let Q = null;
-const saveUI = () => sv(K.ui, { view: view === 'quiz' ? 'w' : view, cw, cd, nid, soFaltam });
+const saveUI = () => sv(K.ui, { view: view === 'quiz' || view === 'drill' ? 'w' : view, cw, cd, nid, soFaltam });
 
 /* ---------- peças de HTML ---------- */
 const link = (url, txt) => `<a class="lk" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(txt)}${ic('ext', '', 14)}</a>`;
@@ -274,6 +288,7 @@ document.addEventListener('toggle', e => {
 
 /* ---------- blocos de cada dia ---------- */
 function bloco(w, d, b) {
+  if (b === 3) return blocoRevisao(w, d);
   const S = R.semanas[w], dia = R.dias[d];
   if (b === 0) {
     const [fk, tit, busca] = L.semanas[w][d], f = L.fontes[fk];
@@ -367,17 +382,17 @@ function renderWeek(anim) {
       <div class="head-meta"><span><b>${c}</b>/${N_DIA} dias feitos</span><span>${esc(S.tema)}</span></div></header>
     <div class="strip" role="group" aria-label="Dias da semana">${R.dias.map((dia, d) => {
       const n = nB(cw, d), pend = pendente(cw, d), eh = idxDia(cw, d) === hj;
-      return `<button class="d ${completo(cw, d) ? 'done' : ''} ${pend ? 'pend' : ''} ${eh ? 'hoje' : ''}" data-act="day" data-a="${d}" aria-pressed="${cd === d}" aria-label="${dia.nome}, ${dm(dataDia(cw, d))}, ${dia.bloco.nome}, ${n} de 3 blocos${pend ? ', pendente' : ''}${eh ? ', hoje' : ''}">
+      return `<button class="d ${completo(cw, d) ? 'done' : ''} ${pend ? 'pend' : ''} ${eh ? 'hoje' : ''}" data-act="day" data-a="${d}" aria-pressed="${cd === d}" aria-label="${dia.nome}, ${dm(dataDia(cw, d))}, ${dia.bloco.nome}, ${n} de ${NB(cw, d)} blocos${pend ? ', pendente' : ''}${eh ? ', hoje' : ''}">
         <b>${dia.abv}</b><span class="f">${esc(dia.bloco.nome)}</span>
-        <span class="dots">${[0, 1, 2].map(b => `<i class="${isB(cw, d, b) ? 'on' : ''}"></i>`).join('')}<span class="m">${pend ? 'pendente' : dm(dataDia(cw, d))}</span></span></button>`;
+        <span class="dots">${Array.from({ length: NB(cw, d) }, (_, b) => `<i class="${isB(cw, d, b) ? 'on' : ''}"></i>`).join('')}<span class="m">${pend ? 'pendente' : dm(dataDia(cw, d))}</span></span></button>`;
     }).join('')}</div>`;
 
   const dia = R.dias[cd], ok = completo(cw, cd), last = cw === N_SEM - 1 && cd === N_DIA - 1;
   h += `<div class="cols"><section class="card" id="detail" aria-label="Plano do dia">
       <div class="dayhead"><div><div class="eyebrow">${dia.nome} · ${dm(dataDia(cw, cd))} · ~${estMin(cw, cd)} min (estimativa)</div><h2>${esc(dia.bloco.nome)}</h2></div>
-      <span class="progress-pill">${nB(cw, cd)}/3</span></div>
+      <span class="progress-pill">${nB(cw, cd)}/${NB(cw, cd)}</span></div>
       ${pendente(cw, cd) ? '<p class="pendnote">Este dia ficou pendente. Você pode concluir quando quiser, sem bloquear os próximos.</p>' : ''}
-      ${[0, 1, 2].map(b => taskHtml(cw, cd, b)).join('')}
+      ${Array.from({ length: NB(cw, cd) }, (_, b) => taskHtml(cw, cd, b)).join('')}
       <div class="actions"><button class="btn ${ok ? 'ghost' : 'primary'}" data-act="toggle">${ic('check', '', 16)}${ok ? 'Concluído · desmarcar' : 'Marcar dia como concluído'}</button>
       ${last ? '' : `<button class="btn ghost" data-act="next">Próximo dia ${ic('right', '', 16)}</button>`}</div>
     </section>
@@ -420,14 +435,58 @@ function vocab(q) {
 }
 
 /* ---------- quiz ---------- */
+/* mini-revisão de quarta e domingo: mistura o tópico da semana com os anteriores (questões do banco novo, ou do quiz normal nos tópicos sem banco) */
+const slugT = t => G[t].slug;
+const poolDe = t => { const r = REV.topicos[slugT(t)]; return r ? r.questoes.map((_, i) => ({ src: 'rev', t, i })) : G[t].questoes.map((_, i) => ({ src: 'g', t, i })); };
+const getQ = it => (it.src === 'rev' ? REV.topicos[slugT(it.t)].questoes[it.i] : G[it.t].questoes[it.i]);
+function seededShuffle(a, seed) {
+  a = a.slice(); let s = seed * 9301 + 49297;
+  const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function montarMini(w, d) {
+  const cfg = R.revisaoGramatica, t = topicoDaSemana(w), par = d === 2 ? 0 : 1;   // quarta usa as questões de índice par, domingo as ímpares
+  const metade = arr => arr.filter((_, i) => i % 2 === par);
+  const nAt = t === 0 ? cfg.questoes.primeiraSemana : cfg.questoes.atual;
+  const itens = metade(poolDe(t)).slice(0, nAt);
+  if (t > 0) {
+    const listas = []; for (let k = t - 1; k >= 0; k--) listas.push(metade(poolDe(k)));
+    const alvo = nAt + cfg.questoes.anteriores;
+    for (let r = 0; itens.length < alvo && r < 5; r++) for (const l of listas) if (l[r] && itens.length < alvo) itens.push(l[r]);
+  }
+  return seededShuffle(itens, w * 7 + d);
+}
+const drillDe = k => { const r = REV.topicos[slugT(k)]; return r ? r.drill.map((_, i) => ({ t: k, i })) : []; };
+function montarDrill(w, d) {
+  const cfg = R.revisaoGramatica, t = topicoDaSemana(w), par = d === 2 ? 0 : 1, off = par * 3;
+  const atual = drillDe(t);
+  const itens = t === 0 ? atual.slice(0, cfg.drill) : Array.from({ length: Math.min(3, atual.length) }, (_, j) => atual[(off + j) % atual.length]);
+  if (t > 0) {
+    const listas = []; for (let k = t - 1; k >= 0; k--) listas.push(drillDe(k));
+    for (let r = 0; itens.length < cfg.drill && r < 6; r++) for (const l of listas) if (l.length && itens.length < cfg.drill) { const c = l[(off + r) % l.length]; if (!itens.some(z => z.t === c.t && z.i === c.i)) itens.push(c); }
+  }
+  return seededShuffle(itens, w * 7 + d + 3);
+}
+function blocoRevisao(w, d) {
+  const cfg = R.revisaoGramatica, qs = montarMini(w, d), dr = montarDrill(w, d), r = revs[w + '-' + d] || {}, t = topicoDaSemana(w);
+  const ult = x => (x ? `<span class="muted">Última nota: ${x.ok}/${x.n}</span>` : '');
+  return { titulo: cfg.nome, faixa: String(cfg.min), html:
+    `<p class="bdesc">Mini-revisão de ${qs.length} questões que mistura o tópico da semana (<b>${esc(G[t].titulo)}</b>)${t > 0 ? ' com tópicos anteriores' : ''}. O foco é concordância e escolha de estrutura (is/are, do/does, was/were, present simple × continuous). Ao responder, você vê por que cada alternativa está certa ou errada.</p>
+     <div class="links"><button class="btn primary sm" data-act="quiz" data-a="mini">Fazer a mini-revisão (${qs.length})</button>${ult(r.quiz)}</div>
+     ${dr.length ? `<p class="bdesc">Depois, o <b>drill de fala</b>: o app mostra uma frase em português (ou sujeito + verbo) e você fala a frase em inglês, em voz alta, em até ${cfg.segundos} segundos. Aí ele revela a resposta e você marca se acertou.</p>
+     <div class="links"><button class="btn ghost sm" data-act="drill">Drill de fala (${dr.length} frases · ${cfg.segundos} s)</button>${ult(r.drill)}</div>` : ''}` };
+}
+
 function montarQuiz(modo) {
-  const t = topicoDaSemana(cw), todos = G[t].questoes.map((_, i) => ({ t, i }));
+  const t = topicoDaSemana(cw), todos = G[t].questoes.map((_, i) => ({ src: 'g', t, i }));
   let itens;
-  if (modo === 'aula') itens = todos;
+  if (modo === 'mini') itens = montarMini(cw, cd);
+  else if (modo === 'aula') itens = todos;
   else if (modo === 'erradas') itens = shuffle(todos.filter(x => erros[gid(x.t, x.i)]));
   else {
     const mis = [];
-    for (let k = t; k >= 0 && mis.length < 10; k--) G[k].questoes.forEach((_, i) => { if (erros[gid(k, i)] && mis.length < 10) mis.push({ t: k, i }); });
+    for (let k = t; k >= 0 && mis.length < 10; k--) G[k].questoes.forEach((_, i) => { if (erros[gid(k, i)] && mis.length < 10) mis.push({ src: 'g', t: k, i }); });
     itens = mis.slice();
     shuffle(todos.filter(x => !itens.some(y => y.t === x.t && y.i === x.i))).forEach(x => { if (itens.length < 10) itens.push(x); });
     itens = shuffle(itens);
@@ -437,21 +496,21 @@ function montarQuiz(modo) {
 function iniciarQuiz(modo) {
   const itens = montarQuiz(modo);
   if (!itens.length) { toast('Nenhuma questão errada para refazer'); return; }
-  Q = { modo, w: cw, d: cd, t: topicoDaSemana(cw), itens, perm: itens.map(it => shuffle(G[it.t].questoes[it.i].o.map((_, k) => k))), pos: 0, resp: [], fim: false };
+  Q = { modo, w: cw, d: cd, t: topicoDaSemana(cw), itens, perm: itens.map(it => shuffle(getQ(it).o.map((_, k) => k))), pos: 0, resp: [], fim: false };
   view = 'quiz'; draw(true);
 }
 const TIPO_Q = { l: 'Complete a lacuna', m: 'Escolha a alternativa certa', c: 'Corrija a frase' };
-const MODO_Q = { aula: 'Quiz', rev: 'Quiz de revisão', erradas: 'Refazer as erradas' };
+const MODO_Q = { aula: 'Quiz', rev: 'Quiz de revisão', erradas: 'Refazer as erradas', mini: 'Mini-revisão' };
 function renderQuiz() {
   const tp = G[Q.t];
   if (Q.fim) return renderResultado();
-  const it = Q.itens[Q.pos], q = G[it.t].questoes[it.i], perm = Q.perm[Q.pos], resp = Q.resp[Q.pos], respondida = resp !== undefined;
+  const it = Q.itens[Q.pos], q = getQ(it), perm = Q.perm[Q.pos], resp = Q.resp[Q.pos], respondida = resp !== undefined;
   const enun = q.t === 'l' ? esc(q.q).replace('___', `<span class="blank${respondida ? ' on' : ''}">${respondida ? esc(q.o[q.c]) : '&nbsp;'}</span>`) : esc(q.q);
   $('#main').innerHTML = `<div class="page quiz"><header class="page-head"><div>
-      <div class="eyebrow">${MODO_Q[Q.modo]} · ${esc(tp.titulo)}</div>
+      <div class="eyebrow">${MODO_Q[Q.modo]} · ${Q.modo === 'mini' ? 'tópico da semana e anteriores' : esc(tp.titulo)}</div>
       <h1 class="display sm">Questão <em class="hl">${Q.pos + 1}</em> de ${Q.itens.length}</h1></div>
       <div class="head-meta"><button class="btn ghost sm" data-act="sairquiz">${ic('left', '', 16)}Sair do quiz</button></div></header>
-    <section class="card qcard"><div class="qmeta">${TIPO_Q[q.t]}</div><p class="qtext">${enun}</p>
+    <section class="card qcard"><div class="qmeta">${TIPO_Q[q.t]}${Q.modo === 'mini' ? ' · ' + esc(G[it.t].titulo) : ''}</div><p class="qtext">${enun}</p>
       <div class="opts">${perm.map((orig, k) => {
         const cls = !respondida ? '' : orig === q.c ? 'ok' : orig === resp ? 'no' : 'dim';
         return `<button class="opt ${cls}" data-act="resp" data-a="${k}" ${respondida ? 'disabled' : ''}><span class="let">${'ABCD'[k]}</span><span class="otx">${esc(q.o[orig])}</span>${respondida ? `<span class="why">${esc(q.x[orig])}</span>` : ''}</button>`;
@@ -461,31 +520,99 @@ function renderQuiz() {
 }
 function renderResultado() {
   const tp = G[Q.t], total = Q.itens.length;
-  const certas = Q.itens.filter((it, p) => Q.resp[p] === G[it.t].questoes[it.i].c).length;
-  const erradas = Q.itens.map((it, p) => ({ it, p })).filter(({ it, p }) => Q.resp[p] !== G[it.t].questoes[it.i].c);
+  const certas = Q.itens.filter((it, p) => Q.resp[p] === getQ(it).c).length;
+  const erradas = Q.itens.map((it, p) => ({ it, p })).filter(({ it, p }) => Q.resp[p] !== getQ(it).c);
+  const mini = Q.modo === 'mini';
   $('#main').innerHTML = `<div class="page quiz"><header class="page-head"><div>
-      <div class="eyebrow">${MODO_Q[Q.modo]} · ${esc(tp.titulo)}</div>
+      <div class="eyebrow">${MODO_Q[Q.modo]} · ${mini ? 'tópico da semana e anteriores' : esc(tp.titulo)}</div>
       <h1 class="display">Nota <em class="hl draw">${certas}/${total}</em></h1>
-      <p class="lede">${certas === total ? 'Tudo certo. A nota foi salva neste tópico.' : `${plural(erradas.length, 'questão', 'questões')} para revisar. As erradas ficam guardadas para a revisão de sexta e para exportar como cards.`}</p></div></header>
+      <p class="lede">${certas === total ? (mini ? 'Tudo certo. A nota foi salva neste dia.' : 'Tudo certo. A nota foi salva neste tópico.') : `${plural(erradas.length, 'questão', 'questões')} para revisar. ${mini ? 'As erradas ficam guardadas para exportar como cards.' : 'As erradas ficam guardadas para a revisão de sexta e para exportar como cards.'}`}</p></div></header>
     ${erradas.length ? `<section class="card"><div class="eyebrow">Para revisar</div>${erradas.map(({ it, p }) => {
-      const q = G[it.t].questoes[it.i], certa = q.o[q.c];
+      const q = getQ(it), certa = q.o[q.c];
       return `<div class="miss"><p class="qtext sm">${esc(q.t === 'l' ? q.q.replace('___', certa) : q.q)}</p><p class="bdesc"><b>Resposta:</b> ${esc(certa)}</p><p class="why on">${esc(q.x[q.c])}</p>${Q.resp[p] !== undefined ? `<p class="why">Você marcou “${esc(q.o[Q.resp[p]])}”: ${esc(q.x[Q.resp[p]].replace(/^Errado:\s*/, ''))}</p>` : ''}</div>`;
     }).join('')}</section>` : ''}
-    <div class="actions pageact">${erradas.length ? '<button class="btn primary" data-act="quiz" data-a="erradas">Refazer as erradas</button>' : ''}<button class="btn ghost" data-act="sairquiz">Voltar ao dia</button></div>${mais('res-erros', 'Ver mais: erros de gramática para o Revisa', botoesRevisa('erros', cw, cd))}</div>`;
+    <div class="actions pageact">${erradas.length && !mini ? '<button class="btn primary" data-act="quiz" data-a="erradas">Refazer as erradas</button>' : ''}${mini && montarDrill(Q.w, Q.d).length ? '<button class="btn primary" data-act="drill">Ir para o drill de fala</button>' : ''}<button class="btn ghost" data-act="sairquiz">Voltar ao dia</button></div>${mais('res-erros', 'Ver mais: erros de gramática para o Revisa', botoesRevisa('erros', cw, cd))}</div>`;
 }
 function responder(k) {
   if (!Q || Q.resp[Q.pos] !== undefined) return;
-  const it = Q.itens[Q.pos], q = G[it.t].questoes[it.i], orig = Q.perm[Q.pos][k];
+  const it = Q.itens[Q.pos], q = getQ(it), orig = Q.perm[Q.pos][k];
   Q.resp[Q.pos] = orig;
-  if (orig === q.c) delete erros[gid(it.t, it.i)]; else erros[gid(it.t, it.i)] = true;
+  const chave = it.src === 'rev' ? 'rev:' + slugT(it.t) + ':' + it.i : null;
+  if (chave) { if (orig === q.c) delete errosRev[chave]; else errosRev[chave] = true; }
+  else if (orig === q.c) delete erros[gid(it.t, it.i)]; else erros[gid(it.t, it.i)] = true;
   saveAll(); draw();
 }
 function proximaQuestao() {
   if (Q.pos + 1 < Q.itens.length) { Q.pos++; draw(true); return; }
-  const ok = Q.itens.filter((it, p) => Q.resp[p] === G[it.t].questoes[it.i].c).length;
-  const slug = G[Q.t].slug;
-  (notas[slug] = notas[slug] || []).push({ t: new Date().toISOString(), m: Q.modo, ok, n: Q.itens.length });
+  const ok = Q.itens.filter((it, p) => Q.resp[p] === getQ(it).c).length;
+  if (Q.modo === 'mini') {
+    const k = Q.w + '-' + Q.d; revs[k] = revs[k] || {}; revs[k].quiz = { ok, n: Q.itens.length, t: new Date().toISOString() };
+  } else {
+    const slug = G[Q.t].slug;
+    (notas[slug] = notas[slug] || []).push({ t: new Date().toISOString(), m: Q.modo, ok, n: Q.itens.length });
+  }
   saveAll(); Q.fim = true; draw(true);
+}
+
+/* ---------- drill de fala (revisão de quarta e domingo) ---------- */
+let Dr = null;
+function limparDrill() { if (Dr && Dr.timer) clearInterval(Dr.timer); Dr = null; }
+const itemDrill = it => REV.topicos[slugT(it.t)].drill[it.i];
+function iniciarDrill() {
+  const itens = montarDrill(cw, cd);
+  if (!itens.length) { toast('Não há frases de drill para este tópico.'); return; }
+  limparDrill();
+  Dr = { w: cw, d: cd, itens, pos: 0, fase: 'espera', t0: 0, timer: null, resp: [], fim: false };
+  view = 'drill'; draw(true);
+}
+function tickDrill() {
+  if (!Dr || Dr.fase !== 'espera') return;
+  const seg = R.revisaoGramatica.segundos, falta = Math.max(0, seg - (Date.now() - Dr.t0) / 1000);
+  const n = $('#dseg'), b = $('#dbar i');
+  if (n) n.textContent = Math.ceil(falta);
+  if (b) b.style.width = (falta / seg * 100) + '%';
+  if (falta <= 0) revelarDrill();
+}
+function armarDrill() {
+  if (Dr && Dr.fase === 'espera' && !Dr.timer && !Dr.fim) { Dr.t0 = Date.now(); Dr.timer = setInterval(tickDrill, 100); }
+}
+function revelarDrill() {
+  if (!Dr || Dr.fase !== 'espera') return;
+  clearInterval(Dr.timer); Dr.timer = null; Dr.fase = 'revelada'; draw();
+}
+function responderDrill(ok) {
+  if (!Dr || Dr.fase !== 'revelada') return;
+  const it = Dr.itens[Dr.pos], chave = 'drill:' + slugT(it.t) + ':' + it.i;
+  Dr.resp[Dr.pos] = ok;
+  if (ok) delete errosRev[chave]; else errosRev[chave] = true;
+  if (Dr.pos + 1 < Dr.itens.length) { Dr.pos++; Dr.fase = 'espera'; Dr.timer = null; saveAll(); draw(true); return; }
+  const k = Dr.w + '-' + Dr.d; revs[k] = revs[k] || {};
+  revs[k].drill = { ok: Dr.resp.filter(Boolean).length, n: Dr.itens.length, t: new Date().toISOString() };
+  Dr.fim = true; saveAll(); draw(true);
+}
+function renderDrill() {
+  const seg = R.revisaoGramatica.segundos;
+  if (Dr.fim) {
+    const ok = Dr.resp.filter(Boolean).length, total = Dr.itens.length;
+    const erradas = Dr.itens.map((it, p) => ({ it, p })).filter(({ p }) => !Dr.resp[p]);
+    $('#main').innerHTML = `<div class="page quiz"><header class="page-head"><div>
+        <div class="eyebrow">Drill de fala</div><h1 class="display">Acertei <em class="hl draw">${ok}/${total}</em></h1>
+        <p class="lede">${ok === total ? 'Tudo certo. A nota foi salva neste dia.' : `${plural(erradas.length, 'frase', 'frases')} para treinar de novo. As erradas ficam guardadas para exportar como cards.`}</p></div></header>
+      ${erradas.length ? `<section class="card"><div class="eyebrow">Para treinar</div>${erradas.map(({ it }) => { const x = itemDrill(it); return `<div class="miss"><p class="qtext sm">${esc(x.p)}</p><p class="bdesc"><b>Resposta:</b> ${esc(x.r)}</p><p class="why on">${esc(x.x)}</p></div>`; }).join('')}</section>` : ''}
+      <div class="actions pageact"><button class="btn primary" data-act="drill">Refazer o drill</button><button class="btn ghost" data-act="sairdrill">Voltar ao dia</button></div>${mais('res-erros', 'Ver mais: erros de gramática para o Revisa', botoesRevisa('erros', cw, cd))}</div>`;
+    return;
+  }
+  const it = Dr.itens[Dr.pos], x = itemDrill(it), rev = Dr.fase === 'revelada';
+  $('#main').innerHTML = `<div class="page quiz"><header class="page-head"><div>
+      <div class="eyebrow">Drill de fala · ${esc(G[it.t].titulo)}</div>
+      <h1 class="display sm">Frase <em class="hl">${Dr.pos + 1}</em> de ${Dr.itens.length}</h1></div>
+      <div class="head-meta"><button class="btn ghost sm" data-act="sairdrill">${ic('left', '', 16)}Sair do drill</button></div></header>
+    <section class="card qcard"><div class="qmeta">${rev ? 'Resposta' : `Fale em voz alta, em inglês · ${seg} segundos`}</div>
+      <p class="dprompt">${esc(x.p)}</p>
+      ${rev
+        ? `<div aria-live="polite"><p class="dans">${esc(x.r)}</p><p class="bdesc">${esc(x.x)}</p></div><p class="bdesc"><b>Você falou a frase certa?</b></p><div class="actions"><button class="btn primary" data-act="dres" data-a="1">${ic('check', '', 16)}Acertei</button><button class="btn ghost" data-act="dres" data-a="0">Errei</button></div>`
+        : `<div class="dtimer"><div class="dbar" id="dbar" role="presentation"><i style="width:100%"></i></div><span id="dseg" class="mono">${seg}</span></div><div class="actions"><button class="btn ghost" data-act="drevelar">Revelar a resposta agora</button></div>`}
+    </section></div>`;
 }
 
 /* ---------- visão geral ---------- */
@@ -515,7 +642,7 @@ function renderOv(anim) {
       <button class="lnk" data-act="week" data-a="${i}"><span class="n">${pad(i + 1)}</span><span><h3>${esc(w.titulo)}${nx && nx.w === i ? '<span class="tag-now">você está aqui</span>' : ''}</h3><p>${esc(G[topicoDaSemana(i)].titulo)} · ${dm(dataDia(i, 0))} a ${dm(dataDia(i, 6))}</p></span></button>
       <div class="cells">${R.dias.map((dia, d) => {
         const n = nB(i, d), dn = completo(i, d), pend = pendente(i, d), cur = nx && nx.w === i && nx.d === d ? ' cur' : '';
-        return `<button class="cell ${dn ? 'done' : n ? 'part' : ''}${pend ? ' pend' : ''}${cur}" ${n && !dn ? `style="--p:${Math.round(n / 3 * 100)}%"` : ''} data-act="goto" data-a="${i}" data-b="${d}" aria-label="Semana ${i + 1}, ${dia.nome}, ${dm(dataDia(i, d))}${dn ? ' (concluído)' : n ? ` (${n} de 3 blocos)` : ''}${pend ? ' (pendente)' : ''}">${dia.abv}</button>`;
+        return `<button class="cell ${dn ? 'done' : n ? 'part' : ''}${pend ? ' pend' : ''}${cur}" ${n && !dn ? `style="--p:${Math.round(n / NB(i, d) * 100)}%"` : ''} data-act="goto" data-a="${i}" data-b="${d}" aria-label="Semana ${i + 1}, ${dia.nome}, ${dm(dataDia(i, d))}${dn ? ' (concluído)' : n ? ` (${n} de ${NB(i, d)} blocos)` : ''}${pend ? ' (pendente)' : ''}">${dia.abv}</button>`;
       }).join('')}</div></div>`).join('') + '</div>';
 
   const hoje = hojeD();
@@ -530,8 +657,8 @@ function renderOv(anim) {
       return `<div class="nrow"><span class="nt">${esc(g.titulo)}</span>${spark(n.map(x => x.ok / x.n))}<span class="nn">${u.ok}/${u.n}</span><span class="nm">${plural(n.length, 'tentativa', 'tentativas')} · melhor ${melhor}/${u.n}</span></div>`;
     }).join('') : '<p class="note" style="margin:0">Nenhum quiz feito ainda. A primeira nota aparece depois do quiz de segunda.</p>'}</div>${mais('ov-erros', 'Ver mais: erros de gramática para o Revisa', botoesRevisa('erros', cw, cd))}`;
 
-  h += `<div class="sec-head"><h2>Como é cada dia</h2><span class="sp"></span><span class="meta">igual em todas as semanas · tempo é só estimativa</span></div>
-    <div class="card struct">${R.dias.map((dia, d) => `<div class="srow"><b>${dia.nome}</b><span>${esc(dia.bloco.resumo)}</span><span class="parts"><i>Leitura<em>${R.blocosFixos.leitura.faixa}'</em></i><i>Palavras<em>${R.blocosFixos.palavras.faixa}'</em></i><i>${esc(dia.bloco.nome)}<em>${dia.bloco.min}'</em></i></span><span class="tot">~${estMin(0, d)} min</span></div>`).join('')}</div></div>`;
+  h += `<div class="sec-head"><h2>Como é cada dia</h2><span class="sp"></span><span class="meta">igual em todas as semanas · tempo é só estimativa · a revisão de gramática (quarta e domingo) vale a partir de ${dm(REV_INI)}</span></div>
+    <div class="card struct">${R.dias.map((dia, d) => `<div class="srow"><b>${dia.nome}</b><span>${esc(dia.bloco.resumo)}</span><span class="parts"><i>Leitura<em>${R.blocosFixos.leitura.faixa}'</em></i><i>Palavras<em>${R.blocosFixos.palavras.faixa}'</em></i><i>${esc(dia.bloco.nome)}<em>${dia.bloco.min}'</em></i>${R.revisaoGramatica.dias.includes(d) ? `<i>${esc(R.revisaoGramatica.nome)}<em>${R.revisaoGramatica.min}'</em></i>` : ''}</span><span class="tot">~${estMin(1, d)} min</span></div>`).join('')}</div></div>`;
   $('#main').innerHTML = h;
 }
 
@@ -565,7 +692,7 @@ function renderFim() {
 /* ---------- notas e vídeos ---------- */
 const palavrasDe = t => (String(t || '').match(/[A-Za-zÀ-ÿ0-9'’-]+/g) || []).length;
 const TIPOS_NOTA = ['escrita', 'escrita-longa', 'escuta', 'fala', 'fala-det'];
-const tipoDoBloco = (w, d, b) => (b === 0 ? 'leitura' : b === 1 ? null : (TIPOS_NOTA.includes(R.dias[d].bloco.tipo) ? R.dias[d].bloco.tipo : null));
+const tipoDoBloco = (w, d, b) => (b === 0 ? 'leitura' : b === 1 || b === 3 ? null : (TIPOS_NOTA.includes(R.dias[d].bloco.tipo) ? R.dias[d].bloco.tipo : null));
 const idNota = (w, d, b) => w + '-' + d + '-' + b;
 const agoraISO = () => new Date().toISOString();
 const salvarAnot = () => sv(K.anot, anot);
@@ -764,6 +891,7 @@ function textoNota(n) { return `${n.titulo}\n${ctxNota(n)}\n\n${n.texto}\n`; }
 /* ---------- desenho geral ---------- */
 function draw(moved) {
   flushNota();
+  if (Dr && view !== 'drill') limparDrill();
   if (rec && !(view === 'nota' && rec.nid === nid)) cancelarGravacao(true);
   liberarUrls();
   if (view === 'nota' && !anot[nid]) view = 'notas';
@@ -771,8 +899,9 @@ function draw(moved) {
   const a = document.activeElement;
   const key = a && a.dataset && a.dataset.act ? [a.dataset.act, a.dataset.a, a.dataset.b] : null;
   renderSide();
-  if (view === 'ov') renderOv(moved); else if (view === 'quiz') renderQuiz(); else if (view === 'fim') renderFim(); else if (view === 'notas') renderNotas(); else if (view === 'nota') renderNota(); else renderWeek(moved);
+  if (view === 'ov') renderOv(moved); else if (view === 'quiz') renderQuiz(); else if (view === 'fim') renderFim(); else if (view === 'notas') renderNotas(); else if (view === 'nota') renderNota(); else if (view === 'drill') renderDrill(); else renderWeek(moved);
   if (view === 'nota') { montarVideos(); atualizarContagem(); }
+  if (view === 'drill') armarDrill();
   saveUI();
   if (moved) {
     scrollTo({ top: 0, behavior: noMotion ? 'auto' : 'smooth' });
@@ -796,7 +925,7 @@ function paintTheme() { const d = curDark(); $('#themeBtn').innerHTML = `${ic(d 
 
 /* ---------- backup e restauração do progresso ---------- */
 function backup() {
-  baixar('backup-roteiro-ingles.json', 'application/json', JSON.stringify({ app: 'roteiro-ingles', ciclo: R.ciclo, versao: 5, exportado: new Date().toISOString(), blocos, notas, erros, gramatica: gram, fim: fimC, anotacoes: anot }, null, 2));
+  baixar('backup-roteiro-ingles.json', 'application/json', JSON.stringify({ app: 'roteiro-ingles', ciclo: R.ciclo, versao: 6, exportado: new Date().toISOString(), blocos, notas, erros, gramatica: gram, fim: fimC, anotacoes: anot, revisoes: revs, errosRevisao: errosRev }, null, 2));
   toast('Backup salvo');
 }
 $('#file').addEventListener('change', e => {
@@ -807,13 +936,19 @@ $('#file').addEventListener('change', e => {
       const j = JSON.parse(r.result);
       if (!j || j.app !== 'roteiro-ingles' || !j.blocos) throw new Error('formato');
       let n = 0;
-      for (const k of Object.keys(j.blocos)) if (/^[0-7]-[0-6]-[0-2]$/.test(k) && j.blocos[k] === true) { if (!blocos[k]) n++; blocos[k] = true; }
+      for (const k of Object.keys(j.blocos)) if (/^[0-7]-[0-6]-[0-3]$/.test(k) && j.blocos[k] === true) { if (!blocos[k]) n++; blocos[k] = true; }
       for (const s of Object.keys(j.notas || {})) {
         const atual = notas[s] = notas[s] || [];
         (j.notas[s] || []).forEach(x => { if (x && typeof x.t === 'string' && !atual.some(y => y.t === x.t)) atual.push({ t: x.t, m: String(x.m), ok: +x.ok, n: +x.n }); });
         atual.sort((a, b) => a.t < b.t ? -1 : 1);
       }
       for (const k of Object.keys(j.erros || {})) if (j.erros[k] === true) erros[k] = true;
+      for (const k of Object.keys(j.errosRevisao || {})) if (j.errosRevisao[k] === true && /^(rev|drill):[\w-]+:\d+$/.test(k)) errosRev[k] = true;
+      for (const k of Object.keys(j.revisoes || {})) {
+        if (!/^[0-7]-[0-6]$/.test(k) || !j.revisoes[k] || typeof j.revisoes[k] !== 'object') continue;
+        const atual = revs[k] = revs[k] || {};
+        for (const m of ['quiz', 'drill']) { const x = j.revisoes[k][m]; if (x && Number.isFinite(+x.ok) && Number.isFinite(+x.n) && (!atual[m] || String(atual[m].t) < String(x.t))) atual[m] = { ok: +x.ok, n: +x.n, t: String(x.t || '') }; }
+      }
       for (const w of Object.keys(j.gramatica || {})) if (Number.isInteger(j.gramatica[w])) gram[w] = Math.max(gram[w] || 0, Math.min(G.length - 1, j.gramatica[w]));
       if (j.fim && typeof j.fim === 'object') { Object.assign(fimC.check, j.fim.check || {}); Object.assign(fimC.auto, j.fim.auto || {}); if (j.fim.nota) fimC.nota = j.fim.nota; }
       // anotações: vêm o texto e os links; arquivos de vídeo não entram no backup
@@ -867,7 +1002,7 @@ document.addEventListener('click', e => {
     }
     case 'toggle': {
       const ok = !completo(cw, cd);
-      [0, 1, 2].forEach(b => { if (ok) blocos[bk(cw, cd, b)] = true; else delete blocos[bk(cw, cd, b)]; });
+      for (let b = 0; b < NB(cw, cd); b++) { if (ok) blocos[bk(cw, cd, b)] = true; else delete blocos[bk(cw, cd, b)]; }
       sv(K.blocos, blocos); draw(); toast(ok ? 'Dia concluído. Bom estudo!' : 'Dia desmarcado');
       break;
     }
@@ -886,6 +1021,10 @@ document.addEventListener('click', e => {
     case 'fimchk': fimC.check[A] = !fimC.check[A]; sv(K.fim, fimC); draw(); break;
     case 'auto': fimC.auto[A] = y; sv(K.fim, fimC); draw(); break;
     case 'faltam': soFaltam = !soFaltam; draw(); break;
+    case 'drill': iniciarDrill(); break;
+    case 'drevelar': revelarDrill(); break;
+    case 'dres': responderDrill(x === 1); break;
+    case 'sairdrill': limparDrill(); view = 'w'; draw(true); break;
     case 'notas': view = 'notas'; draw(true); break;
     case 'novanota': novaNotaLivre(); break;
     case 'abrirnota': nid = A; confNota = false; confVid = null; view = 'nota'; draw(true); break;
@@ -930,7 +1069,7 @@ document.addEventListener('click', e => {
     case 'import': $('#file').click(); break;
     case 'reset': $('#resetAsk').hidden = false; break;
     case 'resetNo': $('#resetAsk').hidden = true; break;
-    case 'resetYes': blocos = {}; notas = {}; erros = {}; gram = {}; fimC = { check: {}, auto: {} }; saveAll(); $('#resetAsk').hidden = true; Q = null; view = 'ov'; draw(true); toast('Progresso zerado'); break;
+    case 'resetYes': blocos = {}; notas = {}; erros = {}; gram = {}; revs = {}; errosRev = {}; fimC = { check: {}, auto: {} }; saveAll(); $('#resetAsk').hidden = true; Q = null; view = 'ov'; draw(true); toast('Progresso zerado'); break;
     case 'install': if (deferred) { deferred.prompt(); deferred = null; $('#installBtn').hidden = true; } break;
   }
 });
