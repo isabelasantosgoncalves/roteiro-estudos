@@ -76,7 +76,7 @@ Início em 30/11/2026 e fim em 24/01/2027. Metas: vídeos do intercâmbio (jan/2
 
 ## Links
 
-Os links levam a seções, canais, podcasts ou páginas de busca (todos conferidos). O artigo ou o trecho específico é escolhido por você, com o tema indicado em "Procure". As páginas de busca do TED só abrem em navegador de verdade.
+Os links levam a seções, canais, podcasts ou páginas de busca (todos conferidos). Desde 05/12/2026 o Breaking News English não é mais usado (só no dia 01/12, que já tinha passado); os dias seguintes vão para VOA, News in Levels, NatGeo Kids e Science News Explores. O artigo ou o trecho específico é escolhido por você, com o tema indicado em "Procure". As páginas de busca do TED só abrem em navegador de verdade.
 
 ## Arquivos
 
